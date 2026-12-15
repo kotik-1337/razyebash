@@ -52,7 +52,7 @@ button{font-family:inherit}
 .top nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:.95rem;padding:8px 13px;border-radius:999px;transition:color .15s,background .15s}
 .top nav a:hover{color:var(--paper);background:rgba(245,239,226,.08)}
 .top__actions{display:flex;gap:10px;align-items:center;margin-left:10px}
-@media (max-width:940px){.top nav{display:none}.top__actions{margin-left:auto}}
+@media (max-width:1120px){.top nav{display:none}.top__actions{margin-left:auto}}
 @media (max-width:560px){
   .top{gap:8px;padding:9px 10px}
   .logo{font-size:1.28rem}
@@ -193,6 +193,34 @@ body.is-shaking{animation:bodyShake .42s linear}
 .foot__actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 
 /* ---------- тост ---------- */
+/* ---------- кошачий двор ---------- */
+.cats__stats{margin:14px 0 0;font-family:var(--mono);font-size:.9rem;color:var(--muted);letter-spacing:.04em}
+#catsDestroyed{color:var(--flame);font-size:1.3rem;font-weight:700}
+.cats__stage{position:relative;height:clamp(260px,32vw,360px);border:2px solid var(--line);border-radius:24px;overflow:hidden;background:radial-gradient(circle at 84% 24%,rgba(201,255,54,.10) 0 34px,transparent 35px),var(--ink-2);box-shadow:8px 8px 0 rgba(255,91,26,.22);user-select:none;-webkit-user-select:none}
+.cats__ground{position:absolute;left:0;right:0;bottom:0;height:44px;border-top:3px solid var(--lime);background:repeating-linear-gradient(90deg,rgba(201,255,54,.22) 0 14px,transparent 14px 28px),#110e18;pointer-events:none;z-index:1}
+.cats__stars{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(245,239,226,.5) 1.5px,transparent 1.5px);background-size:58px 52px;background-position:12px 10px;opacity:.45}
+.cat{position:absolute;left:0;top:0;z-index:2;cursor:pointer;pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.cat.is-dead{pointer-events:none}
+.cat.is-dead .cat__sprite{opacity:0}
+.cat.is-back{animation:catBack .32s cubic-bezier(.2,1.5,.4,1)}
+@keyframes catBack{from{opacity:.2}to{opacity:1}}
+.cat__sprite{display:block;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges}
+.cat__sprite.is-left{transform:scaleX(-1)}
+.cat__say{position:absolute;left:50%;bottom:calc(100% - 2px);transform:translateX(-50%) scale(.5) translateY(8px);transform-origin:50% 100%;opacity:0;background:var(--lime);color:var(--ink);font-family:var(--display);font-weight:900;font-size:clamp(.85rem,1.6vw,1.05rem);line-height:1;padding:4px 9px 3px;border-radius:9px;white-space:nowrap;pointer-events:none;transition:transform .16s cubic-bezier(.2,1.6,.4,1),opacity .16s;z-index:3}
+.cat.is-saying .cat__say{opacity:1;transform:translateX(-50%) scale(1) translateY(0)}
+.cats__hint{margin:14px 0 0;color:var(--muted);font-size:.95rem}
+
+/* ---------- 3D-кот ---------- */
+.stage3d__box{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(16px,2.5vw,30px);align-items:center;background:var(--ink-2);border:2px solid var(--line);border-radius:24px;padding:clamp(12px,2.4vw,26px);box-shadow:10px 10px 0 rgba(201,255,54,.2)}
+.stage3d__canvas{display:block;width:100%;height:clamp(280px,34vw,400px);border-radius:16px;background:radial-gradient(circle at 50% 38%,#221c36 0,#141020 70%);cursor:grab;touch-action:none;outline-offset:4px}
+.stage3d__canvas.is-grabbed{cursor:grabbing}
+.stage3d__side{display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.stage3d__hint{margin:0;color:var(--muted);font-size:1rem;max-width:30ch}
+.stage3d__stat{margin:0;font-family:var(--mono);font-size:.9rem;color:var(--muted);letter-spacing:.04em}
+#spinCount{color:var(--lime);font-size:1.35rem;font-weight:700}
+@media (max-width:820px){.stage3d__box{grid-template-columns:1fr}.stage3d__canvas{height:300px}}
+@media (prefers-reduced-motion:reduce){.cat.is-back{animation:none}.cat__say{transition:none}}
+
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,150%);z-index:60;background:var(--lime);color:var(--ink);font-weight:800;padding:12px 22px;border-radius:999px;box-shadow:4px 4px 0 var(--ink),0 0 0 2px var(--ink);transition:transform .3s cubic-bezier(.2,1.3,.4,1);max-width:min(92vw,540px);text-align:center;pointer-events:none}
 .toast.is-on{transform:translate(-50%,0)}
 
@@ -217,13 +245,15 @@ body.is-shaking{animation:bodyShake .42s linear}
   <a class="logo" href="#top" lang="ru" aria-label="РАЗЪЕБАШЬ — наверх">РАЗЪЕБАШЬ<span class="logo__dot">!</span></a>
   <nav aria-label="Разделы страницы">
     <a href="#what">Чё это</a>
+    <a href="#cats">Коты</a>
+    <a href="#stage3d">3D-кот</a>
     <a href="#red">Кнопка</a>
     <a href="#price">Прайс</a>
     <a href="#excuses">Отмазки</a>
     <a href="#order">Заявка</a>
   </nav>
   <div class="top__actions">
-    <button class="btn btn--ghost btn--sm" id="soundToggle" type="button" aria-pressed="false">Звук: выкл</button>
+    <button class="btn btn--ghost btn--sm" id="soundToggle" type="button" aria-pressed="true">Звук: вкл</button>
     <a class="btn btn--flame btn--sm" href="#order">Оставить заявку</a>
   </div>
 </header>
@@ -303,6 +333,35 @@ body.is-shaking{animation:bodyShake .42s linear}
         <h3 lang="ru">Кнопка-запретка</h3>
         <p>Ниже есть кнопка, которую нельзя нажимать. Ты, конечно, нажмёшь. Все жмут. Она на это и рассчитана.</p>
       </article>
+    </div>
+  </section>
+
+  <section class="section cats" id="cats" aria-labelledby="catsTitle">
+    <div class="section__head reveal">
+      <h2 id="catsTitle" lang="ru">Кошачий двор</h2>
+      <p class="section__lead">Восемь бит, пять котов, ноль правил. Они сами ходят, бегают и прыгают по двору. Ткни в любого — он разъедется на пиксели, мяукнет и через секунду вернётся как ни в чём не бывало.</p>
+    </div>
+    <div class="cats__stage reveal" id="catsStage" role="img" aria-label="Пиксельные 8-битные коты ходят, бегают и прыгают; клик по коту разъебашивает его на пиксели">
+      <div class="cats__stars" aria-hidden="true"></div>
+      <div class="cats__ground" aria-hidden="true"></div>
+    </div>
+    <p class="cats__stats">Разъебано котов: <strong id="catsDestroyed">0</strong></p>
+    <p class="cats__hint">Звук включён — коты иногда мяукают сами, а от клика мяукают особенно жалобно. Выключить можно кнопкой «Звук» в шапке.</p>
+  </section>
+
+  <section class="section stage3d" id="stage3d" aria-labelledby="stage3dTitle">
+    <div class="section__head reveal">
+      <h2 id="stage3dTitle" lang="ru">3D-кот, блять</h2>
+      <p class="section__lead">Настоящий воксельный кот из кубиков, без всякого WebGL. Крути мышкой, стрелками на клавиатуре или жми «Крутануть» — если раскрутить как следует, он мяукает.</p>
+    </div>
+    <div class="stage3d__box reveal">
+      <canvas class="stage3d__canvas" id="cat3d" tabindex="0" role="img" aria-label="Воксельный 3D-кот: крути мышкой или стрелками влево и вправо">Ваш браузер не умеет canvas, поэтому 3D-кота не будет. Сочувствуем.</canvas>
+      <div class="stage3d__side">
+        <p class="stage3d__hint">Тяни влево-вправо и вверх-вниз. Отпусти — докрутится по инерции. Клик без движения — мяу.</p>
+        <button class="btn btn--lime btn--sm" id="spin3d" type="button">Крутануть</button>
+        <p class="stage3d__stat" id="cat3dSay" aria-live="polite">Кот на связи. Крути давай.</p>
+        <p class="stage3d__stat">Оборотов накручено: <strong id="spinCount">0</strong></p>
+      </div>
     </div>
   </section>
 
@@ -482,10 +541,21 @@ body.is-shaking{animation:bodyShake .42s linear}
   }
 
   /* ---------- звук ---------- */
-  var soundOn = false;
+  var soundOn = true;
   var audioCtx = null;
   var lastSound = 0;
   var soundToggle = document.getElementById('soundToggle');
+
+  function ensureAudio() {
+    if (!soundOn) return false;
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return false;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended' && audioCtx.resume) audioCtx.resume();
+      return true;
+    } catch (e) { return false; }
+  }
 
   function noiseBurst(dur, vol) {
     if (!soundOn || !audioCtx) return;
@@ -515,26 +585,51 @@ body.is-shaking{animation:bodyShake .42s linear}
     } catch (e) { /* звук — необязательная роскошь */ }
   }
 
+  function meow(pitch) {
+    if (!ensureAudio() || !audioCtx) return;
+    try {
+      var t0 = audioCtx.currentTime;
+      var base = 520 * (pitch || 1) + Math.random() * 90;
+      var osc = audioCtx.createOscillator();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(base * 0.72, t0);
+      osc.frequency.exponentialRampToValueAtTime(base * 1.38, t0 + 0.1);
+      osc.frequency.exponentialRampToValueAtTime(base * 0.86, t0 + 0.27);
+      osc.frequency.exponentialRampToValueAtTime(base * 0.58, t0 + 0.42);
+      var bp = audioCtx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.Q.value = 2.4;
+      bp.frequency.setValueAtTime(base * 0.9, t0);
+      bp.frequency.exponentialRampToValueAtTime(base * 1.7, t0 + 0.1);
+      bp.frequency.exponentialRampToValueAtTime(base * 0.8, t0 + 0.42);
+      var g = audioCtx.createGain();
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(0.22, t0 + 0.04);
+      g.gain.exponentialRampToValueAtTime(0.12, t0 + 0.2);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.46);
+      osc.connect(bp);
+      bp.connect(g);
+      g.connect(audioCtx.destination);
+      osc.start(t0);
+      osc.stop(t0 + 0.5);
+    } catch (e) { /* мяу не удалось — бывает */ }
+  }
+
   soundToggle.addEventListener('click', function () {
     soundOn = !soundOn;
-    if (soundOn) {
-      try {
-        var AC = window.AudioContext || window.webkitAudioContext;
-        if (!AC) throw new Error('no audio');
-        if (!audioCtx) audioCtx = new AC();
-        if (audioCtx.state === 'suspended' && audioCtx.resume) audioCtx.resume();
-        noiseBurst(0.14, 0.2);
-      } catch (e) {
-        soundOn = false;
-        soundToggle.textContent = 'Звук: выкл';
-        soundToggle.setAttribute('aria-pressed', 'false');
-        toast('Браузер не дал включить звук. Ну и хуй с ним.');
-        return;
-      }
+    if (soundOn && !ensureAudio()) {
+      soundOn = false;
+      soundToggle.textContent = 'Звук: выкл';
+      soundToggle.setAttribute('aria-pressed', 'false');
+      toast('Браузер не дал включить звук. Ну и хуй с ним.');
+      return;
     }
     soundToggle.textContent = soundOn ? 'Звук: вкл' : 'Звук: выкл';
     soundToggle.setAttribute('aria-pressed', String(soundOn));
+    if (soundOn) noiseBurst(0.14, 0.2);
   });
+
+  document.addEventListener('pointerdown', function () { ensureAudio(); }, { passive: true });
 
   /* ---------- разбор заголовка на буквы ---------- */
   var lines = Array.prototype.slice.call(document.querySelectorAll('[data-line]'));
@@ -939,6 +1034,682 @@ body.is-shaking{animation:bodyShake .42s linear}
     kick();
     toast('Я же просил, блять. Ладно, держи пиксельный дождь.');
   });
+
+  /* ---------- 8-битные коты ---------- */
+  var SPR = {
+    stand: [
+      '.....o....o.....',
+      '....oBo..oBo....',
+      '....oBBBBBBo....',
+      '....oBeBBeBo....',
+      '....oBBppBBo....',
+      '..oooBBBBBBo....',
+      '.oBBBBBBBBbo....',
+      'oBoBBwwBBBbo....',
+      'oBoBBwwBBBo.....',
+      '.oBBBBBBBo......',
+      '.oBo.oBo.oBo....',
+      '.oo..oo..oo.....'
+    ],
+    walk1: [
+      '.....o....o.....',
+      '....oBo..oBo....',
+      '....oBBBBBBo....',
+      '....oBeBBeBo....',
+      '....oBBppBBo....',
+      '..oooBBBBBBo....',
+      '.oBBBBBBBBbo....',
+      'oBoBBwwBBBbo....',
+      'oBoBBwwBBBo.....',
+      '.oBBBBBBBo......',
+      '.oBo.oBo.oBo....',
+      '.oo..oo..oo.....'
+    ],
+    walk2: [
+      '.....o....o.....',
+      '....oBo..oBo....',
+      '....oBBBBBBo....',
+      '....oBeBBeBo....',
+      '....oBBppBBo....',
+      '..oooBBBBBBo....',
+      '.oBBBBBBBBbo....',
+      'oBoBBwwBBBbo....',
+      'oBoBBwwBBBo.....',
+      '.oBBBBBBBo......',
+      '..oBo.oBo.oBo...',
+      '..oo..oo..oo....'
+    ],
+    run1: [
+      '................',
+      '.....o....o.....',
+      '....oBBBBBBo....',
+      '....oBeBBeBo....',
+      '....oBBppBBo....',
+      '..oooBBBBBBo....',
+      '.oBBBBBBBBBbo...',
+      'oBoBBwwBBBBbo...',
+      '.oBBBBBBBBBo....',
+      '..oBBBBBBBo.....',
+      '..oBo.oBo.oBo...',
+      '..oo..oo..oo....'
+    ],
+    run2: [
+      '................',
+      '.....o....o.....',
+      '....oBBBBBBo....',
+      '....oBeBBeBo....',
+      '....oBBppBBo....',
+      '..oooBBBBBBo....',
+      '.oBBBBBBBBBbo...',
+      'oBoBBwwBBBBbo...',
+      '.oBBBBBBBBBo....',
+      '.oBoBBBBBBo.....',
+      'oBo..oBBo..oBo..',
+      'oo....oo....oo..'
+    ],
+    jump: [
+      '.....o....o.....',
+      '....oBo..oBo....',
+      '....oBBBBBBo....',
+      '....oBeBBeBo....',
+      '....oBBppBBo....',
+      '..oooBBBBBBo....',
+      '.oBBBBBBBBbo....',
+      'oBoBBwwBBBbo....',
+      'oBoBBwwBBBo.....',
+      '.oBBBBBBBo......',
+      '..oBBo.oBBo.....',
+      '..oo....oo......'
+    ]
+  };
+  var CAT_PALETTES = [
+    { o: '#0b0910', B: '#ff8c2e', b: '#d96a12', w: '#ffe9c9', e: '#17131f', p: '#ff4f93' },
+    { o: '#0b0910', B: '#b9b3a6', b: '#8b857a', w: '#f5efe2', e: '#17131f', p: '#ff4f93' },
+    { o: '#0b0910', B: '#f5efe2', b: '#c9c2b4', w: '#ffffff', e: '#17131f', p: '#ff4f93' },
+    { o: '#0b0910', B: '#8f9bff', b: '#5668ff', w: '#e8ebff', e: '#17131f', p: '#ff4f93' },
+    { o: '#0b0910', B: '#c9ff36', b: '#8fd41c', w: '#f5efe2', e: '#17131f', p: '#ff4f93' }
+  ];
+  var CAT_GROUND = 42;
+  var catsStage = document.getElementById('catsStage');
+  var catsDestroyedEl = document.getElementById('catsDestroyed');
+
+  if (catsStage) {
+    var cats = [];
+    var catsActive = false;
+    var catsRaf = 0;
+    var catsLast = 0;
+    var catsSmall = small;
+    var catStageW = 0;
+    var catStageH = 0;
+    var catsDestroyed = 0;
+    try {
+      var savedCats = window.sessionStorage.getItem('razebash_cats');
+      if (savedCats && /^\d+$/.test(savedCats) && Number(savedCats) < 100000) catsDestroyed = Number(savedCats);
+    } catch (e) { /* ок */ }
+    if (catsDestroyedEl) catsDestroyedEl.textContent = String(catsDestroyed);
+
+    function measureCats() {
+      catStageW = catsStage.clientWidth;
+      catStageH = catsStage.clientHeight;
+    }
+
+    function paintCat(cat) {
+      var rowsS = SPR[cat.frame] || SPR.stand;
+      var g = cat.g;
+      g.clearRect(0, 0, 64, 48);
+      var pal = cat.pal;
+      for (var y = 0; y < 12; y++) {
+        var row = rowsS[y];
+        for (var x = 0; x < 16; x++) {
+          var col = pal[row.charAt(x)];
+          if (!col) continue;
+          g.fillStyle = col;
+          g.fillRect(x * 4, y * 4, 4, 4);
+        }
+      }
+      cat.drawnFrame = cat.frame;
+    }
+
+    function placeCat(cat) {
+      var baseTop = catStageH - CAT_GROUND - cat.hgt + 3;
+      var top = baseTop - Math.round(cat.h);
+      cat.el.style.transform = 'translate(' + Math.round(cat.x) + 'px,' + top + 'px)';
+      var flip = cat.dir < 0;
+      if (cat.flipped !== flip) {
+        cat.flipped = flip;
+        if (flip) cat.cv.classList.add('is-left');
+        else cat.cv.classList.remove('is-left');
+      }
+    }
+
+    function say(cat, text, ms) {
+      cat.say.textContent = text;
+      cat.el.classList.add('is-saying');
+      window.clearTimeout(cat.sayT);
+      cat.sayT = window.setTimeout(function () { cat.el.classList.remove('is-saying'); }, ms || 650);
+    }
+
+    function addCat(i) {
+      var el = document.createElement('div');
+      el.className = 'cat';
+      el.setAttribute('aria-hidden', 'true');
+      el.innerHTML = '<span class="cat__say"></span><canvas class="cat__sprite" width="64" height="48"></canvas>';
+      catsStage.appendChild(el);
+      var cv = el.querySelector('canvas');
+      var sayEl = el.querySelector('.cat__say');
+      var scale = catsSmall ? 3.2 + Math.random() * 0.8 : 4.2 + Math.random() * 1.1;
+      var cat = {
+        el: el, cv: cv, g: cv.getContext('2d'), say: sayEl,
+        pal: CAT_PALETTES[i % CAT_PALETTES.length],
+        scale: scale,
+        w: Math.round(16 * scale),
+        hgt: Math.round(12 * scale),
+        x: 20, dir: Math.random() < 0.5 ? 1 : -1,
+        state: 'walk', timer: 1 + Math.random() * 2,
+        frame: 'walk1', drawnFrame: '', animT: Math.random(),
+        h: 0, vy: 0, jumpSpeed: 50,
+        dead: false, sayT: 0, respawnT: 0, flipped: null,
+        meowT: 3 + Math.random() * 5,
+        pitch: 0.82 + Math.random() * 0.5
+      };
+      el.style.width = cat.w + 'px';
+      el.style.height = cat.hgt + 'px';
+      el.addEventListener('click', function (e) {
+        shatterCat(cat, e.clientX, e.clientY);
+      });
+      cats.push(cat);
+      return cat;
+    }
+
+    function setupCats() {
+      var want = catsSmall ? 3 : 5;
+      cats.forEach(function (c) {
+        window.clearTimeout(c.sayT);
+        window.clearTimeout(c.respawnT);
+        if (c.el && c.el.parentNode) c.el.parentNode.removeChild(c.el);
+      });
+      cats = [];
+      measureCats();
+      for (var i = 0; i < want; i++) {
+        var cat = addCat(i);
+        cat.x = (i + 0.5) / want * Math.max(40, catStageW - cat.w) + (Math.random() - 0.5) * 20;
+        cat.x = Math.max(4, Math.min(catStageW - cat.w - 4, cat.x));
+        if (reduced) {
+          cat.state = 'idle';
+          cat.frame = 'stand';
+        } else {
+          cat.state = i % 3 === 1 ? 'run' : (i % 3 === 2 ? 'idle' : 'walk');
+          cat.frame = cat.state === 'run' ? 'run1' : (cat.state === 'walk' ? 'walk1' : 'stand');
+          cat.timer = 0.8 + Math.random() * 1.6;
+        }
+        paintCat(cat);
+        placeCat(cat);
+      }
+    }
+
+    function pickState(cat) {
+      var r = Math.random();
+      if (r < 0.42) {
+        cat.state = 'walk';
+        cat.timer = 1.2 + Math.random() * 2.2;
+      } else if (r < 0.68) {
+        cat.state = 'run';
+        cat.timer = 0.7 + Math.random() * 1.1;
+      } else if (r < 0.86) {
+        cat.state = 'idle';
+        cat.timer = 0.7 + Math.random() * 1.6;
+        if (Math.random() < 0.45) say(cat, 'мур?', 800);
+      } else {
+        startJump(cat);
+      }
+    }
+
+    function startJump(cat) {
+      if (cat.h > 0) return;
+      cat.jumpSpeed = cat.state === 'run' ? (catsSmall ? 110 : 150) : (catsSmall ? 40 : 60);
+      cat.vy = (catsSmall ? 330 : 410) * (cat.state === 'run' ? 1.12 : 1) * (0.92 + Math.random() * 0.18);
+      cat.state = 'jump';
+      cat.timer = 1.2;
+    }
+
+    function catsTick(t) {
+      catsRaf = 0;
+      if (!catsActive || document.hidden) { catsLast = 0; return; }
+      var dt = catsLast ? (t - catsLast) / 1000 : 0.016;
+      if (dt > 0.05) dt = 0.05;
+      catsLast = t;
+      for (var i = 0; i < cats.length; i++) {
+        var cat = cats[i];
+        if (!cat || cat.dead) continue;
+        cat.timer -= dt;
+        if (cat.h > 0 || cat.vy > 0) {
+          cat.h += cat.vy * dt;
+          cat.vy -= 1350 * dt;
+          if (cat.h <= 0) {
+            cat.h = 0;
+            cat.vy = 0;
+            if (cat.state === 'jump') {
+              cat.state = Math.random() < 0.5 ? 'walk' : 'idle';
+              cat.timer = 0.6 + Math.random() * 1.4;
+            }
+            if (Math.random() < 0.5) {
+              say(cat, ['мяу!', 'мур!', 'хоп!'][(Math.random() * 3) | 0], 600);
+              meow(cat.pitch);
+            }
+          }
+        } else if (cat.timer <= 0) {
+          if (cat.state === 'jump') { cat.state = 'walk'; cat.timer = 1 + Math.random(); }
+          else pickState(cat);
+        }
+        var speed = 0;
+        if (cat.state === 'run') speed = catsSmall ? 120 : 160;
+        else if (cat.state === 'walk') speed = 34;
+        else if (cat.state === 'jump') speed = cat.jumpSpeed || 0;
+        cat.x += cat.dir * speed * dt;
+        if (cat.x < 4) { cat.x = 4; cat.dir = 1; }
+        if (cat.x > catStageW - cat.w - 4) { cat.x = Math.max(4, catStageW - cat.w - 4); cat.dir = -1; }
+        cat.animT += dt;
+        if (cat.state === 'run') cat.frame = (cat.animT % 0.14) < 0.07 ? 'run1' : 'run2';
+        else if (cat.state === 'walk') cat.frame = (cat.animT % 0.34) < 0.17 ? 'walk1' : 'walk2';
+        else if (cat.state === 'jump' || cat.h > 0) cat.frame = 'jump';
+        else cat.frame = 'stand';
+        cat.meowT -= dt;
+        if (cat.meowT <= 0) {
+          cat.meowT = 4 + Math.random() * 6;
+          if (Math.random() < 0.6) {
+            say(cat, ['мяу!', 'мяу', 'мурр', 'МЯУ!'][(Math.random() * 4) | 0], 700);
+            if (audioCtx && soundOn) meow(cat.pitch);
+          }
+        }
+        if (cat.drawnFrame !== cat.frame) paintCat(cat);
+        placeCat(cat);
+      }
+      catsRaf = window.requestAnimationFrame(catsTick);
+    }
+
+    function startCats() {
+      if (reduced || catsRaf || !catsActive || document.hidden) return;
+      catsLast = 0;
+      catsRaf = window.requestAnimationFrame(catsTick);
+    }
+    function stopCats() {
+      if (catsRaf) { window.cancelAnimationFrame(catsRaf); catsRaf = 0; }
+    }
+
+    function shatterCat(cat, clickX, clickY) {
+      if (cat.dead) return;
+      if (reduced) {
+        meow(cat.pitch * 1.1);
+        say(cat, 'мяу!', 500);
+        return;
+      }
+      var r = cat.cv.getBoundingClientRect();
+      var data = null;
+      try { data = cat.g.getImageData(0, 0, 64, 48).data; } catch (e) { data = null; }
+      var cx = r.left + r.width / 2;
+      var cy = r.top + r.height / 2;
+      var ox = (clickX !== undefined) ? clickX : cx;
+      var oy = (clickY !== undefined) ? clickY : cy;
+      var blockW = r.width / 16;
+      var blockH = r.height / 12;
+      if (data) {
+        for (var by = 0; by < 12; by++) {
+          for (var bx = 0; bx < 16; bx++) {
+            var idx = ((by * 4 + 2) * 64 + (bx * 4 + 2)) * 4;
+            if (data[idx + 3] < 110) continue;
+            var px = r.left + (bx + 0.5) * blockW;
+            var py = r.top + (by + 0.5) * blockH;
+            var dx = px - ox;
+            var dy = py - oy;
+            var len = Math.sqrt(dx * dx + dy * dy) || 1;
+            var ang = Math.atan2(dy, dx) + (Math.random() - 0.5) * 1.3;
+            var sp = 130 + Math.random() * 420;
+            var col = 'rgb(' + data[idx] + ',' + data[idx + 1] + ',' + data[idx + 2] + ')';
+            addParticle(
+              px, py,
+              Math.cos(ang) * sp + (Math.random() - 0.5) * 130,
+              Math.sin(ang) * sp - 170 - Math.random() * 230,
+              1050, 0.986,
+              0.7 + Math.random() * 0.65,
+              Math.max(3, blockW * (0.8 + Math.random() * 0.5)),
+              col
+            );
+          }
+        }
+      }
+      kick();
+      noiseBurst(0.2, 0.24);
+      meow(cat.pitch * 1.25);
+      say(cat, 'МЯУ!!!', 900);
+      cat.dead = true;
+      cat.frame = 'stand';
+      cat.el.classList.add('is-dead');
+      catsDestroyed += 1;
+      if (catsDestroyedEl) catsDestroyedEl.textContent = String(catsDestroyed);
+      try { window.sessionStorage.setItem('razebash_cats', String(catsDestroyed)); } catch (e) { /* ок */ }
+      window.clearTimeout(cat.respawnT);
+      cat.respawnT = window.setTimeout(function () {
+        cat.dead = false;
+        cat.h = 0;
+        cat.vy = 0;
+        cat.x = 10 + Math.random() * Math.max(10, catStageW - cat.w - 20);
+        cat.dir = Math.random() < 0.5 ? 1 : -1;
+        cat.state = Math.random() < 0.5 ? 'walk' : 'run';
+        cat.timer = 1 + Math.random() * 1.5;
+        cat.drawnFrame = '';
+        cat.el.classList.remove('is-dead');
+        cat.el.classList.add('is-back');
+        window.setTimeout(function () { cat.el.classList.remove('is-back'); }, 340);
+        say(cat, 'мяу!', 700);
+        meow(cat.pitch);
+        if (reduced) { cat.frame = 'stand'; cat.state = 'idle'; }
+        paintCat(cat);
+        placeCat(cat);
+      }, 1300 + Math.random() * 900);
+    }
+
+    function resizeCats() {
+      measureCats();
+      cats.forEach(function (cat) {
+        cat.x = Math.max(4, Math.min(cat.x, Math.max(4, catStageW - cat.w - 4)));
+        placeCat(cat);
+      });
+    }
+
+    setupCats();
+
+    if (!reduced && 'IntersectionObserver' in window) {
+      var catsIO = new IntersectionObserver(function (en) {
+        catsActive = en[0].isIntersecting;
+        if (catsActive) startCats();
+        else stopCats();
+      }, { threshold: 0.05 });
+      catsIO.observe(catsStage);
+    } else if (!reduced) {
+      catsActive = true;
+      startCats();
+    }
+
+    window.addEventListener('resize', function () {
+      resizeCats();
+      var ns = !!(window.matchMedia && window.matchMedia('(max-width: 700px)').matches);
+      if (ns !== catsSmall) {
+        catsSmall = ns;
+        setupCats();
+      }
+    });
+
+    window.addEventListener('pagehide', stopCats);
+  }
+
+  /* ---------- воксельный 3D-кот ---------- */
+  var cv3 = document.getElementById('cat3d');
+  if (cv3) {
+    var ctx3 = cv3.getContext('2d');
+    var cw3 = 0, ch3 = 0, focal3 = 520;
+    var CAMZ3 = 27;
+    var rot3Y = -0.55, rot3X = 0.22, vel3Y = 0.5, vel3X = 0;
+    var drag3 = false, drag3Moved = false, last3X = 0, last3Y = 0;
+    var spin3Total = 0, spin3Turns = 0;
+    var active3 = false, raf3 = 0, last3 = 0;
+    var spinCountEl = document.getElementById('spinCount');
+    var spinBtn = document.getElementById('spin3d');
+    var cat3dSay = document.getElementById('cat3dSay');
+    var say3T = 0;
+
+    function say3(text) {
+      if (!cat3dSay) return;
+      cat3dSay.textContent = text;
+      window.clearTimeout(say3T);
+      say3T = window.setTimeout(function () { cat3dSay.textContent = 'Кот на связи. Крути давай.'; }, 1200);
+    }
+
+    var shade3Cache = {};
+    function shade3(hex, s) {
+      var key = hex + '|' + s;
+      if (shade3Cache[key]) return shade3Cache[key];
+      var n = parseInt(hex.slice(1), 16);
+      var r = Math.min(255, Math.round(((n >> 16) & 255) * s));
+      var g = Math.min(255, Math.round(((n >> 8) & 255) * s));
+      var b = Math.min(255, Math.round((n & 255) * s));
+      return (shade3Cache[key] = 'rgb(' + r + ',' + g + ',' + b + ')');
+    }
+
+    var VOX = (function () {
+      var v = {};
+      function box(x0, x1, y0, y1, z0, z1, c) {
+        for (var x = x0; x <= x1; x++)
+          for (var y = y0; y <= y1; y++)
+            for (var z = z0; z <= z1; z++)
+              v[x + ',' + y + ',' + z] = c;
+      }
+      var OR = '#ff8c2e', WH = '#ffe9c9', PK = '#ff4f93', EY = '#c9ff36', PED = '#352c56';
+      box(-4, 4, -1, -1, -4, 4, PED);
+      box(-3, -3, 0, 3, -1, 0, OR);
+      box(-3, -3, 4, 4, -1, 0, WH);
+      box(-2, 2, 0, 3, -2, 2, OR);
+      box(-1, 1, 0, 2, 2, 2, WH);
+      box(-2, -1, 0, 0, 3, 3, WH);
+      box(1, 2, 0, 0, 3, 3, WH);
+      box(-2, 2, 4, 7, -1, 2, OR);
+      box(-2, -2, 8, 9, -1, 0, OR);
+      box(2, 2, 8, 9, -1, 0, OR);
+      v['-2,8,0'] = PK;
+      v['2,8,0'] = PK;
+      box(-1, 1, 4, 5, 2, 2, WH);
+      v['0,5,2'] = PK;
+      v['-1,6,2'] = EY;
+      v['1,6,2'] = EY;
+      return v;
+    })();
+
+    var FACES3 = [
+      { n: [0, 1, 0], s: 1.15, c: [[-0.5, 0.5, -0.5], [0.5, 0.5, -0.5], [0.5, 0.5, 0.5], [-0.5, 0.5, 0.5]] },
+      { n: [0, -1, 0], s: 0.55, c: [[-0.5, -0.5, -0.5], [-0.5, -0.5, 0.5], [0.5, -0.5, 0.5], [0.5, -0.5, -0.5]] },
+      { n: [0, 0, 1], s: 1.0, c: [[-0.5, -0.5, 0.5], [0.5, -0.5, 0.5], [0.5, 0.5, 0.5], [-0.5, 0.5, 0.5]] },
+      { n: [0, 0, -1], s: 0.8, c: [[-0.5, -0.5, -0.5], [-0.5, 0.5, -0.5], [0.5, 0.5, -0.5], [0.5, -0.5, -0.5]] },
+      { n: [1, 0, 0], s: 0.86, c: [[0.5, -0.5, -0.5], [0.5, 0.5, -0.5], [0.5, 0.5, 0.5], [0.5, -0.5, 0.5]] },
+      { n: [-1, 0, 0], s: 0.86, c: [[-0.5, -0.5, -0.5], [-0.5, -0.5, 0.5], [-0.5, 0.5, 0.5], [-0.5, 0.5, -0.5]] }
+    ];
+    var FACE3 = [];
+    (function () {
+      var keys = Object.keys(VOX);
+      for (var k = 0; k < keys.length; k++) {
+        var p = keys[k].split(',');
+        var x = +p[0], y = +p[1], z = +p[2];
+        var color = VOX[keys[k]];
+        for (var i = 0; i < 6; i++) {
+          var f = FACES3[i];
+          if (VOX[(x + f.n[0]) + ',' + (y + f.n[1]) + ',' + (z + f.n[2])]) continue;
+          var face = { nx: f.n[0], ny: f.n[1], nz: f.n[2], col: shade3(color, f.s), p: [] };
+          for (var j = 0; j < 4; j++) {
+            face.p.push(x + f.c[j][0], y - 4 + f.c[j][1], z + f.c[j][2]);
+          }
+          FACE3.push(face);
+        }
+      }
+    })();
+
+    function render3d() {
+      if (!cw3 || !ch3) return;
+      ctx3.clearRect(0, 0, cw3, ch3);
+      var cy = Math.cos(rot3Y), sy = Math.sin(rot3Y);
+      var cx = Math.cos(rot3X), sx = Math.sin(rot3X);
+      var drawn = [];
+      for (var i = 0; i < FACE3.length; i++) {
+        var f = FACE3[i];
+        var nx1 = f.nx * cy + f.nz * sy;
+        var nz1 = -f.nx * sy + f.nz * cy;
+        var nz2 = f.ny * sx + nz1 * cx;
+        if (nz2 <= 0.04) continue;
+        var p = f.p, q = [], zsum = 0;
+        for (var j = 0; j < 4; j++) {
+          var px = p[j * 3], py = p[j * 3 + 1], pz = p[j * 3 + 2];
+          var x1 = px * cy + pz * sy;
+          var z1 = -px * sy + pz * cy;
+          var y2 = py * cx - z1 * sx;
+          var z2 = py * sx + z1 * cx;
+          var s = focal3 / (CAMZ3 - z2);
+          q.push(cw3 * 0.5 + x1 * s, ch3 * 0.52 - y2 * s);
+          zsum += z2;
+        }
+        drawn.push({ z: zsum * 0.25, p: q, c: f.col });
+      }
+      drawn.sort(function (a, b) { return a.z - b.z; });
+      ctx3.lineWidth = 0.8;
+      ctx3.lineJoin = 'round';
+      for (var m = 0; m < drawn.length; m++) {
+        var d = drawn[m], g = d.p;
+        ctx3.fillStyle = d.c;
+        ctx3.strokeStyle = d.c;
+        ctx3.beginPath();
+        ctx3.moveTo(g[0], g[1]);
+        ctx3.lineTo(g[2], g[3]);
+        ctx3.lineTo(g[4], g[5]);
+        ctx3.lineTo(g[6], g[7]);
+        ctx3.closePath();
+        ctx3.fill();
+        ctx3.stroke();
+      }
+    }
+
+    function resize3d() {
+      var r = cv3.getBoundingClientRect();
+      var w = Math.max(200, Math.round(r.width));
+      var h = Math.max(180, Math.round(r.height));
+      var dpr = Math.min(window.devicePixelRatio || 1, small ? 1.4 : 1.75);
+      if (cv3.width !== Math.round(w * dpr) || cv3.height !== Math.round(h * dpr)) {
+        cv3.width = Math.round(w * dpr);
+        cv3.height = Math.round(h * dpr);
+      }
+      ctx3.setTransform(dpr, 0, 0, dpr, 0, 0);
+      cw3 = w;
+      ch3 = h;
+      focal3 = Math.min(ch3 * 1.9, cw3 * 1.5);
+      render3d();
+    }
+
+    function updateTurns3() {
+      var turns = Math.floor(spin3Total / 6.283185307179586);
+      if (turns !== spin3Turns) {
+        spin3Turns = turns;
+        if (spinCountEl) spinCountEl.textContent = String(turns);
+      }
+    }
+
+    function tick3d(t) {
+      raf3 = 0;
+      if (!active3 || document.hidden) { last3 = 0; return; }
+      var dt = last3 ? (t - last3) / 1000 : 0.016;
+      if (dt > 0.05) dt = 0.05;
+      last3 = t;
+      if (!drag3) {
+        vel3Y += (0.5 - vel3Y) * Math.min(1, dt * 1.6);
+        vel3X *= 0.94;
+        rot3Y += vel3Y * dt;
+        rot3X = Math.max(-0.9, Math.min(1.0, rot3X + vel3X * dt));
+        spin3Total += Math.abs(vel3Y) * dt;
+        updateTurns3();
+      }
+      render3d();
+      raf3 = window.requestAnimationFrame(tick3d);
+    }
+
+    function touch3d() {
+      if (!active3 || reduced || document.hidden || raf3) return;
+      last3 = 0;
+      raf3 = window.requestAnimationFrame(tick3d);
+    }
+    function stop3d() {
+      if (raf3) { window.cancelAnimationFrame(raf3); raf3 = 0; }
+    }
+
+    cv3.addEventListener('pointerdown', function (e) {
+      drag3 = true;
+      drag3Moved = false;
+      last3X = e.clientX;
+      last3Y = e.clientY;
+      try { cv3.setPointerCapture(e.pointerId); } catch (err) { /* ок */ }
+      cv3.classList.add('is-grabbed');
+      ensureAudio();
+      if (e.pointerType === 'mouse') e.preventDefault();
+    });
+    cv3.addEventListener('pointermove', function (e) {
+      if (!drag3) return;
+      var dx = e.clientX - last3X;
+      var dy = e.clientY - last3Y;
+      last3X = e.clientX;
+      last3Y = e.clientY;
+      if (Math.abs(dx) + Math.abs(dy) > 0.5) drag3Moved = true;
+      rot3Y += dx * 0.011;
+      rot3X = Math.max(-0.9, Math.min(1.0, rot3X + dy * 0.008));
+      vel3Y = dx * 0.4;
+      vel3X = dy * 0.25;
+      spin3Total += Math.abs(dx) * 0.011;
+      updateTurns3();
+      if (reduced) render3d(); else touch3d();
+    });
+    function endDrag3() {
+      if (!drag3) return;
+      drag3 = false;
+      cv3.classList.remove('is-grabbed');
+      if (!drag3Moved) {
+        meow(0.95);
+        say3('Мяу! Ты меня потрогал, а я не в восторге.');
+      }
+    }
+    cv3.addEventListener('pointerup', endDrag3);
+    cv3.addEventListener('pointercancel', endDrag3);
+
+    cv3.addEventListener('keydown', function (e) {
+      var used = true;
+      if (e.key === 'ArrowLeft') { rot3Y -= 0.2; spin3Total += 0.2; updateTurns3(); }
+      else if (e.key === 'ArrowRight') { rot3Y += 0.2; spin3Total += 0.2; updateTurns3(); }
+      else if (e.key === 'ArrowUp') { rot3X = Math.max(-0.9, rot3X - 0.12); }
+      else if (e.key === 'ArrowDown') { rot3X = Math.min(1.0, rot3X + 0.12); }
+      else used = false;
+      if (used) {
+        e.preventDefault();
+        ensureAudio();
+        if (reduced) render3d(); else touch3d();
+      }
+    });
+
+    if (spinBtn) {
+      spinBtn.addEventListener('click', function () {
+        vel3Y = (Math.random() < 0.5 ? -1 : 1) * 14;
+        spin3Total += Math.PI * 2;
+        updateTurns3();
+        ensureAudio();
+        meow(1.05);
+        say3('Мяу! Раскрутил, блять.');
+        touch3d();
+      });
+    }
+
+    resize3d();
+    window.addEventListener('resize', function () { resize3d(); });
+
+    if (reduced) {
+      active3 = true;
+      render3d();
+    } else if ('IntersectionObserver' in window) {
+      var io3 = new IntersectionObserver(function (en) {
+        active3 = en[0].isIntersecting;
+        if (active3) touch3d();
+        else stop3d();
+      }, { threshold: 0.05 });
+      io3.observe(cv3);
+    } else {
+      active3 = true;
+      touch3d();
+    }
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden) { if (active3 && !reduced) touch3d(); }
+      else stop3d();
+    });
+    window.addEventListener('pagehide', stop3d);
+  }
 
   /* ---------- появление секций ---------- */
   var reveals = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
