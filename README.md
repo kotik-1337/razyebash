@@ -23,7 +23,7 @@ js/feat/*.js      — 18 крышесносных фич (по одному мо
                     glass.js — Стекло в дребезги; acidtide.js — Кислотный прилив; stickers.js — Липкие наклейки;
                     vhs-osd.js — VHS-OSD; meow-eq.js — Мяу-эквалайзер; bass-pulse.js — Бас-пульс;
                     decode-text.js — Пиксельный декодер; counter-board.js — Табло разъёба; street-cat.js — Кот-хулиган;
-                    purr-cat3d.js — Погладь 3D-кота; tape-seek.js — Канал-перемотка; scroll-cat.js — Прогресс-кот;
+                    purr-cat3d.js — Погладь 3D-кота; tape-seek.js — Канал-перемотка; scroll-cat.js — Котоскролл (вертикальный скроллбар-радуга справа, кот на конце радуги);
                     traitor-btn.js — Кнопка-предатель; tail-cursor.js — Хвост за курсором; cat-stampede.js — Котопотоп;
                     protocol-x.js — Система пала; shake-it.js — Тряхни как грушу
 docs/audio-research.md — ресерч по процедурному аудио (рецепты и источники)
