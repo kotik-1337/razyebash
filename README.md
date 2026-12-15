@@ -19,6 +19,13 @@ js/cat-model.js   — воксельная модель кота-статуэт�
 js/voxel3d.js     — воксельный 3D-кот на 2D-canvas (без WebGL): парсит RZ.catModel, автоцентровка и масштаб, фолбэк на старую кубическую модель
 js/noise.js       — аналоговый ТВ-шум 100×100 → апскейл с адаптивной скоростью + пиксельный дождь вкл/выкл
 js/ui.js          — кнопки «Звук»/«Дождь», красная кнопка, отмазки, заявка, reveal
+js/feat/*.js      — 18 крышесносных фич (по одному модулю на фичу, подключаются в index.html после js/ui.js):
+                    glass.js — Стекло в дребезги; acidtide.js — Кислотный прилив; stickers.js — Липкие наклейки;
+                    vhs-osd.js — VHS-OSD; meow-eq.js — Мяу-эквалайзер; bass-pulse.js — Бас-пульс;
+                    decode-text.js — Пиксельный декодер; counter-board.js — Табло разъёба; street-cat.js — Кот-хулиган;
+                    purr-cat3d.js — Погладь 3D-кота; tape-seek.js — Канал-перемотка; scroll-cat.js — Прогресс-кот;
+                    traitor-btn.js — Кнопка-предатель; tail-cursor.js — Хвост за курсором; cat-stampede.js — Котопотоп;
+                    protocol-x.js — Система пала; longpress-boom.js — Заряди и ебани; shake-it.js — Тряхни как грушу
 docs/audio-research.md — ресерч по процедурному аудио (рецепты и источники)
 ```
 
