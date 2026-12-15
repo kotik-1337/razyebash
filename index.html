@@ -45,7 +45,7 @@ button{font-family:inherit}
 :focus-visible{outline:3px solid var(--lime);outline-offset:3px}
 
 /* ---------- шапка ---------- */
-.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:16px;padding:11px clamp(14px,4vw,48px);background:rgba(13,11,18,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:16px;padding:11px clamp(14px,4vw,48px);background:rgba(13,11,18,.95);border-bottom:1px solid var(--line)}
 .logo{font-family:var(--display);font-weight:900;font-size:1.65rem;letter-spacing:.5px;color:var(--paper);text-decoration:none;line-height:1;white-space:nowrap}
 .logo__dot{color:var(--flame)}
 .top nav{display:flex;gap:4px;margin-left:auto}
@@ -235,9 +235,9 @@ body.is-shaking{animation:bodyShake .42s linear}
   .toast{transition:none}
 }
 /* ---------- кошачий двор, VHS и кровь ---------- */
-#noisefx{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:44;pointer-events:none;opacity:.12;mix-blend-mode:screen;image-rendering:pixelated;image-rendering:crisp-edges}
-.crt{position:fixed;inset:0;z-index:43;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 3px),radial-gradient(ellipse at center,transparent 58%,rgba(0,0,0,.5) 100%)}
-.vhs{position:fixed;inset:0;z-index:45;pointer-events:none;overflow:hidden}
+#noisefx{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:0;pointer-events:none;opacity:.16;image-rendering:pixelated;image-rendering:crisp-edges}
+.crt{position:fixed;inset:0;z-index:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 3px),radial-gradient(ellipse at center,transparent 58%,rgba(0,0,0,.5) 100%)}
+.vhs{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 .vhs i{position:absolute;left:-10%;width:120%;height:8px;background:linear-gradient(90deg,transparent,rgba(255,0,212,.6),rgba(0,255,213,.6),transparent);opacity:0;animation:vhsBar 7s linear infinite}
 .vhs i:nth-child(1){top:12%;animation-duration:6.2s;animation-delay:.4s}
 .vhs i:nth-child(2){top:46%;height:4px;animation-duration:4.6s;animation-delay:2.1s;background:linear-gradient(90deg,transparent,rgba(255,230,0,.6),rgba(255,0,90,.6),transparent)}
@@ -250,16 +250,16 @@ body.is-shaking{animation:bodyShake .42s linear}
 /* ---------- вырвиглазная вакханалия ---------- */
 @keyframes hueRave{0%{filter:hue-rotate(0deg) saturate(1.35)}50%{filter:hue-rotate(180deg) saturate(1.9)}100%{filter:hue-rotate(360deg) saturate(1.35)}}
 @keyframes tickerGrad{0%{background-position:0% 50%}100%{background-position:300% 50%}}
-.ticker{background:linear-gradient(90deg,#ff00d4,#ffe600,#00ffd5,#ff5b1a,#c9ff36,#ff00d4);background-size:300% 100%;animation:tickerGrad 4.5s linear infinite}
-.ticker--rev{transform:rotate(1.2deg) scale(1.02);margin:-4px 0 0;background:linear-gradient(90deg,#00ffd5,#8a2be2,#ff00d4,#ffe600,#ff3d2a,#00ffd5);background-size:300% 100%;animation:tickerGrad 3.6s linear infinite reverse}
+.ticker{background:linear-gradient(90deg,#ff00d4,#ffe600,#00ffd5,#ff5b1a,#c9ff36,#ff00d4)}
+.ticker--rev{transform:rotate(1.2deg) scale(1.02);margin:-4px 0 0;background:linear-gradient(90deg,#00ffd5,#8a2be2,#ff00d4,#ffe600,#ff3d2a,#00ffd5)}
 .ticker--rev .ticker__track{animation-direction:reverse;animation-duration:22s}
-.sticker{animation:spin 24s linear infinite,hueRave 5s linear infinite}
-.red__box{animation:hueRave 7s linear infinite}
-.price__val{animation:hueRave 3.5s linear infinite}
+.sticker{animation:spin 24s linear infinite}
+.red__box{box-shadow:10px 10px 0 rgba(255,0,170,.4),-8px -8px 0 rgba(0,255,213,.3)}
+.price__row:nth-child(2) .price__val{color:#ff5b1a}.price__row:nth-child(3) .price__val{color:#ff00d4}.price__row:nth-child(4) .price__val{color:#00e0c6}.price__row:nth-child(5) .price__val{color:#c9ff36}
 .card:hover{filter:saturate(1.8) hue-rotate(25deg)}
 .cats__stage{background:radial-gradient(circle at 84% 24%,rgba(255,0,212,.22) 0 34px,transparent 35px),radial-gradient(circle at 12% 30%,rgba(0,255,213,.16) 0 22px,transparent 23px),var(--ink-2);box-shadow:8px 8px 0 rgba(255,0,170,.5),-6px -6px 0 rgba(0,255,213,.35)}
 .cats__ground{border-top-color:#ff00d4;background:repeating-linear-gradient(90deg,rgba(0,255,213,.3) 0 14px,transparent 14px 28px),#160b1e}
-.section h2{text-shadow:3px 0 0 rgba(255,0,170,.6),-3px 0 0 rgba(0,220,255,.55),5px 5px 0 rgba(0,0,0,.6);animation:h2Glitch 5s steps(1) infinite}
+.section h2{text-shadow:3px 0 0 rgba(255,0,170,.6),-3px 0 0 rgba(0,220,255,.55),5px 5px 0 rgba(0,0,0,.6)}
 @keyframes h2Glitch{0%,90%,100%{text-shadow:3px 0 0 rgba(255,0,170,.6),-3px 0 0 rgba(0,220,255,.55),5px 5px 0 rgba(0,0,0,.6)}92%{text-shadow:-9px 2px 0 rgba(255,0,170,.95),8px -2px 0 rgba(0,220,255,.9),5px 5px 0 rgba(0,0,0,.6)}95%{text-shadow:7px -1px 0 rgba(255,0,170,.85),-8px 1px 0 rgba(0,220,255,.85),5px 5px 0 rgba(0,0,0,.6)}97%{text-shadow:3px 0 0 rgba(255,0,170,.6),-3px 0 0 rgba(0,220,255,.55),5px 5px 0 rgba(0,0,0,.6)}}
 
 /* ---------- 3D-буквы ---------- */
@@ -534,13 +534,13 @@ body.is-shaking{animation:bodyShake .42s linear}
   var ctx = canvas.getContext('2d');
   var W = 0, H = 0, DPR = 1;
   var parts = [];
-  var MAX_PARTS = small ? 2600 : 6500;
+  var MAX_PARTS = small ? 1000 : 2400;
   var rafId = 0, lastT = 0;
   var ACCENTS = ['#ff5b1a', '#c9ff36', '#f5efe2', '#ff3d9a', '#5668ff'];
   var COLORS = { paper: '#f5efe2', flame: '#ff5b1a', lime: '#c9ff36', pink: '#ff3d9a', blue: '#5668ff' };
 
   function resize() {
-    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    DPR = 1;
     W = window.innerWidth;
     H = window.innerHeight;
     canvas.width = Math.round(W * DPR);
@@ -562,6 +562,8 @@ body.is-shaking{animation:bodyShake .42s linear}
     if (dt > 0.033) dt = 0.033;
     lastT = t;
     ctx.clearRect(0, 0, W, H);
+    var lastFill = '';
+    var lastAlpha = -1;
     for (var i = parts.length - 1; i >= 0; i--) {
       var p = parts[i];
       p.life -= dt;
@@ -575,9 +577,15 @@ body.is-shaking{animation:bodyShake .42s linear}
       p.vy *= p.drag;
       p.x += p.vx * dt;
       p.y += p.vy * dt;
-      ctx.globalAlpha = p.life < 0.35 ? p.life / 0.35 : 1;
-      ctx.fillStyle = p.color;
-      ctx.fillRect(p.x - p.size * 0.5, p.y - p.size * 0.5, p.size, p.size);
+      var a = 1;
+      if (p.life < 0.3) {
+        a = Math.round(p.life / 0.3 * 8) / 8;
+        if (a < 0.125) a = 0.125;
+      }
+      if (a !== lastAlpha) { ctx.globalAlpha = a; lastAlpha = a; }
+      if (p.color !== lastFill) { ctx.fillStyle = p.color; lastFill = p.color; }
+      var half = p.size * 0.5;
+      ctx.fillRect((p.x - half) | 0, (p.y - half) | 0, p.size, p.size);
     }
     ctx.globalAlpha = 1;
     if (parts.length) {
@@ -586,7 +594,6 @@ body.is-shaking{animation:bodyShake .42s linear}
       lastT = 0;
     }
   }
-
   function kick() {
     if (reduced || rafId || !parts.length) return;
     lastT = 0;
@@ -818,7 +825,7 @@ body.is-shaking{animation:bodyShake .42s linear}
     var ox = (o.x !== undefined) ? o.x : cx;
     var oy = (o.y !== undefined) ? o.y : cy;
     var sizeBase = Math.max(2.5, item.stepBase * 1.15);
-    var perLetterMax = small ? 240 : 480;
+    var perLetterMax = o.maxPts || (small ? 90 : 170);
     var stride = Math.max(1, Math.ceil((pts.length / 2) / perLetterMax));
 
     for (var i = 0; i < pts.length; i += 2 * stride) {
@@ -897,12 +904,12 @@ body.is-shaking{animation:bodyShake .42s linear}
       if (item.dead) return;
       var r = item.el.getBoundingClientRect();
       if (r.bottom < 0 || r.top > H) return;
-      shatter(item, { power: 1.45, x: ox, y: oy, respawn: 1100 + Math.random() * 500 });
+      shatter(item, { power: 1.45, x: ox, y: oy, respawn: 1100 + Math.random() * 500, maxPts: small ? 55 : 80 });
       any = true;
     });
     shakeScreen();
     noiseBurst(0.35, 0.35);
-    confettiBurst(150);
+    confettiBurst(70);
     bloodFlash(W * 0.35, H * 0.3);
     if (!any) toast('Буквы ещё собираются. Дай им секунду, блять.');
   });
@@ -937,7 +944,7 @@ body.is-shaking{animation:bodyShake .42s linear}
 
   function burstRect(r, color, count) {
     if (reduced) return;
-    var n = count || (small ? 130 : 280);
+    var n = count || (small ? 70 : 130);
     var cx = r.left + r.width / 2;
     var cy = r.top + r.height / 2;
     for (var i = 0; i < n && parts.length < MAX_PARTS; i++) {
@@ -1082,7 +1089,7 @@ body.is-shaking{animation:bodyShake .42s linear}
       toast('Дождь отключён в системе. Но ты всё равно нажал, а мы всё равно заметили.');
       return;
     }
-    var n = small ? 80 : 170;
+    var n = small ? 45 : 90;
     for (var i = 0; i < n && parts.length < MAX_PARTS; i++) {
       addParticle(
         Math.random() * W,
@@ -1264,7 +1271,11 @@ body.is-shaking{animation:bodyShake .42s linear}
     function placeCat(cat) {
       var baseTop = catStageH - CAT_GROUND - cat.hgt + 3;
       var top = baseTop - Math.round(cat.h);
-      cat.el.style.transform = 'translate(' + Math.round(cat.x) + 'px,' + top + 'px)';
+      var tf = 'translate(' + Math.round(cat.x) + 'px,' + top + 'px)';
+      if (cat.lastTf !== tf) {
+        cat.lastTf = tf;
+        cat.el.style.transform = tf;
+      }
       var flip = cat.dir < 0;
       if (cat.flipped !== flip) {
         cat.flipped = flip;
@@ -1500,8 +1511,9 @@ body.is-shaking{animation:bodyShake .42s linear}
     function catsTick(t) {
       catsRaf = 0;
       if (!catsActive || document.hidden) { catsLast = 0; return; }
+      if (catsLast && t - catsLast < 32) { catsRaf = window.requestAnimationFrame(catsTick); return; }
       var dt = catsLast ? (t - catsLast) / 1000 : 0.016;
-      if (dt > 0.05) dt = 0.05;
+      if (dt > 0.06) dt = 0.06;
       catsLast = t;
       updatePair(dt);
       for (var i = 0; i < cats.length; i++) {
@@ -1609,7 +1621,7 @@ body.is-shaking{animation:bodyShake .42s linear}
               Math.max(3, blockW * (0.8 + Math.random() * 0.55)) * (useBlood ? 1.15 : 1),
               col
             );
-            if (Math.random() < 0.22) {
+            if (Math.random() < 0.15) {
               addParticle(
                 px + (Math.random() - 0.5) * 8, py + (Math.random() - 0.5) * 8,
                 (Math.random() - 0.5) * 620, -120 - Math.random() * 380,
@@ -1621,7 +1633,7 @@ body.is-shaking{animation:bodyShake .42s linear}
         }
       }
       if (bloody) {
-        var drops = 30 + ((Math.random() * 45) | 0);
+        var drops = 20 + ((Math.random() * 28) | 0);
         for (var d = 0; d < drops && parts.length < MAX_PARTS; d++) {
           var da = Math.random() * Math.PI * 2;
           var ds = 120 + Math.random() * 540;
@@ -1797,19 +1809,26 @@ body.is-shaking{animation:bodyShake .42s linear}
       }
     })();
 
+    var d3z = new Float32Array(FACE3.length);
+    var d3p = new Float32Array(FACE3.length * 8);
+    var d3col = new Array(FACE3.length);
+    var d3ord = [];
+
     function render3d() {
       if (!cw3 || !ch3) return;
       ctx3.clearRect(0, 0, cw3, ch3);
       var cy = Math.cos(rot3Y), sy = Math.sin(rot3Y);
       var cx = Math.cos(rot3X), sx = Math.sin(rot3X);
-      var drawn = [];
+      var n = 0;
       for (var i = 0; i < FACE3.length; i++) {
         var f = FACE3[i];
         var nx1 = f.nx * cy + f.nz * sy;
         var nz1 = -f.nx * sy + f.nz * cy;
         var nz2 = f.ny * sx + nz1 * cx;
         if (nz2 <= 0.04) continue;
-        var p = f.p, q = [], zsum = 0;
+        var p = f.p;
+        var base = n * 8;
+        var zsum = 0;
         for (var j = 0; j < 4; j++) {
           var px = p[j * 3], py = p[j * 3 + 1], pz = p[j * 3 + 2];
           var x1 = px * cy + pz * sy;
@@ -1817,34 +1836,40 @@ body.is-shaking{animation:bodyShake .42s linear}
           var y2 = py * cx - z1 * sx;
           var z2 = py * sx + z1 * cx;
           var s = focal3 / (CAMZ3 - z2);
-          q.push(cw3 * 0.5 + x1 * s, ch3 * 0.52 - y2 * s);
+          d3p[base + j * 2] = cw3 * 0.5 + x1 * s;
+          d3p[base + j * 2 + 1] = ch3 * 0.52 - y2 * s;
           zsum += z2;
         }
-        drawn.push({ z: zsum * 0.25, p: q, c: f.col });
+        d3z[n] = zsum * 0.25;
+        d3col[n] = f.col;
+        d3ord[n] = n;
+        n++;
       }
-      drawn.sort(function (a, b) { return a.z - b.z; });
+      d3ord.length = n;
+      d3ord.sort(function (a, b) { return d3z[a] - d3z[b]; });
       ctx3.lineWidth = 0.8;
       ctx3.lineJoin = 'round';
-      for (var m = 0; m < drawn.length; m++) {
-        var d = drawn[m], g = d.p;
-        ctx3.fillStyle = d.c;
-        ctx3.strokeStyle = d.c;
+      var lastCol = '';
+      for (var m = 0; m < n; m++) {
+        var id = d3ord[m];
+        var g = id * 8;
+        var c = d3col[id];
+        if (c !== lastCol) { ctx3.fillStyle = c; ctx3.strokeStyle = c; lastCol = c; }
         ctx3.beginPath();
-        ctx3.moveTo(g[0], g[1]);
-        ctx3.lineTo(g[2], g[3]);
-        ctx3.lineTo(g[4], g[5]);
-        ctx3.lineTo(g[6], g[7]);
+        ctx3.moveTo(d3p[g], d3p[g + 1]);
+        ctx3.lineTo(d3p[g + 2], d3p[g + 3]);
+        ctx3.lineTo(d3p[g + 4], d3p[g + 5]);
+        ctx3.lineTo(d3p[g + 6], d3p[g + 7]);
         ctx3.closePath();
         ctx3.fill();
         ctx3.stroke();
       }
     }
-
     function resize3d() {
       var r = cv3.getBoundingClientRect();
       var w = Math.max(200, Math.round(r.width));
       var h = Math.max(180, Math.round(r.height));
-      var dpr = Math.min(window.devicePixelRatio || 1, small ? 1.4 : 1.75);
+      var dpr = Math.min(window.devicePixelRatio || 1, 1.35);
       if (cv3.width !== Math.round(w * dpr) || cv3.height !== Math.round(h * dpr)) {
         cv3.width = Math.round(w * dpr);
         cv3.height = Math.round(h * dpr);
@@ -1867,8 +1892,9 @@ body.is-shaking{animation:bodyShake .42s linear}
     function tick3d(t) {
       raf3 = 0;
       if (!active3 || document.hidden) { last3 = 0; return; }
+      if (last3 && t - last3 < 30) { raf3 = window.requestAnimationFrame(tick3d); return; }
       var dt = last3 ? (t - last3) / 1000 : 0.016;
-      if (dt > 0.05) dt = 0.05;
+      if (dt > 0.07) dt = 0.07;
       last3 = t;
       if (!drag3) {
         vel3Y += (0.5 - vel3Y) * Math.min(1, dt * 1.6);
@@ -2014,7 +2040,7 @@ body.is-shaking{animation:bodyShake .42s linear}
   (function () {
     var noiseCv = document.getElementById('noisefx');
     if (!noiseCv || reduced) return;
-    var nw = 160, nh = 90;
+    var nw = 128, nh = 72;
     noiseCv.width = nw;
     noiseCv.height = nh;
     var nctx = noiseCv.getContext('2d');
@@ -2026,7 +2052,7 @@ body.is-shaking{animation:bodyShake .42s linear}
     function nframe(t) {
       noiseRaf = 0;
       if (document.hidden) return;
-      if (t - noiseLast < 65) { noiseRaf = window.requestAnimationFrame(nframe); return; }
+      if (t - noiseLast < 110) { noiseRaf = window.requestAnimationFrame(nframe); return; }
       noiseLast = t;
       for (var i = 0; i < buf.length; i += 4) {
         var v = Math.random() < 0.45 ? 0 : ((Math.random() * 255) | 0);
@@ -2062,7 +2088,7 @@ body.is-shaking{animation:bodyShake .42s linear}
   function chaosTick() {
     if (reduced) return;
     if (!document.hidden && parts.length < MAX_PARTS - 90) {
-      var n = 8 + ((Math.random() * 26) | 0);
+      var n = 6 + ((Math.random() * 11) | 0);
       for (var i = 0; i < n; i++) {
         addParticle(
           Math.random() * W,
@@ -2123,7 +2149,7 @@ body.is-shaking{animation:bodyShake .42s linear}
       var nowSmall = !!(window.matchMedia && window.matchMedia('(max-width: 700px)').matches);
       if (nowSmall !== small) {
         small = nowSmall;
-        MAX_PARTS = small ? 2600 : 6500;
+        MAX_PARTS = small ? 1000 : 2400;
       }
       invalidateCache();
     }, 180);
