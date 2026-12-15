@@ -76,7 +76,6 @@
         master.connect(comp);
         comp.connect(ctx.destination);
         whiteBuf = makeNoiseBuffer(2);
-        startAmbient();
       }
       if (ctx.state === 'suspended' && ctx.resume) ctx.resume();
       return true;
@@ -123,7 +122,7 @@
     try { p.exponentialRampToValueAtTime(Math.max(0.0001, v), t); } catch (e) { p.setValueAtTime(v, t); }
   }
 
-  /* ---------- фоновый гул VHS/аналогового ТВ ---------- */
+  /* ---------- фоновый гул VHS/аналогового ТВ (не запускается автоматически) ---------- */
   function startAmbient() {
     if (ambientStarted || !ctx) return;
     ambientStarted = true;
@@ -465,16 +464,20 @@
     enabled = !!on;
     if (enabled) {
       if (!ensure()) { enabled = false; return false; }
+      if (ctx && ctx.state === 'suspended' && ctx.resume) { try { ctx.resume(); } catch (e) { /* ок */ } }
       if (master) {
         var t0 = ctx.currentTime;
         master.gain.cancelScheduledValues(t0);
         master.gain.setTargetAtTime(0.9, t0, 0.02);
       }
-    } else if (ctx && master) {
+    } else if (ctx) {
       try {
-        var t1 = ctx.currentTime;
-        master.gain.cancelScheduledValues(t1);
-        master.gain.setTargetAtTime(0, t1, 0.02);
+        if (master) {
+          var t1 = ctx.currentTime;
+          master.gain.cancelScheduledValues(t1);
+          master.gain.setTargetAtTime(0, t1, 0.02);
+        }
+        if (ctx.suspend && ctx.state === 'running') ctx.suspend();
       } catch (e) { /* ок */ }
     }
     return enabled;
