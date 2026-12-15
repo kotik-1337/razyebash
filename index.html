@@ -7,7 +7,7 @@
 <meta name="description" content="Тронь букву — разъебётся на пиксели. Лендинг с пиксельным тиром, кнопкой-запреткой и генератором отмазок. Работает без интернета.">
 <link rel="stylesheet" href="css/style.css">
 </head>
-<body lang="bg">
+<body lang="ru">
 <a class="skip" href="#main">Перейти к содержанию</a>
 <canvas id="fx" aria-hidden="true"></canvas>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -38,7 +38,7 @@
 <main id="main">
   <section class="hero" id="top" aria-labelledby="heroTitle">
     <div class="hero__copy">
-      <p class="kicker">Пиксельный тир • без регистрации • без смысла</p>
+      <p class="kicker">Пиксельный тир • без регистрации • без смысла • без возврата • без свидетелей</p>
       <h1 class="hero__title" id="heroTitle" lang="ru">
         <span class="hl hl--paper" data-line>ТРОНЬ БУКВУ</span>
         <span class="hl hl--flame" data-line>РАЗЪЕБАШЬ!</span>
@@ -49,7 +49,8 @@
         <button class="btn btn--flame btn--big" id="boomAll" type="button" lang="ru">Разъебать всё</button>
         <a class="btn btn--ghost" href="#what">Мне страшно</a>
       </div>
-      <p class="hero__stats">Разъебано букв: <strong id="destroyedCount">0</strong></p>
+      <p class="hero__stats">Разъебано букв: <strong id="destroyedCount">0</strong> (это только начало, блять)</p>
+      <p class="hero__hint">Если нажать «Разъебать всё» в 3:33 ночи, буквы соберутся обратно в слово «ПЕТРОВИЧ» и выключат тебе свет. Мы не проверяли. Проверь ты.</p>
     </div>
     <aside class="hero__side" aria-label="Техника безопасности">
       <div class="sticker" lang="ru" aria-hidden="true">
@@ -100,16 +101,17 @@
           <li>Не нажимать <a href="#red">красную кнопку</a>. Серьёзно.</li>
         </ol>
       </div>
+      <p class="hero__hint">* Дисклеймер: лендинг содержит пиксели, мат и одного кота со склонностью к предательству. Не является лекарством, кредитом и программой лояльности. 18+? Нет, просто не показывай маме.</p>
     </aside>
   </section>
 
   <div class="ticker" lang="ru" aria-hidden="true">
     <div class="ticker__track">
       <div class="ticker__group">
-        <span>Буквы — в пизду</span><span>✦</span><span>Пиксели — наружу</span><span>✦</span><span>Мат — в комплекте</span><span>✦</span><span>Смысл — опционально</span><span>✦</span><span>Работает без интернета</span><span>✦</span>
+        <span>Буквы — в пизду</span><span>✦</span><span>Пиксели — наружу</span><span>✦</span><span>Мат — в комплекте</span><span>✦</span><span>Смысл — опционально</span><span>✦</span><span>Работает без интернета</span><span>✦</span><span>Кот в 3D — не гладить, укусит</span><span>✦</span><span>Пиксели — по предъявлению паспорта</span><span>✦</span><span>Петрович — на связи, но не сегодня</span><span>✦</span><span>Жми 5 раз — узнаешь, что такое СИСТЕМА ПАЛА</span><span>✦</span>
       </div>
       <div class="ticker__group">
-        <span>Буквы — в пизду</span><span>✦</span><span>Пиксели — наружу</span><span>✦</span><span>Мат — в комплекте</span><span>✦</span><span>Смысл — опционально</span><span>✦</span><span>Работает без интернета</span><span>✦</span>
+        <span>Буквы — в пизду</span><span>✦</span><span>Пиксели — наружу</span><span>✦</span><span>Мат — в комплекте</span><span>✦</span><span>Смысл — опционально</span><span>✦</span><span>Работает без интернета</span><span>✦</span><span>Кот в 3D — не гладить, укусит</span><span>✦</span><span>Пиксели — по предъявлению паспорта</span><span>✦</span><span>Петрович — на связи, но не сегодня</span><span>✦</span><span>Жми 5 раз — узнаешь, что такое СИСТЕМА ПАЛА</span><span>✦</span>
       </div>
     </div>
   </div>
@@ -117,10 +119,10 @@
   <div class="ticker ticker--rev" lang="ru" aria-hidden="true">
     <div class="ticker__track">
       <div class="ticker__group">
-        <span>Кровь — по пикселям</span><span>✸</span><span>Шум — аналоговый</span><span>✸</span><span>Коты — в собачьей позе</span><span>✸</span><span>Буквы — в 3D</span><span>✸</span><span>Глаза — вон, блять</span><span>✸</span>
+        <span>Кровь — по пикселям</span><span>✸</span><span>Шум — аналоговый</span><span>✸</span><span>Коты — в собачьей позе</span><span>✸</span><span>Буквы — в 3D</span><span>✸</span><span>Глаза — вон, блять</span><span>✸</span><span>Пять кликов — и ты в курсе</span><span>✸</span><span>Набери «мяу» — будет весело</span><span>✸</span><span>Кото-контракт подписан кровью</span><span>✸</span><span>Петрович не в доле</span><span>✸</span>
       </div>
       <div class="ticker__group">
-        <span>Кровь — по пикселям</span><span>✸</span><span>Шум — аналоговый</span><span>✸</span><span>Коты — в собачьей позе</span><span>✸</span><span>Буквы — в 3D</span><span>✸</span><span>Глаза — вон, блять</span><span>✸</span>
+        <span>Кровь — по пикселям</span><span>✸</span><span>Шум — аналоговый</span><span>✸</span><span>Коты — в собачьей позе</span><span>✸</span><span>Буквы — в 3D</span><span>✸</span><span>Глаза — вон, блять</span><span>✸</span><span>Пять кликов — и ты в курсе</span><span>✸</span><span>Набери «мяу» — будет весело</span><span>✸</span><span>Кото-контракт подписан кровью</span><span>✸</span><span>Петрович не в доле</span><span>✸</span>
       </div>
     </div>
   </div>
@@ -134,51 +136,54 @@
       <article class="card reveal" style="--c:#ff5b1a">
         <div class="pix" aria-hidden="true"></div>
         <h3 lang="ru">Разъёб на пиксели</h3>
-        <p>Каждая буква заголовка — тысячи честных пикселей. Тронул — разлетелись, подождал — собрались. Физика, гравитация, никакого мошенничества.</p>
+        <p>Каждая буква заголовка — тысячи честных пикселей, и ни одного левого. Тронул — разлетелись. Подождал — собрались, ворча и проклиная твою руку. Физика, гравитация, никакого мошенничества (мы проверяли).</p>
       </article>
       <article class="card reveal" style="--c:#c9ff36">
         <div class="pix" aria-hidden="true"></div>
         <h3 lang="ru">Мат в комплекте</h3>
-        <p>Без него тут было бы скучно, как на корпоративе без начальника. Мы добавили мата ровно столько, сколько нужно, и ещё чуть-чуть.</p>
+        <p>Без него тут было бы скучно, как на корпоративе без начальника (а с ним — ещё скучнее). Мы добавили мата ровно столько, сколько нужно, и ещё чуть-чуть. Если где-то не хватает — значит, тебе показалось, блять.</p>
       </article>
       <article class="card reveal" style="--c:#5668ff">
         <div class="pix" aria-hidden="true"></div>
         <h3 lang="ru">Ноль интернета</h3>
-        <p>Один HTML-файл, никаких серверов и шрифтов из облака. Работает даже в лифте, где связь — миф, а стены — бетон.</p>
+        <p>Один HTML-файл, никаких серверов, никаких шрифтов из облака, никакой телеметрии в твою личную жизнь. Работает даже в лифте, где связь — миф, стены — бетон, а сосед снизу — всё равно сволочь.</p>
       </article>
       <article class="card reveal" style="--c:#ff3d9a">
         <div class="pix" aria-hidden="true"></div>
         <h3 lang="ru">Кнопка-запретка</h3>
-        <p>Ниже есть кнопка, которую нельзя нажимать. Ты, конечно, нажмёшь. Все жмут. Она на это и рассчитана.</p>
+        <p>Ниже есть кнопка, которую нельзя нажимать. Ты, конечно, нажмёшь — ты же уже мысленно нажал, мы видели. Все жмут. Она на это и рассчитана, как ипотека на тридцать лет.</p>
       </article>
     </div>
+    <p class="section__lead">Примета: если лендинг пошёл дождём из пикселей — жди Петровича. А если 3D-кот мяукнул — завтра пятница, блять.</p>
   </section>
 
   <section class="section cats" id="cats" aria-labelledby="catsTitle">
     <div class="section__head reveal">
       <h2 id="catsTitle" lang="ru">Кошачий двор</h2>
-      <p class="section__lead">Восемь бит, орава котов, ноль правил. Они ходят, бегают, прыгают и время от времени запрыгивают друг на дружку в собачьей позе (да, мы это сделали). Ткни в любого — он разъедется на пиксели, а почти в половине случаев это будет кровавое месиво, блять.</p>
+      <p class="section__lead">Восемь бит, орава котов, ноль правил и ни одного спавн-поинта. Они ходят, бегают, прыгают и время от времени запрыгивают друг на дружку в собачьей позе (да, мы это сделали, и нам не стыдно). Ткни в любого — он разъедется на пиксели, а почти в половине случаев это будет кровавое месиво, блять. Коты предупреждены, но им похуй.</p>
     </div>
     <div class="cats__stage reveal" id="catsStage" role="img" aria-label="Пиксельные 8-битные коты ходят, бегают, прыгают и запрыгивают друг на друга; клик по коту разъебашивает его на пиксели, иногда кровавые">
       <div class="cats__stars" aria-hidden="true"></div>
       <div class="cats__ground" aria-hidden="true"></div>
     </div>
     <p class="cats__stats">Разъебано котов: <strong id="catsDestroyed">0</strong></p>
-    <p class="cats__hint">Звук включён — коты иногда мяукают сами, а от клика мяукают особенно жалобно. Некоторые ещё и прыгают на соседей в собачьей позе: не осуждай, у них весна. Выключить звук можно кнопкой «Звук» в шапке.</p>
+    <p class="cats__stats">Каждый кот по контракту обязан: мяукать, прыгать, изредка умирать в пикселях и не задавать вопросов. Нарушителей — на конвейер, ну, ты понял.</p>
+    <p class="cats__hint">Звук включён — коты иногда мяукают сами, а от клика мяукают так жалобно, что совесть заест даже у налоговика. Некоторые ещё и прыгают на соседей в собачьей позе: не осуждай, у них весна, а у тебя что? Выключить звук можно кнопкой «Звук» в шапке. Кнопку найдёшь — ты же не кот.</p>
+    <p class="cats__hint">Секрет для посвящённых: набери на клавиатуре «мяу» — и по экрану понесётся то, что ты не забудешь. Мы предупреждали, блять.</p>
   </section>
 
   <section class="section stage3d" id="stage3d" aria-labelledby="stage3dTitle">
     <div class="section__head reveal">
       <h2 id="stage3dTitle" lang="ru">3D-кот, блять</h2>
-      <p class="section__lead">Настоящий воксельный кот из кубиков, без всякого WebGL. Крути мышкой, стрелками на клавиатуре или жми «Крутануть» — если раскрутить как следует, он мяукает.</p>
+      <p class="section__lead">Настоящий воксельный кот из 3325 кубиков, без всякого WebGL и без регистрации. Крути мышкой, стрелками на клавиатуре или жми «Крутануть» — если раскрутить как следует, он мяукает и слегка обижается.</p>
     </div>
     <div class="stage3d__box reveal">
-      <canvas class="stage3d__canvas" id="cat3d" tabindex="0" role="img" aria-label="Воксельный 3D-кот: крути мышкой или стрелками влево и вправо">Ваш браузер не умеет canvas, поэтому 3D-кота не будет. Сочувствуем.</canvas>
+      <canvas class="stage3d__canvas" id="cat3d" tabindex="0" role="img" aria-label="Воксельный 3D-кот: крути мышкой или стрелками влево и вправо">Ваш браузер не умеет canvas, поэтому 3D-кота не будет. Сочувствуем. Позвоните в 1998-й — там таких уважали.</canvas>
       <div class="stage3d__side">
-        <p class="stage3d__hint">Тяни влево-вправо и вверх-вниз. Отпусти — докрутится по инерции. Клик без движения — мяу.</p>
+        <p class="stage3d__hint">Тяни влево-вправо и вверх-вниз. Отпусти — докрутится по инерции, как твоя карьера. Клик без движения — мяу. Слишком много движений — кот укачается.</p>
         <button class="btn btn--lime btn--sm" id="spin3d" type="button">Крутануть</button>
         <p class="stage3d__stat" id="cat3dSay" aria-live="polite">Кот на связи. Крути давай.</p>
-        <p class="stage3d__stat">Оборотов накручено: <strong id="spinCount">0</strong></p>
+        <p class="stage3d__stat">Оборотов накручено: <strong id="spinCount">0</strong> (норма для взрослого кота — не меньше десяти)</p>
       </div>
     </div>
   </section>
@@ -193,6 +198,7 @@
           <p class="red__text" id="redText">Тут нечего объяснять. Она красная, она большая, на ней написано «не нажимать». Ты уже тянешься к ней мышкой, мы знаем.</p>
         </div>
         <button class="redbtn" id="redBtn" type="button" lang="ru">НЕ НАЖИМАТЬ</button>
+        <p class="red__text">Ладно, так и быть: жми пять раз подряд, как псих. Только не говори, что мы не предупреждали.</p>
       </div>
       <div class="red__stripes" aria-hidden="true"></div>
     </div>
@@ -201,7 +207,7 @@
   <section class="section" id="price" aria-labelledby="priceTitle">
     <div class="section__head reveal">
       <h2 id="priceTitle" lang="ru">Прайс, блять</h2>
-      <p class="section__lead">Расценки честные, как разговор с гаишником. Денег мы не берём — некуда.</p>
+      <p class="section__lead">Расценки честные, как разговор с гаишником: смотреть можно, трогать — по договорённости. Денег мы не берём — некуда складывать, да и совесть не резиновая.</p>
     </div>
     <div class="price reveal">
       <div class="price__head" aria-hidden="true"><span>Что разъебать</span><span>Цена</span><span>Комментарий</span></div>
@@ -213,12 +219,12 @@
       <div class="price__row">
         <span class="price__name">Слово целиком</span>
         <span class="price__val" lang="ru">3 «спасибо»</span>
-        <span class="price__note">Кнопка «Разъебать всё» сделает это сама. Спасибо принимаем в письменном виде.</span>
+        <span class="price__note">Кнопка «Разъебать всё» сделает это сама, только не жми на неё с открытым ртом. Спасибо принимаем в письменном виде, заверенное у Петровича.</span>
       </div>
       <div class="price__row">
         <span class="price__name">Весь абзац</span>
         <span class="price__val" lang="ru">договорная</span>
-        <span class="price__note">Тут уже нужен Петрович. Он в этом шарит, но с ним лучше не спорить.</span>
+        <span class="price__note">Тут уже нужен Петрович. Он в этом шарит, но с ним лучше не спорить: однажды поспорили — до сих пор ищут.</span>
       </div>
       <div class="price__row">
         <span class="price__name">Годовой отчёт начальника</span>
@@ -226,17 +232,19 @@
         <span class="price__note">Есть вещи, которые деньгами не разъебать. Но попробовать стоит.</span>
       </div>
     </div>
-    <p class="price__foot">* Прайс шуточный. Никаких услуг мы не оказываем, кроме бесплатного разъёба букв в этом заголовке.</p>
+    <p class="price__foot">* Прайс шуточный. Никаких услуг мы не оказываем, кроме бесплатного разъёба букв в этом заголовке, котов по пятницам и отмазок в порядке очереди. Претензии принимает Петрович.
+    </p>
+    <p class="price__foot">Юридическая приписка: 1) Договор оферты — это когда ты сказал «ладно», а мы не расслышали. 2) Претензии принимаются в трёх экземплярах и лучше в письменном виде. 3) Петрович — не сторона сделки, он просто мимо проходил.</p>
   </section>
 
   <section class="section excuses" id="excuses" aria-labelledby="excuseTitle">
     <div class="section__head reveal">
       <h2 id="excuseTitle" lang="ru">Генератор отмазок</h2>
-      <p class="section__lead">Опоздал, не сделал, забыл, сломал — неважно. Нажми кнопку и получи готовую отмазку. Проверено: никто не поверит, зато смешно.</p>
+      <p class="section__lead">Опоздал, не сделал, забыл, сломал, съел, потерял, «так вышло» — неважно. Нажми кнопку и получи готовую отмазку. Проверено на живых людях: не поверит никто, зато смешно тебе и нам.</p>
     </div>
     <div class="excuses__stage reveal">
       <blockquote class="excuses__quote" aria-live="polite">
-        <p id="excuseText" lang="ru">«Тут появится отмазка. Жми кнопку, не стесняйся.»</p>
+        <p id="excuseText" lang="ru">«Тут появится отмазка. Жми кнопку, не стесняйся. Соврать — дело святое, а прикрыть жопу — вообще искусство.»</p>
       </blockquote>
       <div class="excuses__actions">
         <button class="btn btn--lime" id="excuseBtn" type="button">Дай отмазку</button>
@@ -248,19 +256,20 @@
   <section class="section order" id="order" aria-labelledby="orderTitle">
     <div class="order__box reveal">
       <h2 id="orderTitle" lang="ru">Оставь заявку</h2>
-      <p class="section__lead">Напиши, что будем разъебашивать. Заявка никуда не улетит — сервера тут нет, зато есть валидация.</p>
+      <p class="section__lead">Напиши, что будем разъебашивать, — не стесняйся, мы не осудим, мы сами такие. Заявка никуда не улетит: сервера тут нет. Зато есть валидация, и, блять, она работает лучше твоего начальника.</p>
       <form id="orderForm" novalidate>
         <label for="orderInput">Что разъебать?</label>
         <div class="order__row">
-          <input id="orderInput" name="thing" type="text" autocomplete="off" placeholder="Например: квартальный отчёт" aria-describedby="orderError orderNote">
+          <input id="orderInput" name="thing" type="text" autocomplete="off" placeholder="Например: квартальный отчёт, дедлайн, начальник, сосед сверху, вся эта хуйня" aria-describedby="orderError orderNote">
           <button class="btn btn--lime" type="submit">Отправить заявку</button>
         </div>
         <p class="order__error" id="orderError" role="alert" hidden></p>
-        <p class="order__note" id="orderNote">Заявка остаётся в этом окне и исчезнет после обновления страницы. Мы честно предупредили.</p>
+        <p class="order__note" id="orderNote">Заявка остаётся в этом окне и исчезнет после обновления страницы — как и всё хорошее в жизни. Мы честно предупредили, а то потом будете спрашивать.</p>
+        <p class="order__note">Нажимая «Отправить заявку», ты соглашаешься с обработкой твоих букв, котов и последнего нерва. Отозвать согласие можно кнопкой «Наверх».</p>
       </form>
       <div class="order__done" id="orderDone" hidden>
         <p id="orderDoneText"></p>
-        <button class="btn btn--ghost" id="orderAgain" type="button">Ещё одну</button>
+        <button class="btn btn--ghost" id="orderAgain" type="button">Ещё одну, блять</button>
       </div>
     </div>
   </section>
@@ -269,36 +278,60 @@
 <footer class="foot">
   <p class="foot__big" lang="ru">Всё, блять, конец страницы.</p>
   <p class="foot__small">Сделано на чистом HTML, CSS и лёгком нервном расстройстве. Ни одна буква не пострадала… почти.</p>
+  <p class="foot__small">* Ни один кот на самом деле не пострадал. Несколько — да, но они пиксельные, это не считается.</p>
+  <p class="foot__small">Собрал все секреты: «мяу» + пять кликов по красной + Shift-клик по табло — ты официально ебанутый. Уважаем.</p>
+  <p class="foot__small">Подсказка для своих: набери на клавиатуре «разъебашь» (или латиницей «razyebash») — и посмотри, что будет, блять.</p>
   <div class="foot__actions">
     <button class="btn btn--ghost" id="noBtn" type="button">Не нажимай, блять</button>
     <a class="btn btn--ghost" href="#top">Наверх</a>
   </div>
 </footer>
 
-<script src="js/core.js?v=3"></script>
-<script src="js/audio.js?v=3"></script>
-<script src="js/letters.js?v=3"></script>
-<script src="js/cats.js?v=3"></script>
-<script src="js/cat-model.js?v=3"></script>
-<script src="js/voxel3d.js?v=3"></script>
-<script src="js/noise.js?v=3"></script>
-<script src="js/ui.js?v=3"></script>
-<script src="js/feat/acidtide.js?v=3"></script>
-<script src="js/feat/stickers.js?v=3"></script>
-<script src="js/feat/vhs-osd.js?v=3"></script>
-<script src="js/feat/meow-eq.js?v=3"></script>
-<script src="js/feat/bass-pulse.js?v=3"></script>
-<script src="js/feat/decode-text.js?v=3"></script>
-<script src="js/feat/counter-board.js?v=3"></script>
-<script src="js/feat/street-cat.js?v=3"></script>
-<script src="js/feat/purr-cat3d.js?v=3"></script>
-<script src="js/feat/tape-seek.js?v=3"></script>
-<script src="js/feat/scroll-cat.js?v=3"></script>
-<script src="js/feat/traitor-btn.js?v=3"></script>
-<script src="js/feat/tail-cursor.js?v=3"></script>
-<script src="js/feat/cat-stampede.js?v=3"></script>
-<script src="js/feat/protocol-x.js?v=3"></script>
-<script src="js/feat/shake-it.js?v=3"></script>
+<script src="js/core.js?v=4"></script>
+<script src="js/audio.js?v=4"></script>
+<script src="js/letters.js?v=4"></script>
+<script src="js/cats.js?v=4"></script>
+<script src="js/cat-model.js?v=4"></script>
+<script src="js/voxel3d.js?v=4"></script>
+<script src="js/noise.js?v=4"></script>
+<script src="js/ui.js?v=4"></script>
+<script src="js/feat/acidtide.js?v=4"></script>
+<script src="js/feat/stickers.js?v=4"></script>
+<script src="js/feat/vhs-osd.js?v=4"></script>
+<script src="js/feat/meow-eq.js?v=4"></script>
+<script src="js/feat/bass-pulse.js?v=4"></script>
+<script src="js/feat/decode-text.js?v=4"></script>
+<script src="js/feat/counter-board.js?v=4"></script>
+<script src="js/feat/street-cat.js?v=4"></script>
+<script src="js/feat/purr-cat3d.js?v=4"></script>
+<script src="js/feat/tape-seek.js?v=4"></script>
+<script src="js/feat/scroll-cat.js?v=4"></script>
+<script src="js/feat/traitor-btn.js?v=4"></script>
+<script src="js/feat/tail-cursor.js?v=4"></script>
+<script src="js/feat/cat-stampede.js?v=4"></script>
+<script src="js/feat/protocol-x.js?v=4"></script>
+<script src="js/feat/shake-it.js?v=4"></script>
+<script src="js/feat/blood-trail.js?v=4"></script>
+<script src="js/feat/target-lock.js?v=4"></script>
+<script src="js/feat/mute-mode.js?v=4"></script>
+<script src="js/feat/drunk-headings.js?v=4"></script>
+<script src="js/feat/sweary-select.js?v=4"></script>
+<script src="js/feat/word-drop.js?v=4"></script>
+<script src="js/feat/claw-marks.js?v=4"></script>
+<script src="js/feat/cat-chase.js?v=4"></script>
+<script src="js/feat/cat-context.js?v=4"></script>
+<script src="js/feat/idle-catnap.js?v=4"></script>
+<script src="js/feat/ticker-riot.js?v=4"></script>
+<script src="js/feat/secret-word.js?v=4"></script>
+<script src="js/feat/tab-runaway.js?v=4"></script>
+<script src="js/feat/price-slot.js?v=4"></script>
+<script src="js/feat/excuse-overheat.js?v=4"></script>
+<script src="js/feat/typewriter-rain.js?v=4"></script>
+<script src="js/feat/rgb-split.js?v=4"></script>
+<script src="js/feat/click-frenzy.js?v=4"></script>
+<script src="js/feat/chaos-overdrive.js?v=4"></script>
+<script src="js/feat/order-fireworks.js?v=4"></script>
+<script src="js/feat/copy-rage.js?v=4"></script>
 </body>
 </html>
 

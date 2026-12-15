@@ -282,7 +282,7 @@
       cv3.classList.remove('is-grabbed');
       if (!drag3Moved) {
         RZ.audio.meow(0.95);
-        say3('Мяу! Ты меня потрогал, а я не в восторге.');
+        say3('Мяу! Ты меня потрогал, а я не в восторге. Руки мыл?');
       } else if (Math.abs(vel3Y) > 4) {
         RZ.audio.whoosh(Math.min(1.4, Math.abs(vel3Y) / 10));
       }
@@ -305,6 +305,8 @@
       }
     });
 
+    var SPIN_SAYS = ['Мяу! Раскрутил, блять.', 'Хватит, у меня лапки!', 'Крути-крути, а в отпуск я не пойду.', 'Ты мне мозжечок не выверни, а!', 'Ещё раз тронешь — расскажу Петровичу.'];
+    var spinIdx = 0;
     if (spinBtn) {
       spinBtn.addEventListener('click', function () {
         vel3Y = (Math.random() < 0.5 ? -1 : 1) * 14;
@@ -313,7 +315,7 @@
         RZ.audio.ensure();
         RZ.audio.meow(1.05);
         RZ.audio.whoosh(1.3);
-        say3('Мяу! Раскрутил, блять.');
+        say3(SPIN_SAYS[spinIdx++ % SPIN_SAYS.length]);
         touch3d();
       });
     }

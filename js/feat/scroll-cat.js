@@ -161,7 +161,7 @@
     var pct = Math.round(p * 100);
     if (pct !== lastPct) {
       lastPct = pct;
-      label.textContent = '\u041F\u0420\u041E\u0427\u0418\u0422\u0410\u041D\u041E ' + pct + '%';
+      label.textContent = '\u041F\u0420\u041E\u0427\u0418\u0422\u0410\u041D\u041E ' + pct + '%' + (pct >= 99 ? ' \u2014 \u0422\u042B \u0413\u0415\u0420\u041E\u0419, \u0411\u041B\u042F\u0422\u042C' : '');
     }
 
     if (p >= 0.995) {

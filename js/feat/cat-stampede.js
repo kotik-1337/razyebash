@@ -474,14 +474,14 @@
   hudEl.id = 'rzf-stamp-hud';
   hudEl.className = 'rzf-stamp-hud';
   hudEl.setAttribute('aria-hidden', 'true');
-  hudEl.textContent = 'SECRET UNLOCKED: КОТОПОТОП';
+  hudEl.textContent = 'SECRET UNLOCKED: КОТОПОТОП (ТЫ САМ ВЫЗВАЛ ЭТУ ХУЙНЮ)';
   host.appendChild(hudEl);
 
   bonusEl = document.createElement('div');
   bonusEl.id = 'rzf-stamp-bonus';
   bonusEl.className = 'rzf-stamp-bonus';
   bonusEl.setAttribute('aria-hidden', 'true');
-  bonusEl.textContent = 'КОТО-БОНУС!';
+  bonusEl.textContent = 'КОТО-БОНУС, БЛЯТЬ!';
   host.appendChild(bonusEl);
 
   window.addEventListener('resize', onResize, { passive: true });

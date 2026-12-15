@@ -6,8 +6,8 @@
   if (!RZ || typeof document === 'undefined') return;
   if (document.getElementById('rz-stickers')) return;
 
-  var PHRASES = ['РАЗЪЕБАНО', 'ХУЯК', 'ЭТО ФИЧА', '+1 В КАРМУ', 'ЗДЕСЬ БЫЛ КОТ', 'ПИЗДЕЦ'];
-  var OVERFLOW_TEXT = 'ПЕРЕПОЛНЕНИЕ';
+  var PHRASES = ['РАЗЪЕБАНО', 'ХУЯК', 'ЭТО ФИЧА', '+1 В КАРМУ', 'ЗДЕСЬ БЫЛ КОТ', 'ПИЗДЕЦ', 'ПЕТРОВИЧ ОДОБРИЛ', 'ОРУ', 'НЕ ТРОГАЙ, УКУСИТ', 'КОТ В ШОКЕ', 'СОРЯН, СЛУЧАЙНО'];
+  var OVERFLOW_TEXT = 'ПЕРЕПОЛНЕНИЕ, БЛЯТЬ!';
   var LIMIT = 13;
   var COLORS = (RZ.BRIGHT && RZ.BRIGHT.length) ? RZ.BRIGHT : ['#ff00d4', '#ffe600', '#00ffd5', '#ff3d2a', '#c9ff36'];
 

@@ -186,7 +186,7 @@
   boomBtn.addEventListener('click', function () {
     if (RZ.reduced) {
       letters.forEach(function (item) { shatter(item, {}); });
-      RZ.toast('Анимация отключена в системе, поэтому буквы просто мигнули. Без обид.');
+      RZ.toast('Анимация отключена в системе, поэтому буквы просто мигнули. Без обид: твоя система — твои правила, мы не влезаем.');
       return;
     }
     var ox = RZ.W / 2;
