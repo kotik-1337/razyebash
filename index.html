@@ -28,6 +28,9 @@
   --mono:"Sofia Sans",Consolas,"Courier New",monospace;
   --radius:18px;
 }
+/* Болгарские формы шрифта (OpenType locl) для основного текста: у body lang="bg", а заголовки и дисплейные надписи помечены lang="ru" и остаются в обычных формах */
+:lang(bg){font-feature-settings:"locl" 1}
+:lang(ru){font-feature-settings:normal}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;overflow-x:hidden}
 body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--body);font-size:17px;line-height:1.5;overflow-x:hidden;-webkit-text-size-adjust:100%}
@@ -205,13 +208,13 @@ body.is-shaking{animation:bodyShake .42s linear}
 }
 </style>
 </head>
-<body>
+<body lang="bg">
 <a class="skip" href="#main">Перейти к содержанию</a>
 <canvas id="fx" aria-hidden="true"></canvas>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <header class="top">
-  <a class="logo" href="#top" aria-label="РАЗЪЕБАШЬ — наверх">РАЗЪЕБАШЬ<span class="logo__dot">!</span></a>
+  <a class="logo" href="#top" lang="ru" aria-label="РАЗЪЕБАШЬ — наверх">РАЗЪЕБАШЬ<span class="logo__dot">!</span></a>
   <nav aria-label="Разделы страницы">
     <a href="#what">Чё это</a>
     <a href="#red">Кнопка</a>
@@ -229,20 +232,20 @@ body.is-shaking{animation:bodyShake .42s linear}
   <section class="hero" id="top" aria-labelledby="heroTitle">
     <div class="hero__copy">
       <p class="kicker">Пиксельный тир • без регистрации • без смысла</p>
-      <h1 class="hero__title" id="heroTitle">
+      <h1 class="hero__title" id="heroTitle" lang="ru">
         <span class="hl hl--paper" data-line>ТРОНЬ БУКВУ</span>
         <span class="hl hl--flame" data-line>РАЗЪЕБАШЬ!</span>
         <span class="hl hl--lime" data-line>НА ПИКСЕЛИ</span>
       </h1>
       <p class="hero__hint">Наводи мышь, тыкай пальцем или жми на кнопку. Буквы хрупкие, блять: разлетаются на честные квадратные пиксели и через секунду собираются обратно.</p>
       <div class="hero__actions">
-        <button class="btn btn--flame btn--big" id="boomAll" type="button">Разъебать всё</button>
+        <button class="btn btn--flame btn--big" id="boomAll" type="button" lang="ru">Разъебать всё</button>
         <a class="btn btn--ghost" href="#what">Мне страшно</a>
       </div>
       <p class="hero__stats">Разъебано букв: <strong id="destroyedCount">0</strong></p>
     </div>
     <aside class="hero__side" aria-label="Техника безопасности">
-      <div class="sticker" aria-hidden="true">
+      <div class="sticker" lang="ru" aria-hidden="true">
         <svg class="sticker__svg" viewBox="0 0 200 200" role="presentation">
           <defs><path id="circ" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"></path></defs>
           <circle cx="100" cy="100" r="95" fill="#c9ff36" stroke="#0d0b12" stroke-width="4"></circle>
@@ -253,7 +256,7 @@ body.is-shaking{animation:bodyShake .42s linear}
         </svg>
       </div>
       <div class="safety reveal">
-        <h2>Техника безопасности</h2>
+        <h2 lang="ru">Техника безопасности</h2>
         <ol>
           <li>Не гладить буквы против шерсти.</li>
           <li>Не кормить пиксели после полуночи.</li>
@@ -263,7 +266,7 @@ body.is-shaking{animation:bodyShake .42s linear}
     </aside>
   </section>
 
-  <div class="ticker" aria-hidden="true">
+  <div class="ticker" lang="ru" aria-hidden="true">
     <div class="ticker__track">
       <div class="ticker__group">
         <span>Буквы — в пизду</span><span>✦</span><span>Пиксели — наружу</span><span>✦</span><span>Мат — в комплекте</span><span>✦</span><span>Смысл — опционально</span><span>✦</span><span>Работает без интернета</span><span>✦</span>
@@ -276,28 +279,28 @@ body.is-shaking{animation:bodyShake .42s linear}
 
   <section class="section" id="what" aria-labelledby="whatTitle">
     <div class="section__head reveal">
-      <h2 id="whatTitle">Чё за хуйня?</h2>
+      <h2 id="whatTitle" lang="ru">Чё за хуйня?</h2>
       <p class="section__lead">Это лендинг. У него одна задача: чтобы буквы красиво разъебались, а ты ухмыльнулся. Всё, больше тут ничего не происходит. Честно, блять.</p>
     </div>
     <div class="cards">
       <article class="card reveal" style="--c:#ff5b1a">
         <div class="pix" aria-hidden="true"></div>
-        <h3>Разъёб на пиксели</h3>
+        <h3 lang="ru">Разъёб на пиксели</h3>
         <p>Каждая буква заголовка — тысячи честных пикселей. Тронул — разлетелись, подождал — собрались. Физика, гравитация, никакого мошенничества.</p>
       </article>
       <article class="card reveal" style="--c:#c9ff36">
         <div class="pix" aria-hidden="true"></div>
-        <h3>Мат в комплекте</h3>
+        <h3 lang="ru">Мат в комплекте</h3>
         <p>Без него тут было бы скучно, как на корпоративе без начальника. Мы добавили мата ровно столько, сколько нужно, и ещё чуть-чуть.</p>
       </article>
       <article class="card reveal" style="--c:#5668ff">
         <div class="pix" aria-hidden="true"></div>
-        <h3>Ноль интернета</h3>
+        <h3 lang="ru">Ноль интернета</h3>
         <p>Один HTML-файл, никаких серверов и шрифтов из облака. Работает даже в лифте, где связь — миф, а стены — бетон.</p>
       </article>
       <article class="card reveal" style="--c:#ff3d9a">
         <div class="pix" aria-hidden="true"></div>
-        <h3>Кнопка-запретка</h3>
+        <h3 lang="ru">Кнопка-запретка</h3>
         <p>Ниже есть кнопка, которую нельзя нажимать. Ты, конечно, нажмёшь. Все жмут. Она на это и рассчитана.</p>
       </article>
     </div>
@@ -307,12 +310,12 @@ body.is-shaking{animation:bodyShake .42s linear}
     <div class="red__box reveal">
       <div class="red__stripes" aria-hidden="true"></div>
       <div class="red__inner">
-        <h2 id="redTitle">Кнопка, которую нельзя нажимать</h2>
+        <h2 id="redTitle" lang="ru">Кнопка, которую нельзя нажимать</h2>
         <div aria-live="polite">
-          <p class="red__status" id="redStatus">НЕ ЖМИ, БЛЯТЬ!</p>
+          <p class="red__status" id="redStatus" lang="ru">НЕ ЖМИ, БЛЯТЬ!</p>
           <p class="red__text" id="redText">Тут нечего объяснять. Она красная, она большая, на ней написано «не нажимать». Ты уже тянешься к ней мышкой, мы знаем.</p>
         </div>
-        <button class="redbtn" id="redBtn" type="button">НЕ НАЖИМАТЬ</button>
+        <button class="redbtn" id="redBtn" type="button" lang="ru">НЕ НАЖИМАТЬ</button>
       </div>
       <div class="red__stripes" aria-hidden="true"></div>
     </div>
@@ -320,29 +323,29 @@ body.is-shaking{animation:bodyShake .42s linear}
 
   <section class="section" id="price" aria-labelledby="priceTitle">
     <div class="section__head reveal">
-      <h2 id="priceTitle">Прайс, блять</h2>
+      <h2 id="priceTitle" lang="ru">Прайс, блять</h2>
       <p class="section__lead">Расценки честные, как разговор с гаишником. Денег мы не берём — некуда.</p>
     </div>
     <div class="price reveal">
       <div class="price__head" aria-hidden="true"><span>Что разъебать</span><span>Цена</span><span>Комментарий</span></div>
       <div class="price__row">
         <span class="price__name">Одна буква</span>
-        <span class="price__val">0 ₽</span>
+        <span class="price__val" lang="ru">0 ₽</span>
         <span class="price__note">Бесплатно, хули. Тыкай в заголовок, там всё по-честному.</span>
       </div>
       <div class="price__row">
         <span class="price__name">Слово целиком</span>
-        <span class="price__val">3 «спасибо»</span>
+        <span class="price__val" lang="ru">3 «спасибо»</span>
         <span class="price__note">Кнопка «Разъебать всё» сделает это сама. Спасибо принимаем в письменном виде.</span>
       </div>
       <div class="price__row">
         <span class="price__name">Весь абзац</span>
-        <span class="price__val">договорная</span>
+        <span class="price__val" lang="ru">договорная</span>
         <span class="price__note">Тут уже нужен Петрович. Он в этом шарит, но с ним лучше не спорить.</span>
       </div>
       <div class="price__row">
         <span class="price__name">Годовой отчёт начальника</span>
-        <span class="price__val">бесценно</span>
+        <span class="price__val" lang="ru">бесценно</span>
         <span class="price__note">Есть вещи, которые деньгами не разъебать. Но попробовать стоит.</span>
       </div>
     </div>
@@ -351,12 +354,12 @@ body.is-shaking{animation:bodyShake .42s linear}
 
   <section class="section excuses" id="excuses" aria-labelledby="excuseTitle">
     <div class="section__head reveal">
-      <h2 id="excuseTitle">Генератор отмазок</h2>
+      <h2 id="excuseTitle" lang="ru">Генератор отмазок</h2>
       <p class="section__lead">Опоздал, не сделал, забыл, сломал — неважно. Нажми кнопку и получи готовую отмазку. Проверено: никто не поверит, зато смешно.</p>
     </div>
     <div class="excuses__stage reveal">
       <blockquote class="excuses__quote" aria-live="polite">
-        <p id="excuseText">«Тут появится отмазка. Жми кнопку, не стесняйся.»</p>
+        <p id="excuseText" lang="ru">«Тут появится отмазка. Жми кнопку, не стесняйся.»</p>
       </blockquote>
       <div class="excuses__actions">
         <button class="btn btn--lime" id="excuseBtn" type="button">Дай отмазку</button>
@@ -367,7 +370,7 @@ body.is-shaking{animation:bodyShake .42s linear}
 
   <section class="section order" id="order" aria-labelledby="orderTitle">
     <div class="order__box reveal">
-      <h2 id="orderTitle">Оставь заявку</h2>
+      <h2 id="orderTitle" lang="ru">Оставь заявку</h2>
       <p class="section__lead">Напиши, что будем разъебашивать. Заявка никуда не улетит — сервера тут нет, зато есть валидация.</p>
       <form id="orderForm" novalidate>
         <label for="orderInput">Что разъебать?</label>
@@ -387,7 +390,7 @@ body.is-shaking{animation:bodyShake .42s linear}
 </main>
 
 <footer class="foot">
-  <p class="foot__big">Всё, блять, конец страницы.</p>
+  <p class="foot__big" lang="ru">Всё, блять, конец страницы.</p>
   <p class="foot__small">Сделано на чистом HTML, CSS и лёгком нервном расстройстве. Ни одна буква не пострадала… почти.</p>
   <div class="foot__actions">
     <button class="btn btn--ghost" id="noBtn" type="button">Не нажимай, блять</button>
