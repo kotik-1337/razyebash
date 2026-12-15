@@ -87,26 +87,83 @@
     rafId = window.requestAnimationFrame(tick);
   }
 
-  /* ---------- тост ---------- */
+  /* ---------- тост: всплывашка, которую можно смахнуть ---------- */
   var toastEl = document.getElementById('toast');
   var toastTimer = 0;
+  function hideToast() {
+    window.clearTimeout(toastTimer);
+    toastTimer = 0;
+    if (!toastEl) return;
+    toastEl.classList.remove('is-on');
+    toastEl.classList.remove('is-dragging');
+    toastEl.style.transform = '';
+  }
   function toast(msg) {
     if (!toastEl) return;
     toastEl.textContent = msg;
+    toastEl.style.transform = '';
+    toastEl.classList.remove('is-dragging');
     toastEl.classList.add('is-on');
     window.clearTimeout(toastTimer);
-    toastTimer = window.setTimeout(function () { toastEl.classList.remove('is-on'); }, 2800);
+    toastTimer = window.setTimeout(function () { toastEl.classList.remove('is-on'); }, 4200);
   }
-
+  if (toastEl) {
+    var toastDrag = null;
+    toastEl.addEventListener('pointerdown', function (e) {
+      if (!toastEl.classList.contains('is-on')) return;
+      toastDrag = { id: e.pointerId, x: e.clientX, y: e.clientY, dx: 0, dy: 0 };
+      try { toastEl.setPointerCapture(e.pointerId); } catch (err) { /* ок */ }
+      toastEl.classList.add('is-dragging');
+      window.clearTimeout(toastTimer);
+      e.preventDefault();
+    });
+    toastEl.addEventListener('pointermove', function (e) {
+      if (!toastDrag || e.pointerId !== toastDrag.id) return;
+      toastDrag.dx = e.clientX - toastDrag.x;
+      toastDrag.dy = e.clientY - toastDrag.y;
+      toastEl.style.transform = 'translate(calc(-50% + ' + toastDrag.dx.toFixed(1) + 'px), ' + toastDrag.dy.toFixed(1) + 'px)';
+    });
+    var endToastDrag = function (e) {
+      if (!toastDrag) return;
+      if (e && e.pointerId !== undefined && e.pointerId !== toastDrag.id) return;
+      var dx = toastDrag.dx, dy = toastDrag.dy;
+      toastDrag = null;
+      toastEl.classList.remove('is-dragging');
+      if (Math.abs(dx) > 48 || Math.abs(dy) > 36 || (Math.abs(dx) < 8 && Math.abs(dy) < 8)) {
+        hideToast();
+      } else {
+        toastEl.style.transform = '';
+        toastEl.classList.add('is-on');
+        toastTimer = window.setTimeout(function () { toastEl.classList.remove('is-on'); }, 2200);
+      }
+    };
+    toastEl.addEventListener('pointerup', endToastDrag);
+    toastEl.addEventListener('pointercancel', function () {
+      if (!toastDrag) return;
+      toastDrag = null;
+      toastEl.classList.remove('is-dragging');
+      toastEl.style.transform = '';
+      toastEl.classList.add('is-on');
+      toastTimer = window.setTimeout(function () { toastEl.classList.remove('is-on'); }, 2200);
+    });
+    toastEl.addEventListener('click', function () { hideToast(); });
+  }
+  document.addEventListener('keydown', function (e) {
+    if ((e.key === 'Escape' || e.key === 'Esc') && toastEl && toastEl.classList.contains('is-on')) hideToast();
+  });
   /* ---------- общие эффекты ---------- */
   function shakeScreen() {
     if (RZ.reduced) return;
-    document.body.classList.remove('is-shaking');
-    void document.body.offsetWidth;
-    document.body.classList.add('is-shaking');
-    window.setTimeout(function () { document.body.classList.remove('is-shaking'); }, 440);
+    var els = [document.getElementById('main'), document.querySelector('.top'), document.querySelector('.foot')].filter(Boolean);
+    if (!els.length) return;
+    els.forEach(function (el) { el.classList.remove('is-shaking'); });
+    void els[0].offsetWidth;
+    els.forEach(function (el) { el.classList.add('is-shaking'); });
+    window.clearTimeout(shakeScreen._t);
+    shakeScreen._t = window.setTimeout(function () {
+      els.forEach(function (el) { el.classList.remove('is-shaking'); });
+    }, 440);
   }
-
   var bloodFxEl = document.getElementById('bloodfx');
   function bloodFlash(x, y) {
     if (RZ.reduced || !bloodFxEl) return;
@@ -143,6 +200,7 @@
     count: function () { return parts.length; }
   };
   RZ.toast = toast;
+  RZ.hideToast = hideToast;
   RZ.shakeScreen = shakeScreen;
   RZ.bloodFlash = bloodFlash;
   RZ.confettiBurst = confettiBurst;
