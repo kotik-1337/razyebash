@@ -1,4 +1,4 @@
-/* RZ.audio: процедурный звук на Web Audio API, без аудиофайлов и библиотек.
+﻿/* RZ.audio: процедурный звук на Web Audio API, без аудиофайлов и библиотек.
    Мастер-цепочка: GainNode (0.9) → DynamicsCompressor (лимитер) → destination.
    Рецепты: формантный синтез «мяу», saw-LFO мурчание, шумовые взрывы с обломками,
    шлёпок с каплями, ретро-блипы формы, печать с АМ 42 Гц, «динь» колокольчика,
@@ -10,12 +10,10 @@
   var AC = window.AudioContext || window.webkitAudioContext;
   var ctx = null;
   var master = null;
-  var ambGain = null;
   var whiteBuf = null;
   var SR = 44100;
   var enabled = true;
   var unavailable = false;
-  var ambientStarted = false;
   var lastAt = {};
   var curves = {};
 
@@ -120,33 +118,6 @@
   }
   function expTo(p, v, t) {
     try { p.exponentialRampToValueAtTime(Math.max(0.0001, v), t); } catch (e) { p.setValueAtTime(v, t); }
-  }
-
-  /* ---------- фоновый гул VHS/аналогового ТВ (не запускается автоматически) ---------- */
-  function startAmbient() {
-    if (ambientStarted || !ctx) return;
-    ambientStarted = true;
-    try {
-      var vol = 0.06;
-      var t = T();
-      ambGain = G(vol, master);
-      var hiss = G(0.7, ambGain);
-      [50, 100, 150].forEach(function (f, i) {
-        var o = O('sine', f * (1 + (Math.random() - 0.5) * 0.004), t);
-        var g = G([1, 0.6, 0.3][i], ambGain);
-        o.connect(g);
-      });
-      var n = noiseSrc();
-      n.loop = true;
-      n.start(t);
-      var hp = F('highpass', 300, 1);
-      var lp = F('lowpass', 5200, 0.7);
-      n.connect(hp); hp.connect(lp); lp.connect(hiss);
-      var fl = O('sine', 0.35, t);
-      var fg = G(vol * 0.25);
-      fl.connect(fg);
-      fg.connect(hiss.gain);
-    } catch (e) { /* фон — необязателен */ }
   }
 
   /* ---------- UI-клик / поп / печать / динь ---------- */
@@ -512,3 +483,4 @@
     sparkle: sparkle
   };
 })();
+

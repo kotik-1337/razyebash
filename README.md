@@ -1,4 +1,4 @@
-# РАЗЪЕБАШЬ!
+﻿# РАЗЪЕБАШЬ!
 
 Лендинг, у которого буквы не выдержали: наведи мышь или ткни в букву заголовка — она разлетается на честные пиксели и собирается обратно.
 
@@ -19,8 +19,8 @@ js/cat-model.js   — воксельная модель кота-статуэт�
 js/voxel3d.js     — воксельный 3D-кот на 2D-canvas (без WebGL): парсит RZ.catModel, автоцентровка и масштаб, фолбэк на старую кубическую модель
 js/noise.js       — аналоговый ТВ-шум 100×100 → апскейл с адаптивной скоростью + пиксельный дождь вкл/выкл
 js/ui.js          — кнопки «Звук»/«Дождь», красная кнопка, отмазки, заявка, reveal
-js/feat/*.js      — 18 крышесносных фич (по одному модулю на фичу, подключаются в index.html после js/ui.js):
-                    glass.js — Стекло в дребезги; acidtide.js — Кислотный прилив; stickers.js — Липкие наклейки;
+js/feat/*.js      — 16 крышесносных фич (по одному модулю на фичу, подключаются в index.html после js/ui.js):
+                     acidtide.js — Кислотный прилив; stickers.js — Липкие наклейки;
                     vhs-osd.js — VHS-OSD; meow-eq.js — Мяу-эквалайзер; bass-pulse.js — Бас-пульс;
                     decode-text.js — Пиксельный декодер; counter-board.js — Табло разъёба; street-cat.js — Кот-хулиган;
                     purr-cat3d.js — Погладь 3D-кота; tape-seek.js — Канал-перемотка; scroll-cat.js — Котоскролл (вертикальный скроллбар-радуга справа, кот на конце радуги);
@@ -47,3 +47,5 @@ multitool-node --skill websites site.cjs bundle razyebash/index.html razebash-la
 multitool-node --skill websites site.cjs check razebash-landing.html
 multitool-node --skill websites verify.cjs razyebash/index.html --actions actions.json
 ```
+
+
