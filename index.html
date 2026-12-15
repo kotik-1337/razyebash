@@ -234,12 +234,64 @@ body.is-shaking{animation:bodyShake .42s linear}
   .excuse-pop{animation:none}
   .toast{transition:none}
 }
+/* ---------- кошачий двор, VHS и кровь ---------- */
+#noisefx{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:44;pointer-events:none;opacity:.12;mix-blend-mode:screen;image-rendering:pixelated;image-rendering:crisp-edges}
+.crt{position:fixed;inset:0;z-index:43;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 3px),radial-gradient(ellipse at center,transparent 58%,rgba(0,0,0,.5) 100%)}
+.vhs{position:fixed;inset:0;z-index:45;pointer-events:none;overflow:hidden}
+.vhs i{position:absolute;left:-10%;width:120%;height:8px;background:linear-gradient(90deg,transparent,rgba(255,0,212,.6),rgba(0,255,213,.6),transparent);opacity:0;animation:vhsBar 7s linear infinite}
+.vhs i:nth-child(1){top:12%;animation-duration:6.2s;animation-delay:.4s}
+.vhs i:nth-child(2){top:46%;height:4px;animation-duration:4.6s;animation-delay:2.1s;background:linear-gradient(90deg,transparent,rgba(255,230,0,.6),rgba(255,0,90,.6),transparent)}
+.vhs i:nth-child(3){top:78%;height:12px;animation-duration:8.5s;animation-delay:4s;background:linear-gradient(90deg,transparent,rgba(0,255,120,.5),rgba(0,180,255,.6),transparent)}
+@keyframes vhsBar{0%,100%{opacity:0;transform:translateY(0) skewX(-12deg)}4%{opacity:.85}8%{opacity:0;transform:translateY(40px) skewX(-12deg)}40%,60%{opacity:0;transform:translateY(-30px)}62%{opacity:.6}65%{opacity:0;transform:translateY(10px)}}
+#bloodfx{position:fixed;inset:0;z-index:42;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 50%,rgba(255,0,45,0) 30%,rgba(255,0,45,.6) 100%)}
+#bloodfx.is-on{animation:bloodPulse .5s ease-out}
+@keyframes bloodPulse{0%{opacity:.95}100%{opacity:0}}
+
+/* ---------- вырвиглазная вакханалия ---------- */
+@keyframes hueRave{0%{filter:hue-rotate(0deg) saturate(1.35)}50%{filter:hue-rotate(180deg) saturate(1.9)}100%{filter:hue-rotate(360deg) saturate(1.35)}}
+@keyframes tickerGrad{0%{background-position:0% 50%}100%{background-position:300% 50%}}
+.ticker{background:linear-gradient(90deg,#ff00d4,#ffe600,#00ffd5,#ff5b1a,#c9ff36,#ff00d4);background-size:300% 100%;animation:tickerGrad 4.5s linear infinite}
+.ticker--rev{transform:rotate(1.2deg) scale(1.02);margin:-4px 0 0;background:linear-gradient(90deg,#00ffd5,#8a2be2,#ff00d4,#ffe600,#ff3d2a,#00ffd5);background-size:300% 100%;animation:tickerGrad 3.6s linear infinite reverse}
+.ticker--rev .ticker__track{animation-direction:reverse;animation-duration:22s}
+.sticker{animation:spin 24s linear infinite,hueRave 5s linear infinite}
+.red__box{animation:hueRave 7s linear infinite}
+.price__val{animation:hueRave 3.5s linear infinite}
+.card:hover{filter:saturate(1.8) hue-rotate(25deg)}
+.cats__stage{background:radial-gradient(circle at 84% 24%,rgba(255,0,212,.22) 0 34px,transparent 35px),radial-gradient(circle at 12% 30%,rgba(0,255,213,.16) 0 22px,transparent 23px),var(--ink-2);box-shadow:8px 8px 0 rgba(255,0,170,.5),-6px -6px 0 rgba(0,255,213,.35)}
+.cats__ground{border-top-color:#ff00d4;background:repeating-linear-gradient(90deg,rgba(0,255,213,.3) 0 14px,transparent 14px 28px),#160b1e}
+.section h2{text-shadow:3px 0 0 rgba(255,0,170,.6),-3px 0 0 rgba(0,220,255,.55),5px 5px 0 rgba(0,0,0,.6);animation:h2Glitch 5s steps(1) infinite}
+@keyframes h2Glitch{0%,90%,100%{text-shadow:3px 0 0 rgba(255,0,170,.6),-3px 0 0 rgba(0,220,255,.55),5px 5px 0 rgba(0,0,0,.6)}92%{text-shadow:-9px 2px 0 rgba(255,0,170,.95),8px -2px 0 rgba(0,220,255,.9),5px 5px 0 rgba(0,0,0,.6)}95%{text-shadow:7px -1px 0 rgba(255,0,170,.85),-8px 1px 0 rgba(0,220,255,.85),5px 5px 0 rgba(0,0,0,.6)}97%{text-shadow:3px 0 0 rgba(255,0,170,.6),-3px 0 0 rgba(0,220,255,.55),5px 5px 0 rgba(0,0,0,.6)}}
+
+/* ---------- 3D-буквы ---------- */
+.hero__title{transform-style:preserve-3d}
+.js .hero__title{transition:transform .22s cubic-bezier(.2,.9,.2,1);will-change:transform}
+.hl{position:relative}
+.hl--paper{--c:#f5efe2;--cd:#6f6a5f;color:var(--c)}
+.hl--flame{--c:#ff5b1a;--cd:#7a2504;color:var(--c)}
+.hl--lime{--c:#c9ff36;--cd:#55700a;color:var(--c)}
+.hl{text-shadow:1px 1px 0 var(--cd),2px 2px 0 var(--cd),3px 3px 0 var(--cd),4px 4px 0 var(--cd),5px 5px 0 var(--cd),6px 6px 0 var(--cd),7px 7px 0 var(--cd),8px 8px 0 #05040a,9px 9px 0 #05040a,10px 10px 0 #05040a,14px 16px 22px rgba(0,0,0,.55)}
+.letter{transform-style:preserve-3d}
+.hero__title .letter:hover{text-shadow:0 0 22px rgba(255,255,255,.4)}
+.js .section__head.reveal h2{transform:perspective(800px) rotateX(48deg) translateY(12px);transform-origin:50% 100%;transition:transform .7s cubic-bezier(.2,.9,.2,1)}
+.js .section__head.reveal.in h2{transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  #noisefx,.crt,.vhs,#bloodfx{display:none}
+  .ticker,.ticker--rev,.section h2,.red__box,.price__val,.sticker,.card:hover{animation:none;filter:none}
+  .js .section__head.reveal h2{transform:none;transition:none}
+  .js .hero__title{transition:none}
+}
 </style>
 </head>
 <body lang="bg">
 <a class="skip" href="#main">Перейти к содержанию</a>
 <canvas id="fx" aria-hidden="true"></canvas>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<canvas id="noisefx" aria-hidden="true"></canvas>
+<div class="crt" aria-hidden="true"></div>
+<div class="vhs" aria-hidden="true"><i></i><i></i><i></i></div>
+<div id="bloodfx" aria-hidden="true"></div>
+
 
 <header class="top">
   <a class="logo" href="#top" lang="ru" aria-label="РАЗЪЕБАШЬ — наверх">РАЗЪЕБАШЬ<span class="logo__dot">!</span></a>
@@ -305,6 +357,17 @@ body.is-shaking{animation:bodyShake .42s linear}
         <span>Буквы — в пизду</span><span>✦</span><span>Пиксели — наружу</span><span>✦</span><span>Мат — в комплекте</span><span>✦</span><span>Смысл — опционально</span><span>✦</span><span>Работает без интернета</span><span>✦</span>
       </div>
     </div>
+  <div class="ticker ticker--rev" lang="ru" aria-hidden="true">
+    <div class="ticker__track">
+      <div class="ticker__group">
+        <span>Кровь — по пикселям</span><span>✸</span><span>Шум — аналоговый</span><span>✸</span><span>Коты — в собачьей позе</span><span>✸</span><span>Буквы — в 3D</span><span>✸</span><span>Глаза — вон, блять</span><span>✸</span>
+      </div>
+      <div class="ticker__group">
+        <span>Кровь — по пикселям</span><span>✸</span><span>Шум — аналоговый</span><span>✸</span><span>Коты — в собачьей позе</span><span>✸</span><span>Буквы — в 3D</span><span>✸</span><span>Глаза — вон, блять</span><span>✸</span>
+      </div>
+    </div>
+  </div>
+
   </div>
 
   <section class="section" id="what" aria-labelledby="whatTitle">
@@ -339,14 +402,14 @@ body.is-shaking{animation:bodyShake .42s linear}
   <section class="section cats" id="cats" aria-labelledby="catsTitle">
     <div class="section__head reveal">
       <h2 id="catsTitle" lang="ru">Кошачий двор</h2>
-      <p class="section__lead">Восемь бит, пять котов, ноль правил. Они сами ходят, бегают и прыгают по двору. Ткни в любого — он разъедется на пиксели, мяукнет и через секунду вернётся как ни в чём не бывало.</p>
+      <p class="section__lead">Восемь бит, орава котов, ноль правил. Они ходят, бегают, прыгают и время от времени запрыгивают друг на дружку в собачьей позе (да, мы это сделали). Ткни в любого — он разъедется на пиксели, а почти в половине случаев это будет кровавое месиво, блять.</p>
     </div>
-    <div class="cats__stage reveal" id="catsStage" role="img" aria-label="Пиксельные 8-битные коты ходят, бегают и прыгают; клик по коту разъебашивает его на пиксели">
+    <div class="cats__stage reveal" id="catsStage" role="img" aria-label="Пиксельные 8-битные коты ходят, бегают, прыгают и запрыгивают друг на друга; клик по коту разъебашивает его на пиксели, иногда кровавые">
       <div class="cats__stars" aria-hidden="true"></div>
       <div class="cats__ground" aria-hidden="true"></div>
     </div>
     <p class="cats__stats">Разъебано котов: <strong id="catsDestroyed">0</strong></p>
-    <p class="cats__hint">Звук включён — коты иногда мяукают сами, а от клика мяукают особенно жалобно. Выключить можно кнопкой «Звук» в шапке.</p>
+    <p class="cats__hint">Звук включён — коты иногда мяукают сами, а от клика мяукают особенно жалобно. Некоторые ещё и прыгают на соседей в собачьей позе: не осуждай, у них весна. Выключить звук можно кнопкой «Звук» в шапке.</p>
   </section>
 
   <section class="section stage3d" id="stage3d" aria-labelledby="stage3dTitle">
@@ -839,6 +902,8 @@ body.is-shaking{animation:bodyShake .42s linear}
     });
     shakeScreen();
     noiseBurst(0.35, 0.35);
+    confettiBurst(150);
+    bloodFlash(W * 0.35, H * 0.3);
     if (!any) toast('Буквы ещё собираются. Дай им секунду, блять.');
   });
 
@@ -1051,6 +1116,20 @@ body.is-shaking{animation:bodyShake .42s linear}
       '.oBo.oBo.oBo....',
       '.oo..oo..oo.....'
     ],
+    mounted: [
+      '.....o....o.....',
+      '....oBo..oBo....',
+      '....oBBBBBBo....',
+      '....oBbBBbBo....',
+      '....oBBppBBo....',
+      '..oooBBBBBBo....',
+      '.oBBBBBBBBbo....',
+      'oBoBBwwBBBbo....',
+      'oBoBBwwBBBo.....',
+      '.oBBBBBBBo......',
+      '.oBo.oBo.oBo....',
+      '.oo..oo..oo.....'
+    ],
     walk1: [
       '.....o....o.....',
       '....oBo..oBo....',
@@ -1127,8 +1206,13 @@ body.is-shaking{animation:bodyShake .42s linear}
     { o: '#0b0910', B: '#b9b3a6', b: '#8b857a', w: '#f5efe2', e: '#17131f', p: '#ff4f93' },
     { o: '#0b0910', B: '#f5efe2', b: '#c9c2b4', w: '#ffffff', e: '#17131f', p: '#ff4f93' },
     { o: '#0b0910', B: '#8f9bff', b: '#5668ff', w: '#e8ebff', e: '#17131f', p: '#ff4f93' },
-    { o: '#0b0910', B: '#c9ff36', b: '#8fd41c', w: '#f5efe2', e: '#17131f', p: '#ff4f93' }
+    { o: '#0b0910', B: '#c9ff36', b: '#8fd41c', w: '#f5efe2', e: '#17131f', p: '#ff4f93' },
+    { o: '#0b0910', B: '#2de2ff', b: '#0a8fb8', w: '#eaffff', e: '#17131f', p: '#ff4f93' },
+    { o: '#0b0910', B: '#ff3dd0', b: '#b01a8a', w: '#ffe6fa', e: '#17131f', p: '#ffe600' },
+    { o: '#0b0910', B: '#ffe600', b: '#c9a800', w: '#fff8c2', e: '#17131f', p: '#ff3d2a' },
+    { o: '#0b0910', B: '#ff3d2a', b: '#a81f10', w: '#ffd9d2', e: '#17131f', p: '#ffe600' }
   ];
+  var BLOOD_COLORS = ['#ff0033', '#ff1f4b', '#d90429', '#ff2a55', '#a3001a', '#ff4d6d'];
   var CAT_GROUND = 42;
   var catsStage = document.getElementById('catsStage');
   var catsDestroyedEl = document.getElementById('catsDestroyed');
@@ -1142,6 +1226,9 @@ body.is-shaking{animation:bodyShake .42s linear}
     var catStageW = 0;
     var catStageH = 0;
     var catsDestroyed = 0;
+    var mountPair = null;
+    var SAY_TOP = ['мяу-у-у!', 'мур-р-р, блять!', 'ой, как хорошо!', 'мяу!'];
+    var SAY_BOT = ['ой, блять…', 'мяу?!', 'ты чё творишь?', 'мур… ну ладно', 'ну ты и нахал'];
     try {
       var savedCats = window.sessionStorage.getItem('razebash_cats');
       if (savedCats && /^\d+$/.test(savedCats) && Number(savedCats) < 100000) catsDestroyed = Number(savedCats);
@@ -1168,6 +1255,10 @@ body.is-shaking{animation:bodyShake .42s linear}
         }
       }
       cat.drawnFrame = cat.frame;
+    }
+
+    function paintIfNeeded(cat) {
+      if (cat.drawnFrame !== cat.frame) paintCat(cat);
     }
 
     function placeCat(cat) {
@@ -1197,7 +1288,7 @@ body.is-shaking{animation:bodyShake .42s linear}
       catsStage.appendChild(el);
       var cv = el.querySelector('canvas');
       var sayEl = el.querySelector('.cat__say');
-      var scale = catsSmall ? 3.2 + Math.random() * 0.8 : 4.2 + Math.random() * 1.1;
+      var scale = catsSmall ? 3 + Math.random() * 0.9 : 4 + Math.random() * 1.2;
       var cat = {
         el: el, cv: cv, g: cv.getContext('2d'), say: sayEl,
         pal: CAT_PALETTES[i % CAT_PALETTES.length],
@@ -1210,7 +1301,9 @@ body.is-shaking{animation:bodyShake .42s linear}
         h: 0, vy: 0, jumpSpeed: 50,
         dead: false, sayT: 0, respawnT: 0, flipped: null,
         meowT: 3 + Math.random() * 5,
-        pitch: 0.82 + Math.random() * 0.5
+        pitch: 0.82 + Math.random() * 0.5,
+        cooldown: 1 + Math.random() * 4,
+        pair: null
       };
       el.style.width = cat.w + 'px';
       el.style.height = cat.hgt + 'px';
@@ -1222,7 +1315,8 @@ body.is-shaking{animation:bodyShake .42s linear}
     }
 
     function setupCats() {
-      var want = catsSmall ? 3 : 5;
+      var want = catsSmall ? 6 : 11;
+      mountPair = null;
       cats.forEach(function (c) {
         window.clearTimeout(c.sayT);
         window.clearTimeout(c.respawnT);
@@ -1232,13 +1326,13 @@ body.is-shaking{animation:bodyShake .42s linear}
       measureCats();
       for (var i = 0; i < want; i++) {
         var cat = addCat(i);
-        cat.x = (i + 0.5) / want * Math.max(40, catStageW - cat.w) + (Math.random() - 0.5) * 20;
+        cat.x = (i + 0.5) / want * Math.max(40, catStageW - cat.w) + (Math.random() - 0.5) * 18;
         cat.x = Math.max(4, Math.min(catStageW - cat.w - 4, cat.x));
         if (reduced) {
           cat.state = 'idle';
           cat.frame = 'stand';
         } else {
-          cat.state = i % 3 === 1 ? 'run' : (i % 3 === 2 ? 'idle' : 'walk');
+          cat.state = i % 4 === 1 ? 'run' : (i % 4 === 2 ? 'idle' : 'walk');
           cat.frame = cat.state === 'run' ? 'run1' : (cat.state === 'walk' ? 'walk1' : 'stand');
           cat.timer = 0.8 + Math.random() * 1.6;
         }
@@ -1272,15 +1366,149 @@ body.is-shaking{animation:bodyShake .42s linear}
       cat.timer = 1.2;
     }
 
+    function tryMount(cat) {
+      if (mountPair || cat.pair || cat.dead || cat.h > 0) return false;
+      if (cat.state === 'jump' || cat.state === 'leap' || cat.state === 'mount' || cat.state === 'mounted') return false;
+      var best = null;
+      var bestD = 1e9;
+      for (var i = 0; i < cats.length; i++) {
+        var o = cats[i];
+        if (o === cat || o.dead || o.pair || o.h > 0) continue;
+        if (o.state === 'jump' || o.state === 'leap' || o.state === 'mount' || o.state === 'mounted') continue;
+        var ad = Math.abs(o.x - cat.x);
+        if (ad < cat.w * 0.7 || ad > 300) continue;
+        if (ad < bestD) { bestD = ad; best = o; }
+      }
+      if (!best) return false;
+      cat.dir = best.dir;
+      var pair = {
+        top: cat, bottom: best, phase: 'leap', t: 0, dur: 0.5,
+        x0: cat.x, h0: cat.h || 0, dur2: 1.6 + Math.random() * 1.3, heartT: 0
+      };
+      cat.pair = pair;
+      best.pair = pair;
+      cat.state = 'leap';
+      best.state = 'mounted';
+      best.frame = 'mounted';
+      best.timer = 99;
+      mountPair = pair;
+      say(cat, SAY_TOP[(Math.random() * SAY_TOP.length) | 0], 1000);
+      say(best, SAY_BOT[(Math.random() * SAY_BOT.length) | 0], 1000);
+      meow(cat.pitch * 1.2);
+      meow(best.pitch * 0.9);
+      return true;
+    }
+
+    function spawnHearts(top, bot) {
+      var r = bot.cv.getBoundingClientRect();
+      var x = r.left + r.width * (0.3 + Math.random() * 0.4);
+      var y = r.top + r.height * (0.02 + Math.random() * 0.22);
+      addParticle(x, y, (Math.random() - 0.5) * 70, -70 - Math.random() * 100, -35, 0.992, 0.9 + Math.random() * 0.5, 5 + Math.random() * 4, Math.random() < 0.5 ? '#ff3d9a' : '#ff2a55');
+      if (Math.random() < 0.6) {
+        addParticle(x + (Math.random() - 0.5) * 26, y, (Math.random() - 0.5) * 130, -50 - Math.random() * 90, -35, 0.992, 0.8 + Math.random() * 0.5, 4 + Math.random() * 3, '#ff00a8');
+      }
+      kick();
+    }
+
+    function breakPair(cat) {
+      var p = mountPair;
+      if (!p) return;
+      mountPair = null;
+      p.top.pair = null;
+      p.bottom.pair = null;
+      var other;
+      if (p.top === cat) {
+        other = p.bottom;
+        other.state = 'walk';
+        other.frame = 'walk1';
+        other.timer = 0.8 + Math.random();
+      } else {
+        other = p.top;
+        other.state = 'jump';
+        other.vy = 0;
+        other.jumpSpeed = 0;
+        other.timer = 1;
+      }
+      other.cooldown = 3 + Math.random() * 2;
+    }
+
+    function updatePair(dt) {
+      var p = mountPair;
+      if (!p) return;
+      var top = p.top;
+      var bot = p.bottom;
+      if (!top || !bot || top.dead || bot.dead) { breakPair(top && top.dead ? top : bot); return; }
+      if (p.phase === 'leap') {
+        p.t += dt;
+        var s = Math.min(1, p.t / p.dur);
+        var lx = bot.x - bot.dir * (bot.w * 0.58);
+        top.x = p.x0 + (lx - p.x0) * s;
+        top.h = p.h0 + (bot.hgt * 0.46 - p.h0) * s + Math.sin(s * Math.PI) * 44;
+        top.dir = bot.dir;
+        top.frame = 'jump';
+        if (s >= 1) {
+          p.phase = 'pose';
+          p.t = 0;
+          top.state = 'mount';
+          bot.state = 'mounted';
+          top.frame = 'jump';
+          bot.frame = 'mounted';
+          say(top, 'мяу-у-у!', 800);
+        }
+      } else if (p.phase === 'pose') {
+        p.t += dt;
+        bot.x += bot.dir * 12 * dt;
+        if (bot.x < 4) { bot.x = 4; bot.dir = 1; }
+        if (bot.x > catStageW - bot.w - 4) { bot.x = Math.max(4, catStageW - bot.w - 4); bot.dir = -1; }
+        top.dir = bot.dir;
+        top.x = bot.x - bot.dir * (bot.w * 0.58);
+        top.h = bot.hgt * 0.46 + Math.sin(p.t * 14) * 1.6;
+        top.frame = 'jump';
+        bot.frame = 'mounted';
+        p.heartT -= dt;
+        if (p.heartT <= 0) {
+          p.heartT = 0.16;
+          spawnHearts(top, bot);
+        }
+        if (p.t >= p.dur2) {
+          top.pair = null;
+          bot.pair = null;
+          top.state = 'jump';
+          top.vy = 320;
+          top.jumpSpeed = 110 * top.dir;
+          top.timer = 1;
+          top.cooldown = 5 + Math.random() * 3;
+          bot.state = 'walk';
+          bot.frame = 'walk1';
+          bot.timer = 1 + Math.random();
+          bot.cooldown = 5 + Math.random() * 3;
+          say(bot, ['мяу…', 'мур, блять', 'ещё разок?', 'ну ты и нахал'][(Math.random() * 4) | 0], 800);
+          meow(bot.pitch);
+          mountPair = null;
+          return;
+        }
+      } else {
+        breakPair(top);
+        return;
+      }
+      paintIfNeeded(top);
+      paintIfNeeded(bot);
+      placeCat(top);
+      placeCat(bot);
+    }
+
     function catsTick(t) {
       catsRaf = 0;
       if (!catsActive || document.hidden) { catsLast = 0; return; }
       var dt = catsLast ? (t - catsLast) / 1000 : 0.016;
       if (dt > 0.05) dt = 0.05;
       catsLast = t;
+      updatePair(dt);
       for (var i = 0; i < cats.length; i++) {
         var cat = cats[i];
         if (!cat || cat.dead) continue;
+        if (cat.pair) continue;
+        cat.cooldown = Math.max(0, (cat.cooldown || 0) - dt);
         cat.timer -= dt;
         if (cat.h > 0 || cat.vy > 0) {
           cat.h += cat.vy * dt;
@@ -1296,10 +1524,14 @@ body.is-shaking{animation:bodyShake .42s linear}
               say(cat, ['мяу!', 'мур!', 'хоп!'][(Math.random() * 3) | 0], 600);
               meow(cat.pitch);
             }
+            confettiBurst(8, (function () { var r = cat.cv.getBoundingClientRect(); return r.left + r.width * 0.5; })(), (function () { var r = cat.cv.getBoundingClientRect(); return r.top + r.height * 0.85; })());
           }
         } else if (cat.timer <= 0) {
           if (cat.state === 'jump') { cat.state = 'walk'; cat.timer = 1 + Math.random(); }
           else pickState(cat);
+        }
+        if (!mountPair && cat.cooldown <= 0 && cat.h <= 0 && cat.state !== 'jump' && Math.random() < dt * 0.22) {
+          if (tryMount(cat)) continue;
         }
         var speed = 0;
         if (cat.state === 'run') speed = catsSmall ? 120 : 160;
@@ -1321,7 +1553,7 @@ body.is-shaking{animation:bodyShake .42s linear}
             if (audioCtx && soundOn) meow(cat.pitch);
           }
         }
-        if (cat.drawnFrame !== cat.frame) paintCat(cat);
+        paintIfNeeded(cat);
         placeCat(cat);
       }
       catsRaf = window.requestAnimationFrame(catsTick);
@@ -1338,6 +1570,7 @@ body.is-shaking{animation:bodyShake .42s linear}
 
     function shatterCat(cat, clickX, clickY) {
       if (cat.dead) return;
+      if (cat.pair) breakPair(cat);
       if (reduced) {
         meow(cat.pitch * 1.1);
         say(cat, 'мяу!', 500);
@@ -1352,6 +1585,7 @@ body.is-shaking{animation:bodyShake .42s linear}
       var oy = (clickY !== undefined) ? clickY : cy;
       var blockW = r.width / 16;
       var blockH = r.height / 12;
+      var bloody = Math.random() < 0.45;
       if (data) {
         for (var by = 0; by < 12; by++) {
           for (var bx = 0; bx < 16; bx++) {
@@ -1363,25 +1597,53 @@ body.is-shaking{animation:bodyShake .42s linear}
             var dy = py - oy;
             var len = Math.sqrt(dx * dx + dy * dy) || 1;
             var ang = Math.atan2(dy, dx) + (Math.random() - 0.5) * 1.3;
-            var sp = 130 + Math.random() * 420;
-            var col = 'rgb(' + data[idx] + ',' + data[idx + 1] + ',' + data[idx + 2] + ')';
+            var useBlood = (bloody && Math.random() < 0.62) || Math.random() < 0.07;
+            var sp = 130 + Math.random() * (useBlood ? 600 : 430);
+            var col = useBlood ? BLOOD_COLORS[(Math.random() * BLOOD_COLORS.length) | 0] : ('rgb(' + data[idx] + ',' + data[idx + 1] + ',' + data[idx + 2] + ')');
             addParticle(
               px, py,
-              Math.cos(ang) * sp + (Math.random() - 0.5) * 130,
-              Math.sin(ang) * sp - 170 - Math.random() * 230,
+              Math.cos(ang) * sp + (Math.random() - 0.5) * 150,
+              Math.sin(ang) * sp - 170 - Math.random() * 250,
               1050, 0.986,
-              0.7 + Math.random() * 0.65,
-              Math.max(3, blockW * (0.8 + Math.random() * 0.5)),
+              0.65 + Math.random() * 0.75,
+              Math.max(3, blockW * (0.8 + Math.random() * 0.55)) * (useBlood ? 1.15 : 1),
               col
             );
+            if (Math.random() < 0.22) {
+              addParticle(
+                px + (Math.random() - 0.5) * 8, py + (Math.random() - 0.5) * 8,
+                (Math.random() - 0.5) * 620, -120 - Math.random() * 380,
+                1000, 0.985, 0.6 + Math.random() * 0.7, 2.5 + Math.random() * 4,
+                useBlood ? BLOOD_COLORS[(Math.random() * BLOOD_COLORS.length) | 0] : BRIGHT[(Math.random() * BRIGHT.length) | 0]
+              );
+            }
           }
         }
+      }
+      if (bloody) {
+        var drops = 30 + ((Math.random() * 45) | 0);
+        for (var d = 0; d < drops && parts.length < MAX_PARTS; d++) {
+          var da = Math.random() * Math.PI * 2;
+          var ds = 120 + Math.random() * 540;
+          addParticle(
+            ox + (Math.random() - 0.5) * 18, oy + (Math.random() - 0.5) * 18,
+            Math.cos(da) * ds, Math.sin(da) * ds - 130 - Math.random() * 200,
+            1250, 0.985, 0.7 + Math.random() * 0.9,
+            3 + Math.random() * 6,
+            BLOOD_COLORS[(Math.random() * BLOOD_COLORS.length) | 0]
+          );
+        }
+        bloodFlash(ox, oy);
+        if (Math.random() < 0.65) shakeScreen();
+      } else {
+        confettiBurst(14, ox, oy);
       }
       kick();
       noiseBurst(0.2, 0.24);
       meow(cat.pitch * 1.25);
-      say(cat, 'МЯУ!!!', 900);
+      say(cat, bloody ? 'КРОВЬ!!! МЯУ!!!' : 'МЯУ!!!', 900);
       cat.dead = true;
+      cat.pair = null;
       cat.frame = 'stand';
       cat.el.classList.add('is-dead');
       catsDestroyed += 1;
@@ -1390,6 +1652,7 @@ body.is-shaking{animation:bodyShake .42s linear}
       window.clearTimeout(cat.respawnT);
       cat.respawnT = window.setTimeout(function () {
         cat.dead = false;
+        cat.pair = null;
         cat.h = 0;
         cat.vy = 0;
         cat.x = 10 + Math.random() * Math.max(10, catStageW - cat.w - 20);
@@ -1429,6 +1692,10 @@ body.is-shaking{animation:bodyShake .42s linear}
       catsActive = true;
       startCats();
     }
+
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden) startCats(); else stopCats();
+    });
 
     window.addEventListener('resize', function () {
       resizeCats();
@@ -1709,6 +1976,126 @@ body.is-shaking{animation:bodyShake .42s linear}
       else stop3d();
     });
     window.addEventListener('pagehide', stop3d);
+  }
+
+  /* ---------- аналоговый шум, вакханалия, кровь и 3D-буквы ---------- */
+  var BRIGHT = ['#ff00d4', '#ffe600', '#00ffd5', '#ff3d2a', '#c9ff36', '#7cff00', '#ff0055', '#00b3ff', '#8a2be2'];
+  var bloodFxEl = document.getElementById('bloodfx');
+
+  function bloodFlash(x, y) {
+    if (reduced || !bloodFxEl) return;
+    var px = (typeof x === 'number') ? Math.max(10, Math.min(90, (x / W) * 100)) : 50;
+    var py = (typeof y === 'number') ? Math.max(10, Math.min(90, (y / H) * 100)) : 50;
+    bloodFxEl.style.background = 'radial-gradient(ellipse at ' + px.toFixed(0) + '% ' + py.toFixed(0) + '%, rgba(255,0,45,0) 28%, rgba(255,0,45,.62) 100%)';
+    bloodFxEl.classList.remove('is-on');
+    void bloodFxEl.offsetWidth;
+    bloodFxEl.classList.add('is-on');
+  }
+
+  function confettiBurst(n, cx, cy) {
+    if (reduced) return;
+    var count = n || 120;
+    var ox = (typeof cx === 'number') ? cx : W * 0.5;
+    var oy = (typeof cy === 'number') ? cy : H * 0.35;
+    for (var i = 0; i < count && parts.length < MAX_PARTS; i++) {
+      var ang = Math.random() * Math.PI * 2;
+      var sp = 180 + Math.random() * 720;
+      addParticle(
+        ox + (Math.random() - 0.5) * 130, oy + (Math.random() - 0.5) * 90,
+        Math.cos(ang) * sp, Math.sin(ang) * sp - 160,
+        950, 0.985, 0.9 + Math.random() * 1.0,
+        4 + Math.random() * 9, BRIGHT[(Math.random() * BRIGHT.length) | 0]
+      );
+    }
+    kick();
+  }
+
+  /* аналоговый телевизионный снег на весь экран */
+  (function () {
+    var noiseCv = document.getElementById('noisefx');
+    if (!noiseCv || reduced) return;
+    var nw = 160, nh = 90;
+    noiseCv.width = nw;
+    noiseCv.height = nh;
+    var nctx = noiseCv.getContext('2d');
+    var img = nctx.createImageData(nw, nh);
+    var buf = img.data;
+    for (var a = 3; a < buf.length; a += 4) buf[a] = 255;
+    var noiseLast = 0;
+    var noiseRaf = 0;
+    function nframe(t) {
+      noiseRaf = 0;
+      if (document.hidden) return;
+      if (t - noiseLast < 65) { noiseRaf = window.requestAnimationFrame(nframe); return; }
+      noiseLast = t;
+      for (var i = 0; i < buf.length; i += 4) {
+        var v = Math.random() < 0.45 ? 0 : ((Math.random() * 255) | 0);
+        buf[i] = v; buf[i + 1] = v; buf[i + 2] = v;
+      }
+      if (Math.random() < 0.45) {
+        var y0 = (Math.random() * (nh - 4)) | 0;
+        var hh = 1 + ((Math.random() * 3) | 0);
+        var x0 = (Math.random() * nw) | 0;
+        var ww = 16 + ((Math.random() * 70) | 0);
+        var tint = Math.random();
+        for (var y = y0; y < Math.min(nh, y0 + hh); y++) {
+          for (var x = x0; x < Math.min(nw, x0 + ww); x++) {
+            var k = (y * nw + x) * 4;
+            var vv = 180 + ((Math.random() * 75) | 0);
+            buf[k] = tint < 0.5 ? vv : (tint < 0.75 ? 255 : 40);
+            buf[k + 1] = tint < 0.5 ? vv : 60;
+            buf[k + 2] = tint < 0.5 ? vv : 220;
+          }
+        }
+      }
+      nctx.putImageData(img, 0, 0);
+      noiseRaf = window.requestAnimationFrame(nframe);
+    }
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden && !noiseRaf) { noiseLast = 0; noiseRaf = window.requestAnimationFrame(nframe); }
+    });
+    noiseRaf = window.requestAnimationFrame(nframe);
+  })();
+
+  /* пиксельный хаос сыплется с неба постоянно */
+  var chaosTimer = 0;
+  function chaosTick() {
+    if (reduced) return;
+    if (!document.hidden && parts.length < MAX_PARTS - 90) {
+      var n = 8 + ((Math.random() * 26) | 0);
+      for (var i = 0; i < n; i++) {
+        addParticle(
+          Math.random() * W,
+          -8 - Math.random() * 40,
+          (Math.random() - 0.5) * 80,
+          30 + Math.random() * 120,
+          160, 0.996,
+          2.6 + Math.random() * 2.0,
+          4 + Math.random() * 10,
+          BRIGHT[(Math.random() * BRIGHT.length) | 0]
+        );
+      }
+      kick();
+    }
+    chaosTimer = window.setTimeout(chaosTick, 1100 + Math.random() * 1500);
+  }
+  if (!reduced) chaosTimer = window.setTimeout(chaosTick, 1500);
+
+  /* 3D-наклон букв заголовка за мышкой */
+  var heroTitleEl = document.getElementById('heroTitle');
+  if (heroTitleEl && !reduced) {
+    heroTitleEl.addEventListener('pointermove', function (e) {
+      if (e.pointerType === 'touch') return;
+      var r = heroTitleEl.getBoundingClientRect();
+      var nx = (e.clientX - r.left) / r.width - 0.5;
+      var ny = (e.clientY - r.top) / r.height - 0.5;
+      var ry = Math.max(-1, Math.min(1, nx * 2)) * 8;
+      var rx = Math.max(-1, Math.min(1, ny * 2)) * -6;
+      heroTitleEl.style.transform = 'perspective(900px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
+    });
+    heroTitleEl.addEventListener('pointerleave', function () {
+      heroTitleEl.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg)';
+    });
   }
 
   /* ---------- появление секций ---------- */
