@@ -35,7 +35,30 @@
       return (shade3Cache[key] = 'rgb(' + r + ',' + g + ',' + b + ')');
     }
 
-    var VOX = (function () {
+    function buildVoxFromModel(model) {
+      var out = {};
+      if (!model || !model.layers || !model.palette) return out;
+      var layers = model.layers, pal = model.palette;
+      var D = layers.length ? layers[0].length : 0;
+      var W = (D && layers[0][0]) ? layers[0][0].length : 0;
+      var cx0 = Math.floor(W / 2), cz0 = Math.floor(D / 2);
+      for (var y = 0; y < layers.length; y++) {
+        var layer = layers[y];
+        for (var z = 0; z < layer.length; z++) {
+          var row = layer[z];
+          for (var x = 0; x < row.length; x++) {
+            var ch = row.charAt(x);
+            if (ch === '.' || ch === ' ') continue;
+            var col = pal[ch];
+            if (!col) continue;
+            out[(x - cx0) + ',' + y + ',' + (z - cz0)] = col;
+          }
+        }
+      }
+      return out;
+    }
+
+    function buildLegacyVox() {
       var v = {};
       function box(x0, x1, y0, y1, z0, z1, c) {
         for (var x = x0; x <= x1; x++)
@@ -61,8 +84,16 @@
       v['-1,6,2'] = EY;
       v['1,6,2'] = EY;
       return v;
-    })();
+    }
 
+    var VOX = (function () {
+      var fromModel = null;
+      try {
+        if (window.RZ && RZ.catModel) fromModel = buildVoxFromModel(RZ.catModel);
+      } catch (e) { fromModel = null; }
+      if (fromModel && Object.keys(fromModel).length > 50) return fromModel;
+      return buildLegacyVox();
+    })();
     var FACES3 = [
       { n: [0, 1, 0], s: 1.15, c: [[-0.5, 0.5, -0.5], [0.5, 0.5, -0.5], [0.5, 0.5, 0.5], [-0.5, 0.5, 0.5]] },
       { n: [0, -1, 0], s: 0.55, c: [[-0.5, -0.5, -0.5], [-0.5, -0.5, 0.5], [0.5, -0.5, 0.5], [0.5, -0.5, -0.5]] },
@@ -74,6 +105,19 @@
     var FACE3 = [];
     (function () {
       var keys = Object.keys(VOX);
+      var minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9, minZ = 1e9, maxZ = -1e9;
+      for (var kk = 0; kk < keys.length; kk++) {
+        var q = keys[kk].split(',');
+        var xq = +q[0], yq = +q[1], zq = +q[2];
+        if (xq < minX) minX = xq;
+        if (xq > maxX) maxX = xq;
+        if (yq < minY) minY = yq;
+        if (yq > maxY) maxY = yq;
+        if (zq < minZ) minZ = zq;
+        if (zq > maxZ) maxZ = zq;
+      }
+      var cenX = (minX + maxX) / 2, cenY = (minY + maxY) / 2, cenZ = (minZ + maxZ) / 2;
+      var sc = 11 / (maxY - minY + 1);
       for (var k = 0; k < keys.length; k++) {
         var p = keys[k].split(',');
         var x = +p[0], y = +p[1], z = +p[2];
@@ -81,32 +125,39 @@
         for (var i = 0; i < 6; i++) {
           var f = FACES3[i];
           if (VOX[(x + f.n[0]) + ',' + (y + f.n[1]) + ',' + (z + f.n[2])]) continue;
-          var face = { nx: f.n[0], ny: f.n[1], nz: f.n[2], col: shade3(color, f.s), p: [] };
+          var face = { ni: i, col: shade3(color, f.s), p: [] };
           for (var j = 0; j < 4; j++) {
-            face.p.push(x + f.c[j][0], y - 4 + f.c[j][1], z + f.c[j][2]);
+            face.p.push((x - cenX + f.c[j][0]) * sc, (y - cenY + f.c[j][1]) * sc, (z - cenZ + f.c[j][2]) * sc);
           }
           FACE3.push(face);
         }
       }
+      RZ.catModelStats = {
+        faces: FACE3.length,
+        voxels: keys.length,
+        w: maxX - minX + 1, h: maxY - minY + 1, d: maxZ - minZ + 1,
+        scale: sc
+      };
     })();
-
     var d3z = new Float32Array(FACE3.length);
     var d3p = new Float32Array(FACE3.length * 8);
     var d3col = new Array(FACE3.length);
     var d3ord = [];
+    var rn3 = new Float32Array(6);
 
     function render3d() {
       if (!cw3 || !ch3) return;
       ctx3.clearRect(0, 0, cw3, ch3);
       var cy = Math.cos(rot3Y), sy = Math.sin(rot3Y);
       var cx = Math.cos(rot3X), sx = Math.sin(rot3X);
+      for (var qn = 0; qn < 6; qn++) {
+        var nf = FACES3[qn].n;
+        rn3[qn] = nf[1] * sx + (-nf[0] * sy + nf[2] * cy) * cx;
+      }
       var n = 0;
       for (var i = 0; i < FACE3.length; i++) {
         var f = FACE3[i];
-        var nx1 = f.nx * cy + f.nz * sy;
-        var nz1 = -f.nx * sy + f.nz * cy;
-        var nz2 = f.ny * sx + nz1 * cx;
-        if (nz2 <= 0.04) continue;
+        if (rn3[f.ni] <= 0.04) continue;
         var p = f.p;
         var base = n * 8;
         var zsum = 0;
