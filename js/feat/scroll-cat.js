@@ -13,10 +13,10 @@
   var CSS = [
     'html.rzf-vscroll,html.rzf-vscroll body{scrollbar-width:none;-ms-overflow-style:none}',
     'html.rzf-vscroll::-webkit-scrollbar,html.rzf-vscroll body::-webkit-scrollbar{width:0!important;height:0!important;display:none!important}',
-    '#rzf-prog{position:fixed;right:0;top:0;bottom:0;width:32px;z-index:2147483000;pointer-events:none;-webkit-user-select:none;user-select:none;line-height:0;background:rgba(13,11,18,.78);border-left:2px solid rgba(201,255,54,.6);box-shadow:-4px 0 14px rgba(0,0,0,.55),inset 2px 0 0 rgba(255,0,212,.35);overflow:hidden}',
+    '#rzf-prog{position:fixed;right:0;top:0;bottom:0;width:32px;z-index:2147483000;pointer-events:auto;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none;line-height:0;background:rgba(13,11,18,.78);border-left:2px solid rgba(201,255,54,.6);box-shadow:-4px 0 14px rgba(0,0,0,.55),inset 2px 0 0 rgba(255,0,212,.35);overflow:visible}',
     '#rzf-prog .rzf-prog__track{position:absolute;left:3px;right:3px;top:0;bottom:0;background:repeating-linear-gradient(180deg,rgba(255,255,255,.07) 0 2px,transparent 2px 8px);pointer-events:none}',
     '#rzf-prog .rzf-prog__fill{position:absolute;left:3px;right:3px;top:0;height:100%;-webkit-transform-origin:50% 0;transform-origin:50% 0;-webkit-transform:scaleY(0);transform:scaleY(0);background:linear-gradient(180deg,#ff00d4 0%,#ffe600 28%,#00ffd5 52%,#c9ff36 76%,#ff5b1a 100%);box-shadow:0 0 12px rgba(201,255,54,.75),inset 0 0 6px rgba(255,255,255,.35);will-change:transform}',
-    '#rzf-prog .rzf-prog__cat{position:absolute;left:50%;top:0;width:46px;height:29px;margin-left:-23px;image-rendering:pixelated;image-rendering:crisp-edges;filter:drop-shadow(0 0 4px rgba(255,0,212,.85)) drop-shadow(0 2px 1px rgba(0,0,0,.95));will-change:top}',
+    '#rzf-prog .rzf-prog__cat{position:absolute;right:6px;left:auto;top:0;width:46px;height:29px;margin-left:0;image-rendering:pixelated;image-rendering:crisp-edges;filter:drop-shadow(0 0 4px rgba(255,0,212,.85)) drop-shadow(0 2px 1px rgba(0,0,0,.95));will-change:top;pointer-events:none}',
     '#rzf-prog .rzf-prog__label{position:absolute;left:50%;bottom:14px;margin-left:-9px;writing-mode:vertical-rl;text-orientation:mixed;font:700 11px/1 var(--mono,Consolas,"Courier New",monospace);letter-spacing:.08em;color:#0d0b12;background:#c9ff36;padding:7px 4px;border-radius:3px;box-shadow:2px 2px 0 rgba(13,11,18,.9),0 0 10px rgba(201,255,54,.5);white-space:nowrap}',
     '#rzf-prog .rzf-prog__flag{display:none;position:absolute;left:2px;right:2px;bottom:0;height:10px;background:#c9ff36;box-shadow:0 -2px 0 #f5efe2,-3px -3px 0 #ff00d4}',
     '#rzf-prog.is-done .rzf-prog__flag{display:block}',
@@ -28,8 +28,8 @@
     '#rzf-prog.is-reduced .rzf-prog__cat{animation:none}',
     '#rzf-prog.is-small{width:22px}',
     '#rzf-prog.is-small .rzf-prog__label{display:none}',
-    '#rzf-prog.is-small .rzf-prog__cat{width:36px;height:23px;margin-left:-18px}',
-    '@media (max-width:700px){#rzf-prog{width:22px}#rzf-prog .rzf-prog__label{display:none}#rzf-prog .rzf-prog__cat{width:36px;height:23px;margin-left:-18px}}'
+    '#rzf-prog.is-small .rzf-prog__cat{width:36px;height:23px;right:4px;margin-left:0}',
+    '@media (max-width:700px){#rzf-prog{width:22px}#rzf-prog .rzf-prog__label{display:none}#rzf-prog .rzf-prog__cat{width:36px;height:23px;right:4px;margin-left:0}}'
   ].join('\n');
 
   var styleEl = document.createElement('style');
@@ -40,7 +40,12 @@
 
   var root = document.createElement('div');
   root.id = 'rzf-prog';
-  root.setAttribute('aria-hidden', 'true');
+  root.setAttribute('role', 'scrollbar');
+  root.setAttribute('aria-orientation', 'vertical');
+  root.setAttribute('aria-label', 'Радужный скроллбар: клик или тач для перехода по странице');
+  root.setAttribute('aria-valuemin', '0');
+  root.setAttribute('aria-valuemax', '100');
+  root.setAttribute('aria-valuenow', '0');
 
   var track = document.createElement('div');
   track.className = 'rzf-prog__track';
@@ -75,7 +80,7 @@
 
   function px(x, y, w, h, c) {
     ctx.fillStyle = c;
-    ctx.fillRect(x, y, w, h);
+    ctx.fillRect(32 - x - w, y, w, h); // зеркалим: кот развёрнут мордой влево, к центру экрана
   }
 
   function drawCat(frame) {
@@ -159,6 +164,7 @@
     placeCat(p);
 
     var pct = Math.round(p * 100);
+    root.setAttribute('aria-valuenow', String(pct));
     if (pct !== lastPct) {
       lastPct = pct;
       label.textContent = '\u041F\u0420\u041E\u0427\u0418\u0422\u0410\u041D\u041E ' + pct + '%' + (pct >= 99 ? ' \u2014 \u0422\u042B \u0413\u0415\u0420\u041E\u0419, \u0411\u041B\u042F\u0422\u042C' : '');
@@ -187,6 +193,64 @@
       rafId = window.setTimeout(function () { rafId = 0; update(); }, 32);
     }
   }
+
+  /* клик/тач по радужному скроллбару — переход в нужное место страницы (и перетаскивание) */
+  var barDown = false, barId = null;
+
+  function scrollToClientY(clientY, smooth) {
+    var r = root.getBoundingClientRect();
+    var h = r.height || window.innerHeight || 1;
+    var p = (clientY - r.top) / h;
+    if (!(p >= 0)) p = 0;
+    if (p > 1) p = 1;
+    var doc = document.documentElement;
+    var body = document.body;
+    var sh = Math.max(doc.scrollHeight || 0, body ? (body.scrollHeight || 0) : 0);
+    var vh = window.innerHeight || doc.clientHeight || 1;
+    var top = Math.round(p * Math.max(0, sh - vh));
+    var startY = window.pageYOffset || doc.scrollTop || (body ? body.scrollTop : 0) || 0;
+    var wantSmooth = smooth && !RZ.reduced;
+    try {
+      window.scrollTo({ top: top, left: window.pageXOffset || 0, behavior: wantSmooth ? 'smooth' : 'instant' });
+    } catch (err) {
+      try { window.scrollTo(window.pageXOffset || 0, top); } catch (err2) { /* ок */ }
+    }
+    if (wantSmooth && Math.abs(top - startY) > 2) {
+      window.setTimeout(function () {
+        var ny = window.pageYOffset || doc.scrollTop || (body ? body.scrollTop : 0) || 0;
+        if (Math.abs(ny - startY) < 2) {
+          try { window.scrollTo({ top: top, left: window.pageXOffset || 0, behavior: 'instant' }); }
+          catch (e2) { try { window.scrollTo(window.pageXOffset || 0, top); } catch (e3) { /* ок */ } }
+        }
+      }, 120);
+    }
+  }
+
+  root.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    barDown = true;
+    barId = e.pointerId;
+    try { if (root.setPointerCapture) root.setPointerCapture(e.pointerId); } catch (err) { /* ок */ }
+    scrollToClientY(e.clientY, true);
+    if (e.preventDefault) e.preventDefault();
+  });
+  root.addEventListener('pointermove', function (e) {
+    if (!barDown || e.pointerId !== barId) return;
+    scrollToClientY(e.clientY, false);
+  }, { passive: true });
+  function endBar(e) {
+    if (!barDown) return;
+    if (e && e.pointerId !== undefined && e.pointerId !== barId) return;
+    var id = barId;
+    barDown = false;
+    barId = null;
+    try {
+      if (root.releasePointerCapture && root.hasPointerCapture && root.hasPointerCapture(id)) root.releasePointerCapture(id);
+    } catch (err) { /* ок */ }
+  }
+  root.addEventListener('pointerup', endBar);
+  root.addEventListener('pointercancel', endBar);
+  root.addEventListener('lostpointercapture', function () { barDown = false; barId = null; });
 
   window.addEventListener('scroll', requestUpdate, { passive: true });
   window.addEventListener('resize', function () { syncLayout(); requestUpdate(); });

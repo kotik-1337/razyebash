@@ -221,7 +221,7 @@
     }
 
     function setupCats() {
-      var want = catsSmall ? 6 : 11;
+      var want = catsSmall ? 3 : 6;
       mountPair = null;
       cats.forEach(function (c) {
         window.clearTimeout(c.sayT);

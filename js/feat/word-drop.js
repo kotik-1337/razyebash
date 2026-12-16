@@ -66,7 +66,7 @@
   }
 
   function spawn() {
-    var maxWords = RZ.small ? 1 : 2;
+    var maxWords = 1;
     if (words.length >= maxWords) return false;
     var size = RZ.small ? FONT_SMALL : FONT_BIG;
     var idx = (Math.random() * WORDS.length) | 0;
@@ -216,7 +216,7 @@
   }
 
   function nextDelay() {
-    var d = 9000 + Math.random() * 7000;
+    var d = 18000 + Math.random() * 12000;
     if (RZ.small) d *= 1.5;
     return d;
   }
@@ -226,15 +226,7 @@
     spawnTimer = window.setTimeout(function () {
       spawnTimer = 0;
       if (document.hidden) return;
-      var dropped = spawn();
-      if (dropped && !RZ.small && words.length < 2 && Math.random() < 0.35) {
-        extraTimer = window.setTimeout(function () {
-          extraTimer = 0;
-          if (document.hidden) return;
-          spawn();
-          kickLoop();
-        }, 200 + Math.random() * 280);
-      }
+      spawn();
       kickLoop();
       schedule(nextDelay());
     }, delay);

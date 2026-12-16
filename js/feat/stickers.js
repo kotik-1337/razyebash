@@ -1,5 +1,6 @@
 /* RZ feat #3: ЛИПКИЕ НАКЛЕЙКИ — клик по h2/тикеру отклеивает стикер,
-   его можно таскать мышью/пальцем; на 13-м — «ПЕРЕПОЛНЕНИЕ» и дождь. */
+   его можно таскать мышью/пальцем, а клик/тап по нему разъёбывает на пиксели;
+   лимит перед «ПЕРЕПОЛНЕНИЕМ» уменьшен вдвое — 6 стикеров, на 7-м переполнение. */
 (function () {
   'use strict';
   var RZ = window.RZ;
@@ -8,7 +9,7 @@
 
   var PHRASES = ['РАЗЪЕБАНО', 'ХУЯК', 'ЭТО ФИЧА', '+1 В КАРМУ', 'ЗДЕСЬ БЫЛ КОТ', 'ПИЗДЕЦ', 'ПЕТРОВИЧ ОДОБРИЛ', 'ОРУ', 'НЕ ТРОГАЙ, УКУСИТ', 'КОТ В ШОКЕ', 'СОРЯН, СЛУЧАЙНО'];
   var OVERFLOW_TEXT = 'ПЕРЕПОЛНЕНИЕ, БЛЯТЬ!';
-  var LIMIT = 13;
+  var LIMIT = 7;
   var COLORS = (RZ.BRIGHT && RZ.BRIGHT.length) ? RZ.BRIGHT : ['#ff00d4', '#ffe600', '#00ffd5', '#ff3d2a', '#c9ff36'];
 
   var CSS = [
@@ -116,7 +117,10 @@
       y: 0,
       rot: rot,
       drag: null,
-      dropped: false
+      dropped: false,
+      color: color,
+      textColor: textColor(color),
+      shatter: false
     };
     return st;
   }
@@ -134,15 +138,20 @@
   function attach(st) {
     var el = st.el;
     el.addEventListener('pointerdown', function (e) {
-      if (st.dropped) return;
+      if (st.dropped || st.shatter) return;
       if (e.pointerType === 'mouse' && e.button !== 0) return;
-      st.drag = { id: e.pointerId, ox: e.clientX - st.x, oy: e.clientY - st.y };
+      st.drag = { id: e.pointerId, ox: e.clientX - st.x, oy: e.clientY - st.y,
+                  sx: e.clientX, sy: e.clientY, moved: false };
       try { if (el.setPointerCapture) el.setPointerCapture(e.pointerId); } catch (err) { /* ок */ }
       el.classList.add('rzf-stick--drag');
       if (e.preventDefault) e.preventDefault();
     });
     el.addEventListener('pointermove', function (e) {
       if (!st.drag || e.pointerId !== st.drag.id) return;
+      if (!st.drag.moved) {
+        var dx = e.clientX - st.drag.sx, dy = e.clientY - st.drag.sy;
+        if (dx * dx + dy * dy > 25) st.drag.moved = true;
+      }
       var p = clampSt(st, e.clientX - st.drag.ox, e.clientY - st.drag.oy);
       st.x = p.x;
       st.y = p.y;
@@ -152,11 +161,13 @@
       if (!st.drag) return;
       if (e && e.pointerId !== undefined && e.pointerId !== st.drag.id) return;
       var id = st.drag.id;
+      var wasClick = !st.drag.moved && (!e || e.type !== 'pointercancel');
       st.drag = null;
       if (st.el) st.el.classList.remove('rzf-stick--drag');
       try {
         if (el.releasePointerCapture && el.hasPointerCapture && el.hasPointerCapture(id)) el.releasePointerCapture(id);
       } catch (err) { /* ок */ }
+      if (wasClick && !st.dropped && !st.shatter) shatterSticker(st);
     }
     el.addEventListener('pointerup', end);
     el.addEventListener('pointercancel', end);
@@ -175,25 +186,69 @@
     st.inner = null;
   }
 
+  function removeFromList(st) {
+    for (var i = list.length - 1; i >= 0; i--) {
+      if (list[i] === st) list.splice(i, 1);
+    }
+  }
+
+  function shatterSticker(st, opts) {
+    if (!st || !st.el || st.shatter) return;
+    st.shatter = true;
+    st.dropped = true;
+    st.drag = null;
+    removeFromList(st);
+    var o = opts || {};
+    var el = st.el;
+    var r = null;
+    try { r = el.getBoundingClientRect(); } catch (err) { r = null; }
+    if (r && r.width > 0 && r.height > 0 && RZ.fx && typeof RZ.fx.addParticle === 'function' && !RZ.reduced) {
+      var base = st.color || '#ff5b1a';
+      var ink = st.textColor || '#0d0b12';
+      var step = 6;
+      var cols = Math.max(1, Math.ceil(r.width / step));
+      var rows = Math.max(1, Math.ceil(r.height / step));
+      var total = cols * rows;
+      var stride = Math.max(1, Math.ceil(total / 70));
+      var cx = r.left + r.width / 2;
+      var cy = r.top + r.height / 2;
+      for (var n = 0; n < total; n += stride) {
+        if (typeof RZ.fx.canAdd === 'function' && !RZ.fx.canAdd()) break;
+        var gx = n % cols;
+        var gy = (n / cols) | 0;
+        var x = r.left + (gx + 0.5) * r.width / cols;
+        var y = r.top + (gy + 0.5) * r.height / rows;
+        var dx = x - cx;
+        var dy = y - cy;
+        var len = Math.sqrt(dx * dx + dy * dy) || 1;
+        var sp = 70 + Math.random() * 230;
+        var vx = (dx / len) * sp + (Math.random() - 0.5) * 160;
+        var vy = (dy / len) * sp - 130 - Math.random() * 150;
+        var col = Math.random() < 0.18 ? ink : base;
+        RZ.fx.addParticle(x, y, vx, vy, 520, 0.985, 0.45 + Math.random() * 0.35, 3 + Math.round(Math.random() * 5), col);
+      }
+      if (typeof RZ.fx.kick === 'function') RZ.fx.kick();
+    }
+    if (!o.silent) {
+      try {
+        if (RZ.audio && typeof RZ.audio.noiseBurst === 'function') RZ.audio.noiseBurst(0.14, 0.16);
+        if (RZ.audio && typeof RZ.audio.click === 'function') RZ.audio.click();
+      } catch (err) { /* звук необязателен */ }
+    }
+    if (o.delay) window.setTimeout(function () { removeSticker(st); }, o.delay);
+    else removeSticker(st);
+  }
+
   function dropSticker(st, delay) {
     if (!st || st.dropped || !st.el) return;
     st.dropped = true;
     st.drag = null;
     st.el.classList.remove('rzf-stick--drag', 'rzf-stick--slap');
     var d = Math.max(0, delay || 0);
-    var spin = (Math.random() < 0.5 ? -1 : 1) * (25 + Math.random() * 70);
-    var dx = Math.round(Math.random() * 80 - 40);
-    if (st.inner) {
-      st.inner.style.setProperty('--rzf-drop-delay', d.toFixed(0) + 'ms');
-      st.inner.style.setProperty('--rzf-drop-x', dx + 'px');
-      st.inner.style.setProperty('--rzf-drop-r', spin.toFixed(0) + 'deg');
-    }
     if (RZ.reduced) {
-      st.el.classList.add('rzf-stick--quiet');
-      window.setTimeout(function () { removeSticker(st); }, d + 240);
+      window.setTimeout(function () { removeSticker(st); }, d + 120);
     } else {
-      st.el.classList.add('rzf-stick--drop');
-      window.setTimeout(function () { removeSticker(st); }, d + 1080);
+      window.setTimeout(function () { shatterSticker(st, { silent: true }); }, d);
     }
   }
 
