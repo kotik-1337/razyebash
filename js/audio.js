@@ -434,83 +434,113 @@
   function burp() {
     if (!throttle('burp', 280) || !ensure()) return;
     var t = T();
-    var d = 0.72 + Math.random() * 0.28;
-    var f0 = 88 + Math.random() * 24;
+    var d = 0.78 + Math.random() * 0.28;
+    var f0 = 86 + Math.random() * 26;
     var src = O('sawtooth', f0, t);
-    src.frequency.setValueAtTime(f0 * 1.18, t);
-    src.frequency.exponentialRampToValueAtTime(f0 * 0.72, t + d * 0.45);
-    src.frequency.exponentialRampToValueAtTime(f0 * 0.5, t + d);
+    src.frequency.setValueAtTime(f0 * 1.15, t);
+    src.frequency.exponentialRampToValueAtTime(f0 * 0.86, t + d * 0.35);
+    src.frequency.exponentialRampToValueAtTime(f0 * 0.56, t + d);
     // урчание желудка: низкочастотная ЧМ-модуляция
-    var wob = O('sine', 21 + Math.random() * 6, t);
-    wob.connect(G(f0 * 0.28, src.frequency));
+    var wob = O('sine', 20 + Math.random() * 7, t);
+    wob.connect(G(f0 * 0.24, src.frequency));
     wob.stop(t + d + 0.06);
     var g = G(0.0001, master);
     g.gain.setValueAtTime(0.0001, t);
-    g.gain.linearRampToValueAtTime(0.55, t + 0.055);
-    g.gain.setValueAtTime(0.46, t + d * 0.45);
+    g.gain.linearRampToValueAtTime(0.45, t + 0.05);
+    g.gain.setValueAtTime(0.4, t + d * 0.45);
     g.gain.exponentialRampToValueAtTime(0.0001, t + d);
-    var shaped = shaper(9);
-    var lp = F('lowpass', 950, 1.1);
-    src.connect(shaped).connect(lp).connect(g);
-    var bp1 = F('bandpass', 430, 2.8);
-    bp1.frequency.setValueAtTime(430, t);
-    bp1.frequency.linearRampToValueAtTime(290, t + d);
-    src.connect(bp1).connect(G(0.75, g));
-    var bp2 = F('bandpass', 1150, 3.5);
-    bp2.frequency.setValueAtTime(1150, t);
-    bp2.frequency.linearRampToValueAtTime(760, t + d);
-    src.connect(bp2).connect(G(0.28, g));
-    // второй голос «б-у-э-р-п» с задержкой и лёгкой хрипотцой
-    var src2 = O('square', f0 * 0.52, t + 0.09);
-    src2.frequency.exponentialRampToValueAtTime(f0 * 0.36, t + d);
+    // без lowpass: все высокие гармоники идут в дело, плюс отдельный акцент на верха
+    var shaped = shaper(8);
+    src.connect(shaped).connect(g);
+    var hp = F('highpass', 1300, 0.7);
+    src.connect(hp).connect(G(0.38, g));
+    // формантный морфинг «у → ээээ»: три резонанса едут из «у» в открытое «э»
+    var FORM = [
+      { u: 330, e: 590, q: 5.0, vol: 0.85, t1: 0.10, t2: 0.34 },
+      { u: 820, e: 1880, q: 7.0, vol: 0.78, t1: 0.12, t2: 0.38 },
+      { u: 2250, e: 2650, q: 8.0, vol: 0.36, t1: 0.08, t2: 0.30 }
+    ];
+    for (var fi = 0; fi < FORM.length; fi++) {
+      var fm = FORM[fi];
+      var bp = F('bandpass', fm.u, fm.q);
+      bp.frequency.setValueAtTime(fm.u, t);
+      bp.frequency.linearRampToValueAtTime(fm.u * 1.06, t + d * fm.t1);
+      bp.frequency.linearRampToValueAtTime(fm.e, t + d * fm.t2);
+      bp.frequency.linearRampToValueAtTime(fm.e * 0.93, t + d);
+      src.connect(bp).connect(G(fm.vol, g));
+    }
+    // второй голос «б-у-э-р-п» с задержкой и лёгкой хрипотцой, тоже без глухого LP
+    var src2 = O('square', f0 * 0.62, t + 0.09);
+    src2.frequency.exponentialRampToValueAtTime(f0 * 0.42, t + d);
     var g2 = G(0.0001, master);
     g2.gain.setValueAtTime(0.0001, t + 0.09);
-    g2.gain.linearRampToValueAtTime(0.22, t + 0.15);
+    g2.gain.linearRampToValueAtTime(0.18, t + 0.15);
     g2.gain.exponentialRampToValueAtTime(0.0001, t + d);
-    src2.connect(shaper(6)).connect(F('lowpass', 420, 1.2)).connect(g2);
+    src2.connect(shaper(5)).connect(F('highpass', 240, 0.7)).connect(g2);
     src2.stop(t + d + 0.05);
-    N(t, d).connect(F('bandpass', 520, 1.4)).connect(G(0.2, g));
+    // высокочастотный воздух и «пшик» в конце
+    N(t, d).connect(F('highpass', 2400, 0.8)).connect(G(0.14, g));
+    var puff = N(t + d * 0.72, d * 0.35);
+    puff.connect(F('highpass', 3000, 0.9)).connect(G(0.1, master));
     src.stop(t + d + 0.06);
   }
 
   function fart() {
     if (!throttle('fart', 200) || !ensure()) return;
     var t = T();
-    var d = 0.62 + Math.random() * 0.34;
-    var f0 = 74 + Math.random() * 34;
-    var src = O('sawtooth', f0 * 1.35, t);
-    src.frequency.setValueAtTime(f0 * 1.35, t);
-    src.frequency.exponentialRampToValueAtTime(f0 * 0.6, t + d * 0.55);
-    src.frequency.exponentialRampToValueAtTime(f0 * 0.42, t + d);
-    // дрожание-пуканье: быстрая ЧМ и АМ-трепет
-    var vib = O('square', 26 + Math.random() * 16, t + 0.02);
-    vib.connect(G(f0 * 0.4, src.frequency));
+    var d = 0.72 + Math.random() * 0.36;
+    var f0 = 78 + Math.random() * 30;
+    var src = O('sawtooth', f0, t);
+    // мягкое плавание частоты вниз: плавный общий тренд + медленная синусоида-дрейф
+    src.frequency.setValueAtTime(f0 * 1.06, t);
+    src.frequency.linearRampToValueAtTime(f0 * 0.98, t + d * 0.25);
+    src.frequency.linearRampToValueAtTime(f0 * 0.84, t + d * 0.6);
+    src.frequency.linearRampToValueAtTime(f0 * 0.66, t + d);
+    var drift = O('sine', 1.6 + Math.random() * 0.9, t);
+    drift.connect(G(f0 * 0.055, src.frequency));
+    drift.stop(t + d + 0.05);
+    // дрожание-пуканье: быстрая ЧМ и АМ-трепет (потише, чем раньше)
+    var vib = O('square', 24 + Math.random() * 14, t + 0.02);
+    vib.connect(G(f0 * 0.19, src.frequency));
     vib.stop(t + d + 0.04);
-    var g = G(0.0001, master);
+    var g = G(0.0001);
     g.gain.setValueAtTime(0.0001, t);
-    g.gain.linearRampToValueAtTime(0.52, t + 0.035);
-    g.gain.setValueAtTime(0.42, t + d * 0.4);
-    g.gain.linearRampToValueAtTime(0.2, t + d * 0.78);
+    g.gain.linearRampToValueAtTime(0.46, t + 0.035);
+    g.gain.setValueAtTime(0.38, t + d * 0.4);
+    g.gain.linearRampToValueAtTime(0.18, t + d * 0.78);
     g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    // общий LPF с плавным спуском среза вниз — звук становится глуше и мягче
+    var lpf = F('lowpass', 560, 1.3);
+    lpf.frequency.setValueAtTime(620, t);
+    lpf.frequency.exponentialRampToValueAtTime(280, t + d * 0.55);
+    lpf.frequency.exponentialRampToValueAtTime(180, t + d);
+    g.connect(lpf);
+    lpf.connect(master);
     var am = G(0.68, g);
-    var flut = O('square', 31 + Math.random() * 18, t + 0.02);
-    flut.connect(G(0.34, am.gain));
+    var flut = O('square', 29 + Math.random() * 16, t + 0.02);
+    flut.connect(G(0.26, am.gain));
     flut.stop(t + d + 0.04);
-    src.connect(shaper(16)).connect(F('lowpass', 520, 1.15)).connect(am);
-    src.connect(F('bandpass', 175, 2.2)).connect(G(0.65, am));
-    var np = F('bandpass', 390, 1.8);
-    np.frequency.setValueAtTime(390, t);
-    np.frequency.exponentialRampToValueAtTime(120, t + d);
-    N(t, d).connect(np).connect(G(0.25, g));
-    // короткие «пук-пук» в хвосте
+    // основной путь через LPF и мягкий bandpass
+    var bodyLp = F('lowpass', 480, 1.1);
+    bodyLp.frequency.setValueAtTime(520, t);
+    bodyLp.frequency.exponentialRampToValueAtTime(230, t + d);
+    src.connect(shaper(14)).connect(bodyLp).connect(am);
+    src.connect(F('bandpass', 145, 2.2)).connect(G(0.55, am));
+    // шумовой «пффф» тоже через общий LPF (подключаем в g)
+    var np = F('bandpass', 330, 1.8);
+    np.frequency.setValueAtTime(330, t);
+    np.frequency.exponentialRampToValueAtTime(95, t + d);
+    N(t, d).connect(np).connect(G(0.22, g));
+    // короткие «пук-пук» в хвосте — тише и глуше, тоже через общий LPF
     for (var i = 0; i < 2; i++) {
       var tt = t + d * (0.55 + i * 0.18);
-      var pg = G(0.0001, master);
-      AD(pg.gain, tt, 0.004, 0.17, 0.055);
-      var po = O('sawtooth', f0 * (0.75 - i * 0.18), tt);
-      po.frequency.exponentialRampToValueAtTime(f0 * 0.45, tt + 0.06);
-      po.stop(tt + 0.09);
-      po.connect(shaper(10)).connect(F('lowpass', 460, 1.1)).connect(pg);
+      var pg = G(0.0001);
+      AD(pg.gain, tt, 0.004, 0.14, 0.055);
+      var po = O('sawtooth', f0 * (0.7 - i * 0.16), tt);
+      po.frequency.exponentialRampToValueAtTime(f0 * 0.42, tt + 0.07);
+      po.stop(tt + 0.1);
+      po.connect(shaper(9)).connect(F('lowpass', 340, 1.1)).connect(pg);
+      pg.connect(lpf);
     }
     src.stop(t + d + 0.05);
   }
