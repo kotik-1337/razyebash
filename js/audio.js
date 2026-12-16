@@ -430,6 +430,91 @@
     retroNote(147, t + 0.12, 0.22, 0.22, 8);
   }
 
+  /* ---------- Петрович: отрыжка и пердёж (процедурно, без файлов) ---------- */
+  function burp() {
+    if (!throttle('burp', 280) || !ensure()) return;
+    var t = T();
+    var d = 0.72 + Math.random() * 0.28;
+    var f0 = 88 + Math.random() * 24;
+    var src = O('sawtooth', f0, t);
+    src.frequency.setValueAtTime(f0 * 1.18, t);
+    src.frequency.exponentialRampToValueAtTime(f0 * 0.72, t + d * 0.45);
+    src.frequency.exponentialRampToValueAtTime(f0 * 0.5, t + d);
+    // урчание желудка: низкочастотная ЧМ-модуляция
+    var wob = O('sine', 21 + Math.random() * 6, t);
+    wob.connect(G(f0 * 0.28, src.frequency));
+    wob.stop(t + d + 0.06);
+    var g = G(0.0001, master);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(0.55, t + 0.055);
+    g.gain.setValueAtTime(0.46, t + d * 0.45);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    var shaped = shaper(9);
+    var lp = F('lowpass', 950, 1.1);
+    src.connect(shaped).connect(lp).connect(g);
+    var bp1 = F('bandpass', 430, 2.8);
+    bp1.frequency.setValueAtTime(430, t);
+    bp1.frequency.linearRampToValueAtTime(290, t + d);
+    src.connect(bp1).connect(G(0.75, g));
+    var bp2 = F('bandpass', 1150, 3.5);
+    bp2.frequency.setValueAtTime(1150, t);
+    bp2.frequency.linearRampToValueAtTime(760, t + d);
+    src.connect(bp2).connect(G(0.28, g));
+    // второй голос «б-у-э-р-п» с задержкой и лёгкой хрипотцой
+    var src2 = O('square', f0 * 0.52, t + 0.09);
+    src2.frequency.exponentialRampToValueAtTime(f0 * 0.36, t + d);
+    var g2 = G(0.0001, master);
+    g2.gain.setValueAtTime(0.0001, t + 0.09);
+    g2.gain.linearRampToValueAtTime(0.22, t + 0.15);
+    g2.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    src2.connect(shaper(6)).connect(F('lowpass', 420, 1.2)).connect(g2);
+    src2.stop(t + d + 0.05);
+    N(t, d).connect(F('bandpass', 520, 1.4)).connect(G(0.2, g));
+    src.stop(t + d + 0.06);
+  }
+
+  function fart() {
+    if (!throttle('fart', 200) || !ensure()) return;
+    var t = T();
+    var d = 0.62 + Math.random() * 0.34;
+    var f0 = 74 + Math.random() * 34;
+    var src = O('sawtooth', f0 * 1.35, t);
+    src.frequency.setValueAtTime(f0 * 1.35, t);
+    src.frequency.exponentialRampToValueAtTime(f0 * 0.6, t + d * 0.55);
+    src.frequency.exponentialRampToValueAtTime(f0 * 0.42, t + d);
+    // дрожание-пуканье: быстрая ЧМ и АМ-трепет
+    var vib = O('square', 26 + Math.random() * 16, t + 0.02);
+    vib.connect(G(f0 * 0.4, src.frequency));
+    vib.stop(t + d + 0.04);
+    var g = G(0.0001, master);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(0.52, t + 0.035);
+    g.gain.setValueAtTime(0.42, t + d * 0.4);
+    g.gain.linearRampToValueAtTime(0.2, t + d * 0.78);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    var am = G(0.68, g);
+    var flut = O('square', 31 + Math.random() * 18, t + 0.02);
+    flut.connect(G(0.34, am.gain));
+    flut.stop(t + d + 0.04);
+    src.connect(shaper(16)).connect(F('lowpass', 520, 1.15)).connect(am);
+    src.connect(F('bandpass', 175, 2.2)).connect(G(0.65, am));
+    var np = F('bandpass', 390, 1.8);
+    np.frequency.setValueAtTime(390, t);
+    np.frequency.exponentialRampToValueAtTime(120, t + d);
+    N(t, d).connect(np).connect(G(0.25, g));
+    // короткие «пук-пук» в хвосте
+    for (var i = 0; i < 2; i++) {
+      var tt = t + d * (0.55 + i * 0.18);
+      var pg = G(0.0001, master);
+      AD(pg.gain, tt, 0.004, 0.17, 0.055);
+      var po = O('sawtooth', f0 * (0.75 - i * 0.18), tt);
+      po.frequency.exponentialRampToValueAtTime(f0 * 0.45, tt + 0.06);
+      po.stop(tt + 0.09);
+      po.connect(shaper(10)).connect(F('lowpass', 460, 1.1)).connect(pg);
+    }
+    src.stop(t + d + 0.05);
+  }
+
   /* ---------- переключатель звука ---------- */
   function setEnabled(on) {
     enabled = !!on;
@@ -478,6 +563,8 @@
     whoosh: whoosh,
     success: success,
     error: error,
+    burp: burp,
+    fart: fart,
     print: printSound,
     ding: ding,
     sparkle: sparkle

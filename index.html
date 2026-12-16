@@ -216,6 +216,39 @@
     </div>
   </section>
 
+  <section class="section petr" id="petrovich" aria-labelledby="petrTitle">
+    <div class="section__head reveal">
+      <h2 id="petrTitle" class="h2--pixel" lang="ru">Петрович-Скуфяра, блять</h2>
+      <p class="section__lead">Тот самый Петрович, только теперь в 3D и из вокселей: мужик в застиранной майке-алкашке, с пивным пузом, бутылкой пиваса в руке и сигаретой в зубах. <span class="px-inline px-inline--lime">Настоящий СКУФЯРА</span> — 5672 вокселя, 4418 граней и ни грамма стыда. Крути его мышкой, стрелками или жми «Крутануть», а кликом без движения заставь отрыгнуть или пердануть.</p>
+    </div>
+    <div class="stage3d__box petr3d__box reveal">
+      <canvas class="stage3d__canvas" id="petr3d" tabindex="0" role="img" aria-label="Воксельный Петрович-Скуфяра: мужик в майке-алкашке с пивным пузом, бутылкой пива и сигаретой; крути мышкой или стрелками, клик — отрыжка или пердеж">Ваш браузер не умеет canvas, поэтому воксельного Петровича не будет. Скуфяра расстроен, но не удивлён.</canvas>
+      <div class="stage3d__side">
+        <p class="stage3d__hint">Тяни мышкой влево-вправо и вверх-вниз, отпусти — докрутится по инерции, как твоя карьера. Клик без движения: верх фигуры — <span class="px-inline px-inline--lime">отрыжка</span>, низ — <span class="px-inline px-inline--pink">пердёж</span>. С клавиатуры: стрелки — крутить, Enter — отрыжка, пробел — пердёж.</p>
+        <div class="petr__btns">
+          <button class="btn btn--lime btn--sm" id="spinPetr" type="button">Крутануть</button>
+          <button class="btn btn--ghost btn--sm" id="petrBurpBtn" type="button">ОТРЫЖКА</button>
+          <button class="btn btn--ghost btn--sm" id="petrFartBtn" type="button">ПЕРДЕЖ</button>
+        </div>
+        <p class="stage3d__stat" id="petr3dSay" aria-live="polite">Петрович на связи. Крути давай, только пиво не разлей.</p>
+        <p class="stage3d__stat">Оборотов накручено: <strong id="petrSpinCount">0</strong> (норма для взрослого скуфа — не меньше трёх, потом укачивает)</p>
+      </div>
+    </div>
+
+    <div class="skuf2d reveal">
+      <h3 class="skuf2d__title">2D-СКУФЯРА: ТЫКАЙ, ГДЕ БОЛИТ</h3>
+      <div class="skuf2d__box">
+        <canvas id="skufyara2d" width="800" height="460" tabindex="0" role="img" aria-label="2D-Петрович-Скуфяра в майке-алкашке с бутылкой пива и сигаретой; клик по голове или бутылке вызывает отрыжку, клик по пузу или ниже — пердеж"></canvas>
+      </div>
+      <div class="skuf2d__actions">
+        <button class="btn btn--lime btn--sm" id="skufBurpBtn" type="button">ОТРЫЖКА</button>
+        <button class="btn btn--flame btn--sm" id="skufFartBtn" type="button">ПЕРДЕЖ</button>
+        <span class="skuf2d__hint">Клик по голове или бутылке — отрыжка, клик по пузу или ниже спины — пердёж. Наведи мышку на фигуру, чтобы увидеть подсказку. Звук синтезируется процедурно, без файлов.</span>
+      </div>
+      <p class="skuf2d__status" id="skuf2dStatus" aria-live="polite">Петрович стоит, курит и ждёт, когда ты в него ткнёшь. Не стесняйся, ему похуй.</p>
+    </div>
+  </section>
+
   <section class="section red" id="red" aria-labelledby="redTitle">
     <div class="red__box reveal">
       <div class="red__stripes" aria-hidden="true"></div>
@@ -355,13 +388,16 @@
 </footer>
 
 <script src="js/core.js?v=4"></script>
-<script src="js/audio.js?v=4"></script>
+<script src="js/audio.js?v=5"></script>
 <script src="js/letters.js?v=4"></script>
 <script src="js/cats.js?v=4"></script>
 <script src="js/cat-model.js?v=4"></script>
+<script src="js/petrovich-model.js?v=5"></script>
 <script src="js/voxel3d.js?v=4"></script>
+<script src="js/petrovich3d.js?v=5"></script>
 <script src="js/noise.js?v=4"></script>
 <script src="js/ui.js?v=4"></script>
+<script src="js/feat/skufyara2d.js?v=5"></script>
 <script src="js/feat/acidtide.js?v=4"></script>
 <script src="js/feat/stickers.js?v=4"></script>
 <script src="js/feat/vhs-osd.js?v=4"></script>

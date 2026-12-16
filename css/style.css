@@ -310,3 +310,15 @@ button{font-family:inherit}
 /* ---------- заголовки некликабельны/невыделяемы, мелкие правки шапки ---------- */
 h1,h2,h3,h4,.logo,.hero__title,.section h2,.safety h2,.card h3,.foot__big,.red__status,.price__val,.excuses__quote p,.ticker__group{-webkit-user-select:none;user-select:none}
 @media (max-width:560px){.top__actions .btn--flame{display:none}}
+
+/* ---------- Петрович-Скуфяра: 3D-воксель и 2D-интерактив ---------- */
+.petr3d__box{box-shadow:10px 10px 0 rgba(255,91,26,.25),-6px -6px 0 rgba(201,255,54,.18)}
+.petr__btns{display:flex;flex-wrap:wrap;gap:10px}
+.skuf2d{margin-top:26px;padding:clamp(14px,2.4vw,26px);border:2px solid var(--line);border-radius:24px;background:var(--ink-2);box-shadow:10px 10px 0 rgba(201,255,54,.2)}
+.skuf2d__title{font-family:var(--pixel);font-weight:400;font-size:clamp(1.05rem,2.4vw,1.6rem);line-height:1.25;letter-spacing:.01em;color:var(--lime);margin:0 0 14px;text-shadow:3px 3px 0 rgba(0,0,0,.55)}
+.skuf2d__box{border:2px solid var(--line);border-radius:16px;overflow:hidden;background:#0c0912}
+#skufyara2d{display:block;width:100%;height:auto;aspect-ratio:800/460;touch-action:manipulation;cursor:default;outline-offset:4px}
+.skuf2d__actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:14px}
+.skuf2d__hint{flex:1 1 280px;color:var(--muted);font-size:.92rem}
+.skuf2d__status{margin:12px 0 0;color:var(--muted);font-family:var(--mono);font-size:.88rem;letter-spacing:.02em;line-height:1.45}
+@media (max-width:700px){.skuf2d{padding:12px}.skuf2d__title{font-size:1rem}.skuf2d__actions .btn{flex:1 1 auto}}
