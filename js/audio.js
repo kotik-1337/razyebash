@@ -434,18 +434,20 @@
      Ориентиры — из спектрального анализа реальных записей (docs/burp-fart-audio-research.md):
      B1–B4: F1≈470–690, F2≈1.1–1.5k, F3≈2.2–2.6k Гц, f0≈153–276 Гц, дрожь 26–53 Гц;
      F1–F6: энергия 150–600 Гц, пульсация 6.9–10.8 Гц, плавный дрейф вниз, LPF. ---------- */
+  var PETR_OCTAVE = 0.5; // оба звука Петровича опущены на октаву вниз
+
   function burp() {
     if (!throttle('burp', 280) || !ensure()) return;
     var t = T();
     var d = 0.62 + Math.random() * 0.55;
     if (Math.random() < 0.18) d += 0.25;
-    var f0 = 145 + Math.random() * 125;       // B1–B3: 153–276 Гц
+    var f0 = (145 + Math.random() * 125) * PETR_OCTAVE; // B1–B3: 153–276 Гц → октава вниз
     var ff = 0.92 + Math.random() * 0.16;     // разброс формант
-    var rough = 28 + Math.random() * 26;      // быстрая дрожь 28–54 Гц (в записях 26–53 Гц)
-    var slow = 5 + Math.random() * 4;         // медленная составляющая 5–9 Гц
-    var uf1 = 320 * ff, ef1 = 590 * ff;
-    var uf2 = 780 * ff, ef2 = 1320 * ff;
-    var uf3 = 2250 * ff, ef3 = 2520 * ff;
+    var rough = (28 + Math.random() * 26) * PETR_OCTAVE; // быстрая дрожь 28–54 Гц → октава вниз
+    var slow = (5 + Math.random() * 4) * PETR_OCTAVE;    // медленная 5–9 Гц → октава вниз
+    var uf1 = 320 * ff * PETR_OCTAVE, ef1 = 590 * ff * PETR_OCTAVE;
+    var uf2 = 780 * ff * PETR_OCTAVE, ef2 = 1320 * ff * PETR_OCTAVE;
+    var uf3 = 2250 * ff * PETR_OCTAVE, ef3 = 2520 * ff * PETR_OCTAVE;
 
     // гортанный источник: пила с небольшим подъёмом и спадом
     var src = O('sawtooth', f0, t);
@@ -462,9 +464,11 @@
     out.gain.linearRampToValueAtTime(0.34, t + d * 0.82);
     out.gain.exponentialRampToValueAtTime(0.0001, t + d);
 
-    // внутренний микс с нерегулярной FM/AM-дрожью
+    // внутренний микс с нерегулярной FM/AM-дрожью + лёгкий LPF на весь звук
     var tone = G(0.68);
-    tone.connect(out);
+    var burpLp = F('lowpass', 2600, 0.7);
+    tone.connect(burpLp);
+    burpLp.connect(out);
     var roughLfo = O('sine', rough, t);
     roughLfo.connect(G(f0 * 0.05, src.frequency));
     var amFast = G(0.2);
@@ -494,19 +498,19 @@
       src.connect(bp).connect(G(fm.vol, tone));
     }
 
-    // прямой гармонический путь без глухого LP + умеренный акцент на верх
+    // прямой гармонический путь + умеренный акцент на верх (после октавы вниз)
     var shaped = shaper(6);
-    var bright = F('highshelf', 2200, 0.8);
-    bright.gain.value = 6;
+    var bright = F('highshelf', 2200 * PETR_OCTAVE, 0.8);
+    bright.gain.value = 4;
     src.connect(shaped).connect(bright).connect(G(0.16, tone));
 
-    // «воздух» и высокие частоты: 2–4 кГц узкой полосой + лёгкий шумовой верх
-    var air = F('bandpass', 2400, 1.2);
-    air.frequency.setValueAtTime(2400, t);
-    air.frequency.linearRampToValueAtTime(3200, t + d * 0.5);
-    air.frequency.linearRampToValueAtTime(2300, t + d);
+    // «воздух» и высокие частоты: узкая полоса + лёгкий шумовой верх (всё ниже на октаву)
+    var air = F('bandpass', 2400 * PETR_OCTAVE, 1.2);
+    air.frequency.setValueAtTime(2400 * PETR_OCTAVE, t);
+    air.frequency.linearRampToValueAtTime(3200 * PETR_OCTAVE, t + d * 0.5);
+    air.frequency.linearRampToValueAtTime(2300 * PETR_OCTAVE, t + d);
     N(t, d).connect(air).connect(G(0.065, tone));
-    N(t, d).connect(F('highpass', 3000, 0.8)).connect(G(0.025, tone));
+    N(t, d).connect(F('highpass', 3000 * PETR_OCTAVE, 0.8)).connect(G(0.025, tone));
 
     // низкий грудной подголосок (не основной тон, а лёгкая опора)
     var sub = O('square', f0 * 0.5, t + 0.02);
@@ -516,14 +520,14 @@
     subG.gain.setValueAtTime(0.0001, t + 0.02);
     subG.gain.linearRampToValueAtTime(0.09, t + 0.06);
     subG.gain.exponentialRampToValueAtTime(0.0001, t + d);
-    sub.connect(F('lowpass', 420, 0.9)).connect(subG).connect(tone);
+    sub.connect(F('lowpass', 420 * PETR_OCTAVE, 0.9)).connect(subG).connect(tone);
     sub.stop(t + d + 0.05);
 
     // короткий согласный призвук «б» на старте
     var bst = N(t, 0.045);
     var bstG = G(0.0001, master);
     AD(bstG.gain, t, 0.003, 0.2, 0.04);
-    bst.connect(F('bandpass', 380 + Math.random() * 180, 2.2)).connect(bstG);
+    bst.connect(F('bandpass', (380 + Math.random() * 180) * PETR_OCTAVE, 2.2)).connect(bstG);
 
     src.stop(t + d + 0.06);
   }
@@ -533,9 +537,9 @@
     var t = T();
     var d = 0.5 + Math.random() * 0.7;
     if (Math.random() < 0.14) d += 0.6;       // редкий протяжный вариант (F6 — 3.4 с)
-    var f0 = 105 + Math.random() * 110;       // 105–215 Гц (F1–F3: 114–283 Гц)
-    var flutRate = 6.5 + Math.random() * 5.0; // 6.5–11.5 Гц (F1–F3: 6.9–10.8 Гц)
-    var fastRate = 24 + Math.random() * 34;   // 24–58 Гц (F4/F6: 24.9 / 59.5 Гц)
+    var f0 = (105 + Math.random() * 110) * PETR_OCTAVE;       // 105–215 Гц → октава вниз
+    var flutRate = (6.5 + Math.random() * 5.0) * PETR_OCTAVE; // 6.5–11.5 Гц → октава вниз
+    var fastRate = (24 + Math.random() * 34) * PETR_OCTAVE;   // 24–58 Гц → октава вниз
     var useFast = Math.random() < 0.65;
 
     var src = O('sawtooth', f0, t);
@@ -544,7 +548,7 @@
     src.frequency.linearRampToValueAtTime(f0 * 1.0, t + d * 0.25);
     src.frequency.linearRampToValueAtTime(f0 * 0.82, t + d * 0.65);
     src.frequency.linearRampToValueAtTime(f0 * 0.62, t + d);
-    var drift = O('sine', 1.4 + Math.random() * 1.0, t);
+    var drift = O('sine', (1.4 + Math.random() * 1.0) * PETR_OCTAVE, t);
     drift.connect(G(f0 * 0.07, src.frequency));
     drift.stop(t + d + 0.06);
 
@@ -555,13 +559,13 @@
     out.gain.linearRampToValueAtTime(0.28, t + d * 0.78);
     out.gain.exponentialRampToValueAtTime(0.0001, t + d);
 
-    // общий LPF с плавным спуском среза вниз
-    var lpf = F('lowpass', 900, 1.1);
-    var lpStart = 1100 + Math.random() * 400;
+    // общий LPF с плавным спуском среза вниз (октава вниз)
+    var lpf = F('lowpass', 900 * PETR_OCTAVE, 1.1);
+    var lpStart = (1100 + Math.random() * 400) * PETR_OCTAVE;
     lpf.frequency.setValueAtTime(lpStart, t);
-    lpf.frequency.exponentialRampToValueAtTime(700, t + d * 0.35);
-    lpf.frequency.exponentialRampToValueAtTime(380, t + d * 0.75);
-    lpf.frequency.exponentialRampToValueAtTime(270, t + d);
+    lpf.frequency.exponentialRampToValueAtTime(700 * PETR_OCTAVE, t + d * 0.35);
+    lpf.frequency.exponentialRampToValueAtTime(380 * PETR_OCTAVE, t + d * 0.75);
+    lpf.frequency.exponentialRampToValueAtTime(270 * PETR_OCTAVE, t + d);
     lpf.connect(out);
 
     // пульсация огибающей: медленная 6.5–11.5 Гц + опционально быстрая
@@ -575,24 +579,24 @@
       fastLfo.stop(t + d + 0.04);
     }
 
-    // основной путь: сатурация → LPF → AM
-    var bodyLp = F('lowpass', 650, 1.05);
-    bodyLp.frequency.setValueAtTime(800, t);
-    bodyLp.frequency.exponentialRampToValueAtTime(440, t + d * 0.45);
-    bodyLp.frequency.exponentialRampToValueAtTime(300, t + d);
+    // основной путь: сатурация → LPF → AM (всё ниже на октаву)
+    var bodyLp = F('lowpass', 650 * PETR_OCTAVE, 1.05);
+    bodyLp.frequency.setValueAtTime(800 * PETR_OCTAVE, t);
+    bodyLp.frequency.exponentialRampToValueAtTime(440 * PETR_OCTAVE, t + d * 0.45);
+    bodyLp.frequency.exponentialRampToValueAtTime(300 * PETR_OCTAVE, t + d);
     src.connect(shaper(11)).connect(bodyLp).connect(am);
 
-    // резонансный «пузырь» 150–300 Гц, уходящий вниз
-    var bubF = 240 + Math.random() * 60;
+    // резонансный «пузырь», уходящий вниз (октава вниз)
+    var bubF = (240 + Math.random() * 60) * PETR_OCTAVE;
     var bubble = F('bandpass', bubF, 2.4);
     bubble.frequency.setValueAtTime(bubF, t);
-    bubble.frequency.exponentialRampToValueAtTime(95, t + d);
-    src.connect(F('lowpass', 420, 0.8)).connect(bubble).connect(G(0.62, am));
+    bubble.frequency.exponentialRampToValueAtTime(95 * PETR_OCTAVE, t + d);
+    src.connect(F('lowpass', 420 * PETR_OCTAVE, 0.8)).connect(bubble).connect(G(0.62, am));
 
-    // шумовой «пффф»: bandpass 500–700 → 120 Гц
-    var np = F('bandpass', 560, 1.5);
-    np.frequency.setValueAtTime(500 + Math.random() * 200, t);
-    np.frequency.exponentialRampToValueAtTime(120, t + d);
+    // шумовой «пффф»: bandpass → 120 Гц (всё ниже на октаву)
+    var np = F('bandpass', 560 * PETR_OCTAVE, 1.5);
+    np.frequency.setValueAtTime((500 + Math.random() * 200) * PETR_OCTAVE, t);
+    np.frequency.exponentialRampToValueAtTime(120 * PETR_OCTAVE, t + d);
     var ng = G(0.0001);
     ng.gain.setValueAtTime(0.0001, t);
     ng.gain.linearRampToValueAtTime(0.24, t + 0.06);
@@ -610,7 +614,7 @@
       var po = O('sawtooth', f0 * (0.72 - i * 0.14), tt);
       po.frequency.exponentialRampToValueAtTime(f0 * 0.42, tt + 0.06);
       po.stop(tt + 0.09);
-      po.connect(shaper(8)).connect(F('lowpass', 340, 1.0)).connect(pg);
+      po.connect(shaper(8)).connect(F('lowpass', 340 * PETR_OCTAVE, 1.0)).connect(pg);
     }
     src.stop(t + d + 0.05);
   }
