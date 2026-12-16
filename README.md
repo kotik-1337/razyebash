@@ -42,6 +42,10 @@ js/feat/*.js      — 38 крышесносных фич (по одному мо
                     typewriter-rain.js — Печатная машинка-пиздец; rgb-split.js — RGB-разлом; click-frenzy.js — Клик-бешенка;
                     chaos-overdrive.js — Хаос-перегруз; order-fireworks.js — Фейерверк заявки; copy-rage.js — «Скопировано, блять»
 docs/audio-research.md — ресерч по процедурному аудио (рецепты и источники)
+docs/burp-fart-audio-research.md — исследование достоверного процедурного звука отрыжки и пердежа:
+                    спектральный анализ 10 реальных записей (4 отрыжки + 6 пердежей) с графиками и метриками,
+                    обзор JS-библиотек (Web Audio API, Tone.js, Howler.js, ZzFX, jsfxr, p5.sound),
+                    приложения: docs/audio-research/samples/, figures/, metrics.json, analyze_samples.py
 ```
 
 ## Типографика

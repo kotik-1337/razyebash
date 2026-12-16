@@ -1,0 +1,1228 @@
+{
+  "generated_at_utc": "2026-12-16T17:05:29Z",
+  "analysis_settings": {
+    "sample_rate_hz": 44100,
+    "fft_window": 2048,
+    "fft_hop": 512,
+    "fft_zero_pad": 4096,
+    "window": "hann",
+    "envelope_modulation_band_hz": [
+      2,
+      120
+    ],
+    "lpc_order": 14,
+    "lpc_downsample_hz": 11025
+  },
+  "samples": [
+    {
+      "id": "burp_ezwa",
+      "kind": "burp",
+      "main": true,
+      "file": "burp_burp_ezwa.ogg",
+      "title": "Burp",
+      "author": "ezwa",
+      "license": "Public domain",
+      "license_url": "",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Burp.ogg",
+      "date": "2008-11-12",
+      "id_label": "B1",
+      "segment": [
+        0.15,
+        0.72
+      ],
+      "note": "Короткая одиночная отрыжка; Wikimedia Commons / PDSounds.",
+      "metrics": {
+        "duration_total_s": 1.8,
+        "segment_s": [
+          0.15,
+          0.72
+        ],
+        "duration_analyzed_s": 0.57,
+        "rms_db": -19.9,
+        "spectral_centroid_median_hz": 678,
+        "spectral_centroid_mean_hz": 790,
+        "rolloff85_median_hz": 614,
+        "rolloff95_median_hz": 1238,
+        "spectral_flatness_median": 0.0009,
+        "dominant_freq_hz": 614,
+        "hf_ratio_gt2500": 0.122,
+        "hf_ratio_gt5000": 0.017,
+        "f0_median_hz": 153.1,
+        "f0_iqr_hz": [
+          151.0,
+          298.0
+        ],
+        "envelope_modulation_peaks": [
+          {
+            "freq_hz": 26.2,
+            "rel": 0.054
+          },
+          {
+            "freq_hz": 14.0,
+            "rel": 0.03
+          },
+          {
+            "freq_hz": 66.4,
+            "rel": 0.017
+          }
+        ],
+        "envelope_modulation_dominant_hz": 26.2,
+        "low_band_early_hz": 549,
+        "low_band_late_hz": 280,
+        "low_band_delta_pct": -49.0,
+        "band_energy_pct": [
+          {
+            "lo": 0,
+            "hi": 150,
+            "pct": 4.3
+          },
+          {
+            "lo": 150,
+            "hi": 300,
+            "pct": 6.9
+          },
+          {
+            "lo": 300,
+            "hi": 600,
+            "pct": 29.6
+          },
+          {
+            "lo": 600,
+            "hi": 1200,
+            "pct": 44.1
+          },
+          {
+            "lo": 1200,
+            "hi": 2400,
+            "pct": 2.5
+          },
+          {
+            "lo": 2400,
+            "hi": 5000,
+            "pct": 10.9
+          },
+          {
+            "lo": 5000,
+            "hi": 10000,
+            "pct": 1.2
+          }
+        ],
+        "lpc_formants": {
+          "early": [
+            611,
+            1273,
+            2610
+          ],
+          "mid": [
+            589,
+            1261,
+            2576
+          ],
+          "late": [
+            327,
+            1334,
+            2498
+          ],
+          "all": [
+            593,
+            1264,
+            2587
+          ]
+        }
+      }
+    },
+    {
+      "id": "burp_jeuwre",
+      "kind": "burp",
+      "main": true,
+      "file": "burp_burping10_jeuwre.ogg",
+      "title": "Burping10",
+      "author": "Jeuwre",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Burping10.ogg",
+      "date": "2017-07-13",
+      "id_label": "B2",
+      "segment": [
+        0.34,
+        0.86
+      ],
+      "note": "Одиночная отрыжка, чистая запись.",
+      "metrics": {
+        "duration_total_s": 1.31,
+        "segment_s": [
+          0.34,
+          0.86
+        ],
+        "duration_analyzed_s": 0.52,
+        "rms_db": -17.0,
+        "spectral_centroid_median_hz": 898,
+        "spectral_centroid_mean_hz": 950,
+        "rolloff85_median_hz": 1109,
+        "rolloff95_median_hz": 2412,
+        "spectral_flatness_median": 0.0011,
+        "dominant_freq_hz": 549,
+        "hf_ratio_gt2500": 0.06,
+        "hf_ratio_gt5000": 0.009,
+        "f0_median_hz": 275.6,
+        "f0_iqr_hz": [
+          275.6,
+          282.7
+        ],
+        "envelope_modulation_peaks": [
+          {
+            "freq_hz": 5.7,
+            "rel": 1.0
+          },
+          {
+            "freq_hz": 32.6,
+            "rel": 0.485
+          },
+          {
+            "freq_hz": 11.5,
+            "rel": 0.395
+          }
+        ],
+        "envelope_modulation_dominant_hz": 5.7,
+        "low_band_early_hz": 538,
+        "low_band_late_hz": 571,
+        "low_band_delta_pct": 6.0,
+        "band_energy_pct": [
+          {
+            "lo": 0,
+            "hi": 150,
+            "pct": 3.3
+          },
+          {
+            "lo": 150,
+            "hi": 300,
+            "pct": 2.2
+          },
+          {
+            "lo": 300,
+            "hi": 600,
+            "pct": 49.4
+          },
+          {
+            "lo": 600,
+            "hi": 1200,
+            "pct": 34.2
+          },
+          {
+            "lo": 1200,
+            "hi": 2400,
+            "pct": 4.2
+          },
+          {
+            "lo": 2400,
+            "hi": 5000,
+            "pct": 5.7
+          },
+          {
+            "lo": 5000,
+            "hi": 10000,
+            "pct": 0.7
+          }
+        ],
+        "lpc_formants": {
+          "early": [
+            556,
+            1146,
+            2272
+          ],
+          "mid": [
+            572,
+            1136,
+            2235
+          ],
+          "late": [
+            581,
+            1110,
+            2080
+          ],
+          "all": [
+            572,
+            1136,
+            2223
+          ]
+        }
+      }
+    },
+    {
+      "id": "burp_hotxstrike",
+      "kind": "burp",
+      "main": true,
+      "file": "burp_burp_hotxstrike.opus",
+      "title": "Burp",
+      "author": "HoTxStrike",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Burp.opus",
+      "date": "2019-03-28",
+      "id_label": "B3",
+      "segment": [
+        0.66,
+        2.02
+      ],
+      "note": "«Just a normal human burp»; взята первая длинная отрыжка, в файле есть ещё вторая.",
+      "metrics": {
+        "duration_total_s": 3.82,
+        "segment_s": [
+          0.66,
+          2.02
+        ],
+        "duration_analyzed_s": 1.36,
+        "rms_db": -13.3,
+        "spectral_centroid_median_hz": 1129,
+        "spectral_centroid_mean_hz": 1109,
+        "rolloff85_median_hz": 1604,
+        "rolloff95_median_hz": 2885,
+        "spectral_flatness_median": 0.0,
+        "dominant_freq_hz": 614,
+        "hf_ratio_gt2500": 0.081,
+        "hf_ratio_gt5000": 0.008,
+        "f0_median_hz": 275.6,
+        "f0_iqr_hz": [
+          220.5,
+          324.3
+        ],
+        "envelope_modulation_peaks": [
+          {
+            "freq_hz": 52.8,
+            "rel": 0.899
+          },
+          {
+            "freq_hz": 43.3,
+            "rel": 0.717
+          },
+          {
+            "freq_hz": 3.7,
+            "rel": 0.496
+          }
+        ],
+        "envelope_modulation_dominant_hz": 52.8,
+        "low_band_early_hz": 560,
+        "low_band_late_hz": 624,
+        "low_band_delta_pct": 11.5,
+        "band_energy_pct": [
+          {
+            "lo": 0,
+            "hi": 150,
+            "pct": 1.0
+          },
+          {
+            "lo": 150,
+            "hi": 300,
+            "pct": 3.0
+          },
+          {
+            "lo": 300,
+            "hi": 600,
+            "pct": 25.8
+          },
+          {
+            "lo": 600,
+            "hi": 1200,
+            "pct": 37.7
+          },
+          {
+            "lo": 1200,
+            "hi": 2400,
+            "pct": 23.6
+          },
+          {
+            "lo": 2400,
+            "hi": 5000,
+            "pct": 8.3
+          },
+          {
+            "lo": 5000,
+            "hi": 10000,
+            "pct": 0.8
+          }
+        ],
+        "lpc_formants": {
+          "early": [
+            609,
+            1430,
+            2344
+          ],
+          "mid": [
+            694,
+            1464,
+            2672
+          ],
+          "late": [
+            692,
+            1585,
+            2644
+          ],
+          "all": [
+            685,
+            1462,
+            2639
+          ]
+        }
+      }
+    },
+    {
+      "id": "burp_roaring",
+      "kind": "burp",
+      "main": false,
+      "file": "burp_roaring_yukterez.ogg",
+      "title": "Roaring Burps",
+      "author": "Yukterez",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Roaring_Burps.ogg",
+      "date": "2017-09-07",
+      "id_label": "B4",
+      "segment": [
+        11.95,
+        14.05
+      ],
+      "note": "Серия из 12 отрыжек возрастающей силы; для анализа вырезана 5-я (12.06–13.96 с).",
+      "metrics": {
+        "duration_total_s": 37.58,
+        "segment_s": [
+          11.95,
+          14.05
+        ],
+        "duration_analyzed_s": 2.1,
+        "rms_db": -9.2,
+        "spectral_centroid_median_hz": 667,
+        "spectral_centroid_mean_hz": 780,
+        "rolloff85_median_hz": 1195,
+        "rolloff95_median_hz": 1712,
+        "spectral_flatness_median": 0.0,
+        "dominant_freq_hz": 452,
+        "hf_ratio_gt2500": 0.022,
+        "hf_ratio_gt5000": 0.002,
+        "f0_median_hz": 441.0,
+        "f0_iqr_hz": [
+          334.1,
+          459.4
+        ],
+        "envelope_modulation_peaks": [
+          {
+            "freq_hz": 50.3,
+            "rel": 0.502
+          },
+          {
+            "freq_hz": 45.6,
+            "rel": 0.11
+          },
+          {
+            "freq_hz": 44.6,
+            "rel": 0.104
+          }
+        ],
+        "envelope_modulation_dominant_hz": 50.3,
+        "low_band_early_hz": 231,
+        "low_band_late_hz": 441,
+        "low_band_delta_pct": 90.7,
+        "band_energy_pct": [
+          {
+            "lo": 0,
+            "hi": 150,
+            "pct": 1.2
+          },
+          {
+            "lo": 150,
+            "hi": 300,
+            "pct": 3.8
+          },
+          {
+            "lo": 300,
+            "hi": 600,
+            "pct": 75.2
+          },
+          {
+            "lo": 600,
+            "hi": 1200,
+            "pct": 3.2
+          },
+          {
+            "lo": 1200,
+            "hi": 2400,
+            "pct": 13.7
+          },
+          {
+            "lo": 2400,
+            "hi": 5000,
+            "pct": 2.7
+          },
+          {
+            "lo": 5000,
+            "hi": 10000,
+            "pct": 0.2
+          }
+        ],
+        "lpc_formants": {
+          "early": [
+            487,
+            1605,
+            2637
+          ],
+          "mid": [
+            462,
+            1406,
+            2408
+          ],
+          "late": [
+            476,
+            1414,
+            2456
+          ],
+          "all": [
+            470,
+            1416,
+            2464
+          ]
+        }
+      }
+    },
+    {
+      "id": "fart_aimee",
+      "kind": "fart",
+      "main": true,
+      "file": "fart_aimee_platypus.ogg",
+      "title": "Flatulence d'Aimée",
+      "author": "PlatypussyPatrick",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Flatulence_d%27Aim%C3%A9e.ogg",
+      "date": "2020-10-30",
+      "id_label": "F1",
+      "segment": [
+        0.12,
+        1.16
+      ],
+      "note": "Одиночный выраженный пердёж, 1.3 с.",
+      "metrics": {
+        "duration_total_s": 1.29,
+        "segment_s": [
+          0.12,
+          1.16
+        ],
+        "duration_analyzed_s": 1.04,
+        "rms_db": -17.4,
+        "spectral_centroid_median_hz": 1001,
+        "spectral_centroid_mean_hz": 953,
+        "rolloff85_median_hz": 1163,
+        "rolloff95_median_hz": 1680,
+        "spectral_flatness_median": 0.0004,
+        "dominant_freq_hz": 248,
+        "hf_ratio_gt2500": 0.022,
+        "hf_ratio_gt5000": 0.004,
+        "f0_median_hz": 282.7,
+        "f0_iqr_hz": [
+          245.0,
+          324.3
+        ],
+        "envelope_modulation_peaks": [
+          {
+            "freq_hz": 7.7,
+            "rel": 1.0
+          },
+          {
+            "freq_hz": 13.4,
+            "rel": 0.812
+          },
+          {
+            "freq_hz": 4.8,
+            "rel": 0.74
+          }
+        ],
+        "envelope_modulation_dominant_hz": 7.7,
+        "low_band_early_hz": 565,
+        "low_band_late_hz": 619,
+        "low_band_delta_pct": 9.5,
+        "band_energy_pct": [
+          {
+            "lo": 0,
+            "hi": 150,
+            "pct": 0.1
+          },
+          {
+            "lo": 150,
+            "hi": 300,
+            "pct": 17.3
+          },
+          {
+            "lo": 300,
+            "hi": 600,
+            "pct": 12.3
+          },
+          {
+            "lo": 600,
+            "hi": 1200,
+            "pct": 58.7
+          },
+          {
+            "lo": 1200,
+            "hi": 2400,
+            "pct": 9.1
+          },
+          {
+            "lo": 2400,
+            "hi": 5000,
+            "pct": 2.1
+          },
+          {
+            "lo": 5000,
+            "hi": 10000,
+            "pct": 0.3
+          }
+        ]
+      }
+    },
+    {
+      "id": "fart_jjzh",
+      "kind": "fart",
+      "main": true,
+      "file": "fart_jjzh_prononcateur.ogg",
+      "title": "Flatulences 03°2° JJZh",
+      "author": "Prononcateur",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Flatulences_03%C2%B02%C2%B0_JJZh.ogg",
+      "date": "2021-09-12",
+      "id_label": "F2",
+      "segment": [
+        0.25,
+        1.45
+      ],
+      "note": "Пердёж с заметным плавным уходом тона вниз.",
+      "metrics": {
+        "duration_total_s": 1.93,
+        "segment_s": [
+          0.25,
+          1.45
+        ],
+        "duration_analyzed_s": 1.2,
+        "rms_db": -18.9,
+        "spectral_centroid_median_hz": 592,
+        "spectral_centroid_mean_hz": 1581,
+        "rolloff85_median_hz": 797,
+        "rolloff95_median_hz": 1540,
+        "spectral_flatness_median": 0.0,
+        "dominant_freq_hz": 571,
+        "hf_ratio_gt2500": 0.034,
+        "hf_ratio_gt5000": 0.008,
+        "f0_median_hz": 113.7,
+        "f0_iqr_hz": [
+          100.5,
+          137.5
+        ],
+        "envelope_modulation_peaks": [
+          {
+            "freq_hz": 10.8,
+            "rel": 0.176
+          },
+          {
+            "freq_hz": 9.1,
+            "rel": 0.159
+          },
+          {
+            "freq_hz": 20.8,
+            "rel": 0.029
+          }
+        ],
+        "envelope_modulation_dominant_hz": 10.8,
+        "low_band_early_hz": 248,
+        "low_band_late_hz": 118,
+        "low_band_delta_pct": -52.2,
+        "band_energy_pct": [
+          {
+            "lo": 0,
+            "hi": 150,
+            "pct": 9.5
+          },
+          {
+            "lo": 150,
+            "hi": 300,
+            "pct": 28.6
+          },
+          {
+            "lo": 300,
+            "hi": 600,
+            "pct": 34.4
+          },
+          {
+            "lo": 600,
+            "hi": 1200,
+            "pct": 21.1
+          },
+          {
+            "lo": 1200,
+            "hi": 2400,
+            "pct": 2.8
+          },
+          {
+            "lo": 2400,
+            "hi": 5000,
+            "pct": 2.7
+          },
+          {
+            "lo": 5000,
+            "hi": 10000,
+            "pct": 0.8
+          }
+        ]
+      }
+    },
+    {
+      "id": "fart_human",
+      "kind": "fart",
+      "main": true,
+      "file": "fart_human_panigrahi.wav",
+      "title": "Human fart",
+      "author": "Subhashish Panigrahi",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Human_fart.wav",
+      "date": "2019-08-06",
+      "id_label": "F3",
+      "segment": [
+        0.0,
+        0.43
+      ],
+      "note": "Короткий одиночный пердёж, 0.43 с.",
+      "metrics": {
+        "duration_total_s": 0.43,
+        "segment_s": [
+          0.0,
+          0.43
+        ],
+        "duration_analyzed_s": 0.43,
+        "rms_db": -18.2,
+        "spectral_centroid_median_hz": 724,
+        "spectral_centroid_mean_hz": 1071,
+        "rolloff85_median_hz": 807,
+        "rolloff95_median_hz": 1270,
+        "spectral_flatness_median": 0.0032,
+        "dominant_freq_hz": 409,
+        "hf_ratio_gt2500": 0.034,
+        "hf_ratio_gt5000": 0.03,
+        "f0_median_hz": 133.6,
+        "f0_iqr_hz": [
+          129.7,
+          139.6
+        ],
+        "envelope_modulation_peaks": [
+          {
+            "freq_hz": 6.9,
+            "rel": 0.35
+          },
+          {
+            "freq_hz": 108.8,
+            "rel": 0.016
+          },
+          {
+            "freq_hz": 101.9,
+            "rel": 0.004
+          }
+        ],
+        "envelope_modulation_dominant_hz": 6.9,
+        "low_band_early_hz": 420,
+        "low_band_late_hz": 506,
+        "low_band_delta_pct": 20.5,
+        "band_energy_pct": [
+          {
+            "lo": 0,
+            "hi": 150,
+            "pct": 0.3
+          },
+          {
+            "lo": 150,
+            "hi": 300,
+            "pct": 10.9
+          },
+          {
+            "lo": 300,
+            "hi": 600,
+            "pct": 49.1
+          },
+          {
+            "lo": 600,
+            "hi": 1200,
+            "pct": 32.8
+          },
+          {
+            "lo": 1200,
+            "hi": 2400,
+            "pct": 3.4
+          },
+          {
+            "lo": 2400,
+            "hi": 5000,
+            "pct": 0.4
+          },
+          {
+            "lo": 5000,
+            "hi": 10000,
+            "pct": 2.8
+          }
+        ]
+      }
+    },
+    {
+      "id": "fart_elcharpi",
+      "kind": "fart",
+      "main": false,
+      "file": "fart_fart_elcharpi.ogg",
+      "title": "Fart",
+      "author": "El Charpi",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Fart.ogg",
+      "date": "2017-05-21",
+      "id_label": "F4",
+      "segment": [
+        0.0,
+        0.4
+      ],
+      "note": "Очень короткий сухой пердёж (активная часть ~0.28 с), яркий по верхам.",
+      "metrics": {
+        "duration_total_s": 1.44,
+        "segment_s": [
+          0.0,
+          0.4
+        ],
+        "duration_analyzed_s": 0.4,
+        "rms_db": -16.7,
+        "spectral_centroid_median_hz": 1061,
+        "spectral_centroid_mean_hz": 1358,
+        "rolloff85_median_hz": 2110,
+        "rolloff95_median_hz": 3284,
+        "spectral_flatness_median": 0.0026,
+        "dominant_freq_hz": 258,
+        "hf_ratio_gt2500": 0.106,
+        "hf_ratio_gt5000": 0.009,
+        "f0_median_hz": 182.3,
+        "f0_iqr_hz": [
+          130.1,
+          261.8
+        ],
+        "envelope_modulation_peaks": [
+          {
+            "freq_hz": 24.9,
+            "rel": 0.009
+          },
+          {
+            "freq_hz": 17.4,
+            "rel": 0.005
+          },
+          {
+            "freq_hz": 29.9,
+            "rel": 0.005
+          }
+        ],
+        "envelope_modulation_dominant_hz": 24.9,
+        "low_band_early_hz": 264,
+        "low_band_late_hz": 301,
+        "low_band_delta_pct": 14.3,
+        "band_energy_pct": [
+          {
+            "lo": 0,
+            "hi": 150,
+            "pct": 0.7
+          },
+          {
+            "lo": 150,
+            "hi": 300,
+            "pct": 38.4
+          },
+          {
+            "lo": 300,
+            "hi": 600,
+            "pct": 20.1
+          },
+          {
+            "lo": 600,
+            "hi": 1200,
+            "pct": 14.1
+          },
+          {
+            "lo": 1200,
+            "hi": 2400,
+            "pct": 15.5
+          },
+          {
+            "lo": 2400,
+            "hi": 5000,
+            "pct": 10.3
+          },
+          {
+            "lo": 5000,
+            "hi": 10000,
+            "pct": 0.6
+          }
+        ]
+      }
+    },
+    {
+      "id": "fart_flatus",
+      "kind": "fart",
+      "main": false,
+      "file": "fart_flatus_johnsumisu.wav",
+      "title": "Flatus",
+      "author": "JohnSumisu",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Flatus.wav",
+      "date": "2013-09-27",
+      "id_label": "F5",
+      "segment": [
+        0.15,
+        0.5
+      ],
+      "note": "Несколько событий в файле; для анализа вырезано первое (0.18–0.45 с). Низкочастотный «булькающий» тембр.",
+      "metrics": {
+        "duration_total_s": 4.61,
+        "segment_s": [
+          0.15,
+          0.5
+        ],
+        "duration_analyzed_s": 0.35,
+        "rms_db": -13.4,
+        "spectral_centroid_median_hz": 448,
+        "spectral_centroid_mean_hz": 436,
+        "rolloff85_median_hz": 528,
+        "rolloff95_median_hz": 1211,
+        "spectral_flatness_median": 0.0,
+        "dominant_freq_hz": 248,
+        "hf_ratio_gt2500": 0.028,
+        "hf_ratio_gt5000": 0.01,
+        "f0_median_hz": 123.9,
+        "f0_iqr_hz": [
+          113.9,
+          123.9
+        ],
+        "envelope_modulation_peaks": [
+          {
+            "freq_hz": 113.6,
+            "rel": 0.004
+          },
+          {
+            "freq_hz": 105.1,
+            "rel": 0.002
+          },
+          {
+            "freq_hz": 36.9,
+            "rel": 0.002
+          }
+        ],
+        "envelope_modulation_dominant_hz": 113.6,
+        "low_band_early_hz": 226,
+        "low_band_late_hz": 54,
+        "low_band_delta_pct": -76.2,
+        "band_energy_pct": [
+          {
+            "lo": 0,
+            "hi": 150,
+            "pct": 4.2
+          },
+          {
+            "lo": 150,
+            "hi": 300,
+            "pct": 60.0
+          },
+          {
+            "lo": 300,
+            "hi": 600,
+            "pct": 25.4
+          },
+          {
+            "lo": 600,
+            "hi": 1200,
+            "pct": 5.5
+          },
+          {
+            "lo": 1200,
+            "hi": 2400,
+            "pct": 2.1
+          },
+          {
+            "lo": 2400,
+            "hi": 5000,
+            "pct": 1.8
+          },
+          {
+            "lo": 5000,
+            "hi": 10000,
+            "pct": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "fart_flatulence",
+      "kind": "fart",
+      "main": false,
+      "file": "fart_flatulence_johnsumisu.wav",
+      "title": "Flatulence",
+      "author": "JohnSumisu",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Flatulence.wav",
+      "date": "2014-02-18",
+      "id_label": "F6",
+      "segment": [
+        0.0,
+        3.41
+      ],
+      "note": "Длинный протяжный пердёж (3.4 с) с быстрой пульсацией ~60 Гц.",
+      "metrics": {
+        "duration_total_s": 3.4,
+        "segment_s": [
+          0.0,
+          3.41
+        ],
+        "duration_analyzed_s": 3.4,
+        "rms_db": -21.3,
+        "spectral_centroid_median_hz": 509,
+        "spectral_centroid_mean_hz": 376,
+        "rolloff85_median_hz": 807,
+        "rolloff95_median_hz": 1087,
+        "spectral_flatness_median": 0.0,
+        "dominant_freq_hz": 538,
+        "hf_ratio_gt2500": 0.003,
+        "hf_ratio_gt5000": 0.001,
+        "f0_median_hz": 245.0,
+        "f0_iqr_hz": [
+          64.9,
+          268.9
+        ],
+        "envelope_modulation_peaks": [
+          {
+            "freq_hz": 59.5,
+            "rel": 1.0
+          },
+          {
+            "freq_hz": 57.2,
+            "rel": 0.561
+          },
+          {
+            "freq_hz": 62.7,
+            "rel": 0.442
+          }
+        ],
+        "envelope_modulation_dominant_hz": 59.5,
+        "low_band_early_hz": 54,
+        "low_band_late_hz": 54,
+        "low_band_delta_pct": 0.0,
+        "band_energy_pct": [
+          {
+            "lo": 0,
+            "hi": 150,
+            "pct": 8.7
+          },
+          {
+            "lo": 150,
+            "hi": 300,
+            "pct": 19.2
+          },
+          {
+            "lo": 300,
+            "hi": 600,
+            "pct": 41.6
+          },
+          {
+            "lo": 600,
+            "hi": 1200,
+            "pct": 25.8
+          },
+          {
+            "lo": 1200,
+            "hi": 2400,
+            "pct": 4.3
+          },
+          {
+            "lo": 2400,
+            "hi": 5000,
+            "pct": 0.4
+          },
+          {
+            "lo": 5000,
+            "hi": 10000,
+            "pct": 0.1
+          }
+        ]
+      }
+    }
+  ],
+  "class_summary_main": {
+    "burp": {
+      "duration_analyzed_s": {
+        "median": 0.57,
+        "min": 0.52,
+        "max": 1.36
+      },
+      "spectral_centroid_median_hz": {
+        "median": 898.0,
+        "min": 678.0,
+        "max": 1129.0
+      },
+      "rolloff95_median_hz": {
+        "median": 2412.0,
+        "min": 1238.0,
+        "max": 2885.0
+      },
+      "f0_median_hz": {
+        "median": 275.6,
+        "min": 153.1,
+        "max": 275.6
+      },
+      "envelope_modulation_dominant_hz": {
+        "median": 26.2,
+        "min": 5.7,
+        "max": 52.8
+      },
+      "low_band_delta_pct": {
+        "median": 6.0,
+        "min": -49.0,
+        "max": 11.5
+      },
+      "hf_ratio_gt2500": {
+        "median": 0.08,
+        "min": 0.06,
+        "max": 0.12
+      },
+      "hf_ratio_gt5000": {
+        "median": 0.01,
+        "min": 0.01,
+        "max": 0.02
+      }
+    },
+    "fart": {
+      "duration_analyzed_s": {
+        "median": 1.04,
+        "min": 0.43,
+        "max": 1.2
+      },
+      "spectral_centroid_median_hz": {
+        "median": 724.0,
+        "min": 592.0,
+        "max": 1001.0
+      },
+      "rolloff95_median_hz": {
+        "median": 1540.0,
+        "min": 1270.0,
+        "max": 1680.0
+      },
+      "f0_median_hz": {
+        "median": 133.6,
+        "min": 113.7,
+        "max": 282.7
+      },
+      "envelope_modulation_dominant_hz": {
+        "median": 7.7,
+        "min": 6.9,
+        "max": 10.8
+      },
+      "low_band_delta_pct": {
+        "median": 9.5,
+        "min": -52.2,
+        "max": 20.5
+      },
+      "hf_ratio_gt2500": {
+        "median": 0.03,
+        "min": 0.02,
+        "max": 0.03
+      },
+      "hf_ratio_gt5000": {
+        "median": 0.01,
+        "min": 0.0,
+        "max": 0.03
+      }
+    }
+  },
+  "class_summary_all": {
+    "burp": {
+      "duration_analyzed_s": {
+        "median": 0.97,
+        "min": 0.52,
+        "max": 2.1
+      },
+      "spectral_centroid_median_hz": {
+        "median": 788.0,
+        "min": 667.0,
+        "max": 1129.0
+      },
+      "rolloff95_median_hz": {
+        "median": 2062.0,
+        "min": 1238.0,
+        "max": 2885.0
+      },
+      "f0_median_hz": {
+        "median": 275.6,
+        "min": 153.1,
+        "max": 441.0
+      },
+      "envelope_modulation_dominant_hz": {
+        "median": 38.25,
+        "min": 5.7,
+        "max": 52.8
+      },
+      "low_band_delta_pct": {
+        "median": 8.75,
+        "min": -49.0,
+        "max": 90.7
+      },
+      "hf_ratio_gt2500": {
+        "median": 0.07,
+        "min": 0.02,
+        "max": 0.12
+      },
+      "hf_ratio_gt5000": {
+        "median": 0.01,
+        "min": 0.0,
+        "max": 0.02
+      }
+    },
+    "fart": {
+      "duration_analyzed_s": {
+        "median": 0.73,
+        "min": 0.35,
+        "max": 3.4
+      },
+      "spectral_centroid_median_hz": {
+        "median": 658.0,
+        "min": 448.0,
+        "max": 1061.0
+      },
+      "rolloff95_median_hz": {
+        "median": 1405.0,
+        "min": 1087.0,
+        "max": 3284.0
+      },
+      "f0_median_hz": {
+        "median": 157.95,
+        "min": 113.7,
+        "max": 282.7
+      },
+      "envelope_modulation_dominant_hz": {
+        "median": 17.85,
+        "min": 6.9,
+        "max": 113.6
+      },
+      "low_band_delta_pct": {
+        "median": 4.75,
+        "min": -76.2,
+        "max": 20.5
+      },
+      "hf_ratio_gt2500": {
+        "median": 0.03,
+        "min": 0.0,
+        "max": 0.11
+      },
+      "hf_ratio_gt5000": {
+        "median": 0.01,
+        "min": 0.0,
+        "max": 0.03
+      }
+    }
+  }
+}
