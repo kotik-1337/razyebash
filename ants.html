@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>МУРАВЬИ-ЕБАНАТЫ — клеточное поле, феромоны и дохуя беготни</title>
+<meta name="description" content="Муравьиный алгоритм на клеточном поле: рандомная еда, феромонные следы, чем гуще феромон — тем контрастнее след. Светлая и тёмная тема, ноль интернета, максимум суеты.">
+<link rel="stylesheet" href="css/ants.css">
+</head>
+<body data-theme="dark" lang="ru">
+
+<div class="wrap">
+
+  <header class="hero">
+    <div>
+      <p class="kicker">РАЗЪЕБАШЬ · отдел мелкой хуйни</p>
+      <h1>МУРАВЬИ<span>·</span>ЕБАНАТЫ</h1>
+      <p class="lead">Дохуя муравьёв бегают по клеточному полю, жрут рандомную еду и ссут феромонами.
+        Чем больше насрали — тем контрастнее след. Никакого интернета, никаких библиотек, одна сплошная
+        симуляция коллективного разума и общего раздолбайства.</p>
+    </div>
+    <div class="hero-side">
+      <span class="badge"><b>сеть:</b> 180×104 клеток</span>
+      <span class="badge"><b>муравьёв:</b> до 6000</span>
+      <span class="badge"><b>зависимостей:</b> 0</span>
+    </div>
+  </header>
+
+  <section class="panel" aria-label="Пульт управления">
+    <div class="panel-row">
+      <button class="btn btn--accent" id="btnPause" type="button" aria-pressed="false">Пауза</button>
+      <button class="btn btn--pink" id="btnTheme" type="button" aria-pressed="true">Тема: тёмная</button>
+      <button class="btn btn--ghost" id="btnAddFood" type="button">Подкинуть еды</button>
+      <button class="btn btn--ghost" id="btnReset" type="button">Сброс</button>
+      <p class="hint">Клик по полю — еда, Shift+клик — перенести гнездо.</p>
+    </div>
+    <div class="panel-row">
+      <div class="sliders">
+        <div class="slider">
+          <label for="inAnts">Муравьёв <b id="inAntsVal">2 500</b></label>
+          <input id="inAnts" type="range" min="100" max="6000" step="100" value="2500">
+        </div>
+        <div class="slider">
+          <label for="inSources">Макс. источников еды <b id="inSourcesVal">10</b></label>
+          <input id="inSources" type="range" min="1" max="24" step="1" value="10">
+        </div>
+        <div class="slider">
+          <label for="inEvap">Испарение феромона <b id="inEvapVal">2.0</b></label>
+          <input id="inEvap" type="range" min="0" max="10" step="0.1" value="2">
+        </div>
+        <div class="slider">
+          <label for="inSpeed">Шагов за кадр <b id="inSpeedVal">1</b></label>
+          <input id="inSpeed" type="range" min="1" max="4" step="1" value="1">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats" aria-label="Статистика">
+    <div class="stat"><b id="stAnts">2 500</b><span>муравьёв в поле</span></div>
+    <div class="stat"><b id="stCollected">0</b><span>забегов за едой</span></div>
+    <div class="stat"><b id="stFood">0</b><span>еды осталось</span></div>
+    <div class="stat"><b id="stFps">60</b><span>кадров в секунду</span></div>
+  </section>
+
+  <section class="field-wrap" aria-label="Клеточное поле">
+    <div class="canvas-holder">
+      <canvas id="antCanvas" width="1440" height="832" role="img" aria-label="Клеточное поле с муравьями и феромонным следом"></canvas>
+      <div class="canvas-tip">клик — еда · Shift+клик — гнездо</div>
+    </div>
+  </section>
+
+  <section class="legend" aria-label="Легенда">
+    <div class="legend-bar-wrap">
+      <span>нет феромона</span>
+      <div class="legend__bar" aria-hidden="true"></div>
+      <span>дохуя феромона</span>
+    </div>
+    <div class="legend__items">
+      <span><i class="swatch swatch--nest"></i> гнездо</span>
+      <span><i class="swatch swatch--food"></i> еда</span>
+      <span><i class="swatch swatch--ant"></i> муравей</span>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>Клетки, феромоны, ноль интернета. <a href="index.html">← на главную</a></span>
+    <span class="px">РАЗЪЕБАШЬ!</span>
+  </footer>
+
+</div>
+
+<script src="js/ants.js"></script>
+</body>
+</html>
