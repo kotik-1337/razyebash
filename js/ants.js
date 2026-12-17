@@ -107,6 +107,25 @@
 
   function vary(v, d) { return Math.max(0, Math.min(255, Math.round(v + (Math.random() - 0.5) * d))); }
 
+  function placeFoodAt(x, y, r, perCell) {
+    x = Math.max(r + 1, Math.min(W - r - 2, x));
+    y = Math.max(r + 1, Math.min(H - r - 2, y));
+    var cells = [];
+    for (var dy = -r; dy <= r; dy++) {
+      for (var dx = -r; dx <= r; dx++) {
+        if (dx * dx + dy * dy > r * r + 1) continue;
+        var cx = x + dx, cy = y + dy;
+        var idx = cy * W + cx;
+        var v = perCell * (0.7 + Math.random() * 0.6);
+        if (v > food[idx]) food[idx] = v;
+        cells.push(idx);
+      }
+    }
+    if (!cells.length) return false;
+    sources.push({ x: x, y: y, r: r, cells: cells });
+    return true;
+  }
+
   function depositFood(x, y, r, perCell) {
     if (x < r + 1 || x > W - r - 2 || y < r + 1 || y > H - r - 2) return false;
     var distNest = Math.sqrt((x - nestX) * (x - nestX) + (y - nestY) * (y - nestY));
@@ -262,7 +281,7 @@
           var ph = pHome[idx] + DEP_HOME * ramp;
           pHome[idx] = ph > CAP ? CAP : ph;
         }
-        if (food[idx] > 0 && !(x === nestX && y === nestY)) {
+        if (food[idx] > 0) {
           food[idx] -= 1;
           if (food[idx] < 0) food[idx] = 0;
           carry[i] = 1;
@@ -480,10 +499,7 @@
         return;
       }
 
-      var tries = [[0, 0], [3, 0], [-3, 0], [0, 3], [0, -3], [4, 4], [-4, -4], [4, -4], [-4, 4], [7, 0], [-7, 0], [0, 7], [0, -7]];
-      for (var i = 0; i < tries.length; i++) {
-        if (depositFood(cx + tries[i][0], cy + tries[i][1], 3, 12)) break;
-      }
+      placeFoodAt(cx, cy, 3, 12);
     });
 
     canvas.addEventListener('contextmenu', function (e) { e.preventDefault(); });
