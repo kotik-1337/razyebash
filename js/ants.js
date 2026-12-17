@@ -32,14 +32,22 @@
   var carry = new Uint8Array(MAX_ANTS);
   var head = new Uint8Array(MAX_ANTS);
 
-  var DEPOSIT = 1;
-  var CAP = 25;
-  var STRENGTH = 0.55;
+  var DEP_HOME = 0;
+  var DEP_FOOD = 0.5;
+  var CAP = 20;
+  var SENSOR_DIST = 2;
+  var FOLLOW_CHANCE = 0.9;
+  var TURN_RANDOM = 0.08;
+  var NEST_RAMP = 6;
+  var RETURN_TEMP = 1.0;
+
+  var wbuf = new Float32Array(8);
+  var wbufD = new Float32Array(8);
 
   var states = {
     ants: 2500,
     maxSources: 10,
-    evap: 2,
+    evap: 4,
     speed: 1,
     paused: false
   };
@@ -161,35 +169,70 @@
     var n = Math.min(states.ants, MAX_ANTS);
     for (var i = 0; i < n; i++) {
       var ang = Math.random() * Math.PI * 2;
-      var rad = Math.random() * 4;
-      ax[i] = Math.max(1, Math.min(W - 2, Math.round(nestX + Math.cos(ang) * rad)));
-      ay[i] = Math.max(1, Math.min(H - 2, Math.round(nestY + Math.sin(ang) * rad)));
+      var rad = Math.random() * 3;
+      ax[i] = Math.max(2, Math.min(W - 3, Math.round(nestX + Math.cos(ang) * rad)));
+      ay[i] = Math.max(2, Math.min(H - 3, Math.round(nestY + Math.sin(ang) * rad)));
       carry[i] = 0;
       head[i] = (Math.random() * 8) | 0;
     }
   }
 
-  var wbuf = new Float32Array(8);
-
-  function moveAnt(i, field) {
+  function senseAndMove(i, field) {
     var x = ax[i], y = ay[i], h = head[i];
-    var total = 0;
-    for (var d = 0; d < 8; d++) {
+    var bestD = -1, bestV = 0;
+    for (var k = 0; k < 3; k++) {
+      var d = (h + k + 7) & 7;
+      var sx = x + DX[d] * SENSOR_DIST, sy = y + DY[d] * SENSOR_DIST;
+      if (sx < 0 || sx >= W || sy < 0 || sy >= H) continue;
+      var v = field[sy * W + sx] * (0.9 + Math.random() * 0.2);
+      if (v > bestV) { bestV = v; bestD = d; }
+    }
+    if (bestD >= 0 && bestV > 0.05 && Math.random() < FOLLOW_CHANCE) {
+      h = bestD;
+    } else if (Math.random() < TURN_RANDOM) {
+      h = (h + (Math.random() < 0.5 ? 7 : 1)) & 7;
+    }
+
+    var nx = x + DX[h], ny = y + DY[h];
+    if (nx < 0 || nx >= W || ny < 0 || ny >= H) {
+      var turn = Math.random() < 0.5 ? 2 : 6;
+      var alt = (h + turn) & 7;
+      nx = x + DX[alt]; ny = y + DY[alt];
+      if (nx < 0 || nx >= W || ny < 0 || ny >= H) return;
+      h = alt;
+    }
+    ax[i] = nx;
+    ay[i] = ny;
+    head[i] = h;
+  }
+
+  function returnHome(i) {
+    var x = ax[i], y = ay[i], h = head[i];
+    var minDist = 1e9, d;
+    var dists = wbufD;
+    for (d = 0; d < 8; d++) {
       var nx = x + DX[d], ny = y + DY[d];
-      if (nx < 0 || nx >= W || ny < 0 || ny >= H) { wbuf[d] = 0; continue; }
-      var w = 1 + STRENGTH * field[ny * W + nx];
-      if (d === h) w *= 1.6;
+      if (nx < 0 || nx >= W || ny < 0 || ny >= H) { dists[d] = -1; continue; }
+      var dd = Math.abs(nx - nestX) + Math.abs(ny - nestY);
+      dists[d] = dd;
+      if (dd < minDist) minDist = dd;
+    }
+    var total = 0;
+    for (d = 0; d < 8; d++) {
+      if (dists[d] < 0) { wbuf[d] = 0; continue; }
+      var w = Math.exp(-(dists[d] - minDist) / RETURN_TEMP);
+      if (d === h) w *= 1.15;
       wbuf[d] = w;
       total += w;
     }
     if (total <= 0) return;
     var r = Math.random() * total;
-    for (var dd = 0; dd < 8; dd++) {
-      r -= wbuf[dd];
-      if (r <= 0 && wbuf[dd] > 0) {
-        ax[i] = x + DX[dd];
-        ay[i] = y + DY[dd];
-        head[i] = dd;
+    for (var dd2 = 0; dd2 < 8; dd2++) {
+      r -= wbuf[dd2];
+      if (r <= 0 && wbuf[dd2] > 0) {
+        ax[i] = x + DX[dd2];
+        ay[i] = y + DY[dd2];
+        head[i] = dd2;
         return;
       }
     }
@@ -200,10 +243,13 @@
     for (var i = 0; i < n; i++) {
       var x = ax[i], y = ay[i], idx = y * W + x;
       var carrying = carry[i];
+      var ramp = Math.min(1, Math.sqrt((x - nestX) * (x - nestX) + (y - nestY) * (y - nestY)) / NEST_RAMP);
 
       if (carrying) {
-        var pf = pFood[idx] + DEPOSIT;
-        pFood[idx] = pf > CAP ? CAP : pf;
+        if (ramp > 0) {
+          var pf = pFood[idx] + DEP_FOOD * ramp;
+          pFood[idx] = pf > CAP ? CAP : pf;
+        }
         if (x === nestX && y === nestY) {
           carry[i] = 0;
           carrying = 0;
@@ -212,8 +258,10 @@
       }
 
       if (!carrying) {
-        var ph = pHome[idx] + DEPOSIT;
-        pHome[idx] = ph > CAP ? CAP : ph;
+        if (DEP_HOME > 0 && ramp > 0) {
+          var ph = pHome[idx] + DEP_HOME * ramp;
+          pHome[idx] = ph > CAP ? CAP : ph;
+        }
         if (food[idx] > 0 && !(x === nestX && y === nestY)) {
           food[idx] -= 1;
           if (food[idx] < 0) food[idx] = 0;
@@ -222,7 +270,8 @@
         }
       }
 
-      moveAnt(i, carrying ? pHome : pFood);
+      if (carrying) returnHome(i);
+      else senseAndMove(i, pFood);
     }
 
     var f = 1 - states.evap / 1000;
@@ -250,7 +299,7 @@
 
     for (var i = 0; i < N; i++) {
       var t = pFood[i] + pHome[i];
-      var v = t > 0 ? 1 - Math.exp(-0.055 * t) : 0;
+      var v = t > 0 ? 1 - Math.exp(-0.12 * t) : 0;
       var r = bgR + (fgR - bgR) * v;
       var g = bgG + (fgG - bgG) * v;
       var b = bgB + (fgB - bgB) * v;
